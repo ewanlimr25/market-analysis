@@ -1,0 +1,15 @@
+```
+PYPL — 2026-11-27 — sheet-1.0 — E $100,000
+A  CANNOT_PRICE (L6)   contracts 351 · hot-chain 21/21 · ADV $573,384,881 · ATM spread — (tier —)
+B  Earnings 2027-02-01 post session 2027-02-02 [confirmed: finnhub 2027-02-01 = screener 2027-02-02 = yfinance ?] · ex-div 2026-12-04 · expiries 2026-12-04, 2026-12-11 · FOMC 2026-12-09
+C  Premium CHEAP   iv30d 29.7 (own pct 14) · rv5_21 24.3 / c2c 36.4 · spread +5.4 / -6.7 · slope —
+   prior prints: 3, median realized/implied 0.56 · S-C: fails F3; F6 fails at 0.297
+D  Range  1σ box to ? ±$— (straddle —, —) · 1σ 30d ±$5.04 · ATR14 1.72 · GEX —, ZGL — (none 2026-11-27)
+E  Flags  borrow +0.4% (decile 0.3, IBKR 2026-11-27) · SI — / DTC 3.1 (FINRA 2026-11-13, pub 2026-11-27) · beta 0.88
+          analyst: 0 changes last 10 sessions · Form 4: 0 buys / 1 sells 30d · VIX 23.8 contango, PULLBACK/REBOUND-THRUST
+F  Direction: no input on this sheet has a measured directional edge at 1–4 weeks; the engine emits none.
+   context: ret21 +4.6% · ret63 +10.2% · 52w pos 0.81 · flow pct universe 99 / self 83
+G  Structures: none (CANNOT_PRICE)
+H  Ledger: no row (CANNOT_PRICE or unpriced)
+nulls: chain (cboe fetch failed: cboe_chain fetch failed for 'PYPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while.), short_interest.short_float (fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while.), earnings_dates.yfinance (yfinance calendar: Too Many Requests. Rate limited. Try after a while.), analyst (yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while.), liquidity.atm_spread (no ATM pair within 2.5% of 59.25 at 2026-12-24 with 5+ lots on both legs), premium.slope (no live chain to read ATM IV from), range.straddle_front (no ATM call/put pair at 2026-12-04 carries a quote or a tier <= 2 print (the stored chain is absent )), range.box_1s_front (no front straddle to measure), range.gex_total (cboe fetch failed: cboe_chain fetch failed for 'PYPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while.), range.zero_gamma (cboe fetch failed: cboe_chain fetch failed for 'PYPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while.), flags.si.pct_float (fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while.), flags.x5 (X5 cannot fire on a missing short float: it is unevaluated, not passed)
+```

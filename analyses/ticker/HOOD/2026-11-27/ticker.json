@@ -1,0 +1,441 @@
+{
+ "schema": "n1.0",
+ "policy_id": "sheet-1.0",
+ "ticker": "HOOD",
+ "date": "2026-11-27",
+ "generated": "2026-11-28T20:08:12+00:00",
+ "E": 100000.0,
+ "direction": null,
+ "liquidity": {
+  "can_price": false,
+  "failing": "L6",
+  "contracts": 994,
+  "hot_chain_days": 21,
+  "adv_usd": 1476662467.2414398,
+  "atm_spread": null,
+  "tier": null,
+  "atm_strike": null,
+  "atm_expiry": "2026-12-24",
+  "verdicts": {
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": true,
+   "L5": true,
+   "L6": false
+  },
+  "source": {
+   "issue_type": "screener 2026-11-27",
+   "close": "screener 2026-11-27",
+   "contracts": "daily_contract 2026-11-27",
+   "hot_chain_days": "daily_contract 2026-10-29..2026-11-27 (21 sessions)",
+   "adv_usd": "prices.parquet 20 sessions to 2026-11-27",
+   "atm_spread": "daily_contract late window 2026-11-27",
+   "tier": "engine.marking.print_mark late, daily_contract 2026-11-27"
+  },
+  "nulls": [
+   {
+    "field": "liquidity.atm_spread",
+    "reason": "no ATM pair within 2.5% of 67.92 at 2026-12-24 with 5+ lots on both legs"
+   }
+  ]
+ },
+ "events": {
+  "earnings": {
+   "date": "2027-02-08",
+   "session": "post",
+   "session_date": "2027-02-09",
+   "sources": [
+    {
+     "name": "finnhub",
+     "date": "2027-02-08",
+     "hour": "amc"
+    },
+    {
+     "name": "screener",
+     "date": "2027-02-09",
+     "hour": "unknown"
+    },
+    {
+     "name": "yfinance",
+     "date": null,
+     "hour": null
+    }
+   ],
+   "confirmed": true,
+   "days_to": 74
+  },
+  "ex_div": null,
+  "expiries": [
+   "2026-12-04",
+   "2026-12-11"
+  ],
+  "macro": [
+   {
+    "date": "2026-12-09",
+    "event": "FOMC"
+   }
+  ],
+  "x1_window_end": "2027-02-09",
+  "source": {
+   "earnings": "finnhub /calendar/earnings + screener 2026-11-27 + yfinance calendar",
+   "ex_div": "screener 2026-11-27",
+   "expiries": "daily_contract 2026-11-27",
+   "macro": "FOMC published calendar (engine.name.data.FOMC_DATES)"
+  },
+  "nulls": [
+   {
+    "field": "events.ex_div",
+    "reason": "screener next_dividend_date is not a date: 'NaT'"
+   }
+  ]
+ },
+ "premium": {
+  "iv30d": 0.697,
+  "iv_pct_own": 74.60317460317461,
+  "rv5_21": 53.2925831662175,
+  "rv_c2c_21": 75.42765048721557,
+  "spread_rv5": 16.40741683378249,
+  "spread_c2c": -5.727650487215584,
+  "slope": null,
+  "earnings_history": [
+   {
+    "E": "2026-04-28",
+    "implied_move": 0.0791090787233307,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.1324479442792974,
+    "ratio": 1.6742445546927613
+   },
+   {
+    "E": "2026-07-29",
+    "implied_move": 0.0811345446158554,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.036064091672308285,
+    "ratio": 0.4444973696846337
+   },
+   {
+    "E": "2026-10-27",
+    "implied_move": 0.128,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.033100648627644835,
+    "ratio": 0.2585988174034753
+   }
+  ],
+  "median_ratio_8": 0.4444973696846337,
+  "sc": {
+   "pass": false,
+   "failing": "F3",
+   "expiry": null,
+   "dte_cal": null,
+   "sigma_hold": null,
+   "verdicts": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "F4": true,
+    "F5": null,
+    "F6": true,
+    "F7": null,
+    "F8": null,
+    "F9": null
+   }
+  },
+  "sa": null,
+  "x1": false,
+  "verdict": "CHEAP",
+  "source": {
+   "iv30d": "screener 2026-11-27 (a decimal, as the screener carries it)",
+   "iv_pct_own": "screener 2026-06-01..2026-11-27 (126 sessions)",
+   "rv5_21": "intraday_rv rv5, 21 quality sessions 2026-10-29..2026-11-27 (the panel lags the sheet date)",
+   "rv_c2c_21": "daily bars close-to-close, 21 returns 2026-10-29..2026-11-27",
+   "spread_rv5": "vol points: 100 x iv30d (screener 2026-11-27) - rv5_21 (intraday_rv rv5, 21 quality sessions 2026-10-29..2026-11-27 (the panel lags the sheet date))",
+   "spread_c2c": "vol points: 100 x iv30d (screener 2026-11-27) - rv_c2c_21 (daily bars close-to-close, 21 returns 2026-10-29..2026-11-27)",
+   "slope": "none 2026-11-27 ATM IV at 2026-12-04 then 2026-12-11, vol points",
+   "earnings_history": "earnings_events <= 2026-10-27 + earnings_history/events.parquet <= 2026-07-29",
+   "sc": "engine.strategies.sc_filters.evaluate_name on SC_PARAMS, daily_contract 2026-11-27",
+   "sa": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-11-27"
+  },
+  "nulls": [
+   {
+    "field": "premium.slope",
+    "reason": "no live chain to read ATM IV from"
+   }
+  ]
+ },
+ "range": {
+  "straddle_front": null,
+  "box_1s_front": null,
+  "box_1s_21": 13.572024984708662,
+  "atr14": 5.164206100427536,
+  "gex_total": null,
+  "gex_sign": null,
+  "zero_gamma": null,
+  "zero_gamma_all_crossings": [],
+  "spot": 67.92,
+  "source": {
+   "straddle_front": "events.expiries[0] 2026-12-04",
+   "box_1s_front": "events.expiries[0] 2026-12-04",
+   "box_1s_21": "screener 2026-11-27",
+   "atr14": "earnings_history/bars <= 2026-11-27",
+   "gex_total": "none 2026-11-27",
+   "gex_sign": "none 2026-11-27",
+   "zero_gamma": "none 2026-11-27",
+   "spot": "screener 2026-11-27"
+  },
+  "nulls": [
+   {
+    "field": "straddle_front",
+    "reason": "no ATM call/put pair at 2026-12-04 carries a quote or a tier <= 2 print (the stored chain is absent )"
+   },
+   {
+    "field": "box_1s_front",
+    "reason": "no front straddle to measure"
+   },
+   {
+    "field": "gex_total",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'HOOD': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "zero_gamma",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'HOOD': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   }
+  ]
+ },
+ "flags": {
+  "borrow": {
+   "fee": 0.3562,
+   "available": 10000000.0,
+   "date": "2026-11-27",
+   "decile": 0.313953488372093,
+   "stale_days": 0
+  },
+  "si": {
+   "pct_float": null,
+   "dtc": 2.1,
+   "settlement": "2026-11-13",
+   "publication": "2026-11-27",
+   "position": 36711762.0
+  },
+  "beta_250": 2.660433370593145,
+  "beta_n": 249,
+  "analyst": [],
+  "analyst_n": 0,
+  "form4": {
+   "buys": 0,
+   "sells": 11,
+   "other": 2,
+   "rows": [
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "C",
+     "shares": -69387.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "S",
+     "shares": -512.0,
+     "price": 71.4523
+    },
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "S",
+     "shares": -12788.0,
+     "price": 70.8747
+    },
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "S",
+     "shares": -5800.0,
+     "price": 69.9463
+    },
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "S",
+     "shares": -30387.0,
+     "price": 68.7238
+    },
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "S",
+     "shares": -19900.0,
+     "price": 67.9875
+    },
+    {
+     "date": "2026-11-17",
+     "name": "Bhatt Baiju",
+     "code": "C",
+     "shares": 69387.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-11-03",
+     "name": "Gallagher Daniel Martin Jr",
+     "code": "S",
+     "shares": -5355.0,
+     "price": 85.2757
+    },
+    {
+     "date": "2026-11-03",
+     "name": "Gallagher Daniel Martin Jr",
+     "code": "S",
+     "shares": -4645.0,
+     "price": 84.7825
+    },
+    {
+     "date": "2026-11-02",
+     "name": "Bazzano Dara",
+     "code": "S",
+     "shares": -200.0,
+     "price": 87.08
+    },
+    {
+     "date": "2026-11-02",
+     "name": "Bazzano Dara",
+     "code": "S",
+     "shares": -1800.0,
+     "price": 86.2923
+    },
+    {
+     "date": "2026-11-02",
+     "name": "Bazzano Dara",
+     "code": "S",
+     "shares": -1000.0,
+     "price": 85.155
+    },
+    {
+     "date": "2026-11-02",
+     "name": "Bazzano Dara",
+     "code": "S",
+     "shares": -1473.0,
+     "price": 83.9904
+    }
+   ]
+  },
+  "vix": {
+   "vix": 23.81,
+   "vix3m": 23.82,
+   "vxn": 33.34,
+   "term": "contango",
+   "date": "2026-11-27"
+  },
+  "regime": "PULLBACK/REBOUND-THRUST",
+  "regime_asof": "2026-11-27",
+  "regime_stale": false,
+  "x2": false,
+  "x2_reason": null,
+  "x5": false,
+  "source": {
+   "borrow": "borrow (IBKR) 2026-11-27",
+   "si": "short_interest (FINRA) settlement 2026-11-13, published 2026-11-27 + short float n/a",
+   "beta_250": "earnings_history/bars x SPY 250 sessions to 2026-11-27",
+   "analyst": "yfinance upgrades_downgrades <= 2026-11-27",
+   "form4": "finnhub /stock/insider-transactions <= 2026-11-27",
+   "vix": "index_vol 2026-11-27",
+   "regime": "_regime.classify_regime asof 2026-11-27",
+   "x2": "borrow (IBKR) 2026-11-27",
+   "x5": "short float None"
+  },
+  "nulls": [
+   {
+    "field": "si.pct_float",
+    "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "x5",
+    "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+   }
+  ]
+ },
+ "context": {
+  "ret_21": -0.2571366297468949,
+  "ret_63": -0.3485517285890882,
+  "w52_pos": 0.08485156969029899,
+  "flow_pct_universe": 0.2816180235535074,
+  "flow_pct_self": 40.476190476190474,
+  "vol_pct_universe": 68.06159735514181,
+  "vol_pct_self": 2.380952380952381,
+  "net_premium": -3646601.0,
+  "volume_ratio": 0.45452220635148877,
+  "universe_n": 5859,
+  "self_n": 63,
+  "sentence": "Direction: no input on this sheet has a measured directional edge at 1\u20134 weeks; the engine emits none.",
+  "source": {
+   "ret_21": "earnings_history/bars <= 2026-11-27",
+   "ret_63": "earnings_history/bars <= 2026-11-27",
+   "w52_pos": "earnings_history/bars 252 sessions to 2026-11-27",
+   "net_premium": "screener 2026-11-27",
+   "volume_ratio": "screener 2026-11-27",
+   "flow_pct_universe": "screener universe 2026-11-27",
+   "vol_pct_universe": "screener universe 2026-11-27",
+   "flow_pct_self": "screener 63 sessions to 2026-11-27",
+   "vol_pct_self": "screener 63 sessions to 2026-11-27",
+   "sentence": "DESIGN/70 \u00a74F, DECISIONS D3 (frozen 2026-09-20)"
+  },
+  "nulls": []
+ },
+ "structures": [],
+ "ledger_rows": [],
+ "context_read": "none",
+ "inputs_dir": "analyses/ticker/HOOD/2026-11-27/inputs",
+ "nulls": [
+  {
+   "field": "chain",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'HOOD': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "short_interest.short_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "earnings_dates.yfinance",
+   "reason": "yfinance calendar: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "liquidity.atm_spread",
+   "reason": "no ATM pair within 2.5% of 67.92 at 2026-12-24 with 5+ lots on both legs"
+  },
+  {
+   "field": "events.ex_div",
+   "reason": "screener next_dividend_date is not a date: 'NaT'"
+  },
+  {
+   "field": "premium.slope",
+   "reason": "no live chain to read ATM IV from"
+  },
+  {
+   "field": "range.straddle_front",
+   "reason": "no ATM call/put pair at 2026-12-04 carries a quote or a tier <= 2 print (the stored chain is absent )"
+  },
+  {
+   "field": "range.box_1s_front",
+   "reason": "no front straddle to measure"
+  },
+  {
+   "field": "range.gex_total",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'HOOD': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "range.zero_gamma",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'HOOD': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.si.pct_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.x5",
+   "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+  }
+ ]
+}
