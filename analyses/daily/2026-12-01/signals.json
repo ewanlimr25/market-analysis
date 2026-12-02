@@ -1,0 +1,7355 @@
+{
+ "schema_version": "d1.6",
+ "report_kind": "engine-daily",
+ "date": "2026-12-01",
+ "season": "off",
+ "preflight": {
+  "date": "2026-12-01",
+  "panel": {
+   "All Options": {
+    "present": true,
+    "rows": 12072445
+   },
+   "Dark pool": {
+    "present": true,
+    "rows": 515823
+   },
+   "Hot Option Chains": {
+    "present": true,
+    "rows": 29639
+   },
+   "OI changes": {
+    "present": true,
+    "rows": 267614
+   },
+   "Stock Screener": {
+    "present": true,
+    "rows": 5965
+   }
+  },
+  "truth_set": {
+   "prices": {
+    "max_date": "2026-11-27",
+    "stale_vs_trade_date": true
+   },
+   "returns": {
+    "max_date": "2026-11-27",
+    "stale_vs_trade_date": true
+   },
+   "features": {
+    "max_date": "2026-11-27",
+    "stale_vs_trade_date": true
+   }
+  },
+  "ok": false,
+  "warnings": [
+   "prices.parquet ends 2026-11-27, BEFORE the 2026-12-01 trade date -- any lane reading it gets a stale regime/factor read. Rebuild: python3 scripts/truthset/build_prices.py",
+   "returns.parquet ends 2026-11-27, BEFORE the 2026-12-01 trade date -- any lane reading it gets a stale regime/factor read. Rebuild: python3 scripts/truthset/build_returns.py",
+   "features.parquet ends 2026-11-27, BEFORE the 2026-12-01 trade date -- any lane reading it gets a stale regime/factor read. Rebuild: python3 scripts/truthset/build_features.py"
+  ]
+ },
+ "mart": {
+  "daily_contract_rows": 324141,
+  "earnings_events_rows": 236
+ },
+ "candidates": [
+  {
+   "ticker": "BOX",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 45.0,
+   "k_up": 55.0,
+   "k_dn": 36.0,
+   "contracts": 1,
+   "notional_usd": 4568.0,
+   "credit_entry": 4.4864520541,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 31.5040383876,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0913181189,
+   "stress_loss_usd": null,
+   "risk_usd": 551.3547945877,
+   "straddle_over_implied": 1.0351945987,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"BOX261218C00045000\", \"option_type\": \"call\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.6421428571428573, \"entry_spread\": 0.07520229464285715, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"BOX261218P00045000\", \"option_type\": \"put\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.3230645161290324, \"entry_spread\": 0.07229551612903226, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"BOX261218C00055000\", \"option_type\": \"call\", \"strike\": 55.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.2522553191489362, \"entry_spread\": 0.46706016170212766, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"BOX261218P00036000\", \"option_type\": \"put\", \"strike\": 36.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.2265, \"entry_spread\": 0.41333335, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "BOX261218C00045000",
+   "call_entry": 2.6421428571,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0752022946,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "BOX261218P00045000",
+   "put_entry": 2.3230645161,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0722955161,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.105,
+   "spot": 45.68,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.538,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "max_loss_usd": 551.3547945877,
+   "wing_call_id": "BOX261218C00055000",
+   "wing_call_entry": 0.2522553191,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.4670601617,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "BOX261218P00036000",
+   "wing_put_entry": 0.2265,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.41333335,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 1
+  },
+  {
+   "ticker": "M",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 25.0,
+   "k_up": 30.0,
+   "k_dn": 19.5,
+   "contracts": 1,
+   "notional_usd": 2480.0,
+   "credit_entry": 2.1689977059,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 14.5193013915,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0816050279,
+   "stress_loss_usd": null,
+   "risk_usd": 333.1002294147,
+   "straddle_over_implied": 0.8713341532,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"M261204C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.11939453125, \"entry_spread\": 0.067173185546875, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"M261204P00025000\", \"option_type\": \"put\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.1927777777777777, \"entry_spread\": 0.05684798015873016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"M261204C00030000\", \"option_type\": \"call\", \"strike\": 30.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.11317460317460318, \"entry_spread\": 0.8428191587301588, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"M261204P00019500\", \"option_type\": \"put\", \"strike\": 19.5, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.03, \"entry_spread\": 0.0, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "M261204C00025000",
+   "call_entry": 1.1193945312,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0671731855,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "M261204P00025000",
+   "put_entry": 1.1927777778,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0568479802,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 24.8,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.552,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "max_loss_usd": 333.1002294147,
+   "wing_call_id": "M261204C00030000",
+   "wing_call_entry": 0.1131746032,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.8428191587,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "M261204P00019500",
+   "wing_put_entry": 0.03,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.0,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 2
+  },
+  {
+   "ticker": "NTAP",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 180.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 17979.0,
+   "credit_entry": 22.9961904762,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 95.4485424558,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1225969467,
+   "stress_loss_usd": 4226.757952381,
+   "risk_usd": 4226.757952381,
+   "straddle_over_implied": 1.057073035,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"NTAP261218C00180000\", \"option_type\": \"call\", \"strike\": 180.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 10.622619047619047, \"entry_spread\": 0.09500278571428572, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"NTAP261218P00180000\", \"option_type\": \"put\", \"strike\": 180.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 12.373571428571429, \"entry_spread\": 0.07061764285714285, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "NTAP261218C00180000",
+   "call_entry": 10.6226190476,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0950027857,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "NTAP261218P00180000",
+   "put_entry": 12.3735714286,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0706176429,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.121,
+   "spot": 179.79,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.62,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": false,
+   "cap_rank": 1
+  },
+  {
+   "ticker": "BOX",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 45.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 4568.0,
+   "credit_entry": 4.9652073733,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 19.6321176913,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1043976838,
+   "stress_loss_usd": 942.3992626728,
+   "risk_usd": 942.3992626728,
+   "straddle_over_implied": 1.0351945987,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"BOX261218C00045000\", \"option_type\": \"call\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.6421428571428573, \"entry_spread\": 0.07520229464285715, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"BOX261218P00045000\", \"option_type\": \"put\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.3230645161290324, \"entry_spread\": 0.07229551612903226, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "BOX261218C00045000",
+   "call_entry": 2.6421428571,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0752022946,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "BOX261218P00045000",
+   "put_entry": 2.3230645161,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0722955161,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.105,
+   "spot": 45.68,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.538,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 2
+  },
+  {
+   "ticker": "M",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 25.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 2480.0,
+   "credit_entry": 2.312172309,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 8.4500151996,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0898254902,
+   "stress_loss_usd": 564.8627690972,
+   "risk_usd": 564.8627690972,
+   "straddle_over_implied": 0.8713341532,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"M261204C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.11939453125, \"entry_spread\": 0.067173185546875, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"M261204P00025000\", \"option_type\": \"put\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.1927777777777777, \"entry_spread\": 0.05684798015873016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "M261204C00025000",
+   "call_entry": 1.1193945312,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0671731855,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "M261204P00025000",
+   "put_entry": 1.1927777778,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0568479802,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 24.8,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.552,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 3
+  },
+  {
+   "ticker": "M",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 25.0,
+   "k_up": 30.0,
+   "k_dn": 19.5,
+   "contracts": 1,
+   "notional_usd": 2480.0,
+   "credit_entry": 2.1689977059,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 14.5193013915,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0816050279,
+   "stress_loss_usd": null,
+   "risk_usd": 333.1002294147,
+   "straddle_over_implied": 0.8713341532,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"M261204C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.11939453125, \"entry_spread\": 0.067173185546875, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"M261204P00025000\", \"option_type\": \"put\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.1927777777777777, \"entry_spread\": 0.05684798015873016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"M261204C00030000\", \"option_type\": \"call\", \"strike\": 30.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.11317460317460318, \"entry_spread\": 0.8428191587301588, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"M261204P00019500\", \"option_type\": \"put\", \"strike\": 19.5, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.03, \"entry_spread\": 0.0, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "M261204C00025000",
+   "call_entry": 1.1193945312,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0671731855,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "M261204P00025000",
+   "put_entry": 1.1927777778,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0568479802,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 24.8,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.552,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A2",
+   "max_loss_usd": 333.1002294147,
+   "wing_call_id": "M261204C00030000",
+   "wing_call_entry": 0.1131746032,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.8428191587,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "M261204P00019500",
+   "wing_put_entry": 0.03,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.0,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 1
+  },
+  {
+   "ticker": "M",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 25.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 2480.0,
+   "credit_entry": 2.312172309,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 8.4500151996,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0898254902,
+   "stress_loss_usd": 564.8627690972,
+   "risk_usd": 564.8627690972,
+   "straddle_over_implied": 0.8713341532,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"M261204C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.11939453125, \"entry_spread\": 0.067173185546875, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"M261204P00025000\", \"option_type\": \"put\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.1927777777777777, \"entry_spread\": 0.05684798015873016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "M261204C00025000",
+   "call_entry": 1.1193945312,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0671731855,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "M261204P00025000",
+   "put_entry": 1.1927777778,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0568479802,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 24.8,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.552,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "gate_verdict": "PASS",
+   "variant": "A2",
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 1
+  }
+ ],
+ "suppressed": [
+  {
+   "ticker": "ASAN",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F2",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.184,
+   "spot": 9.62,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.925,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "ASAN",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F2",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.184,
+   "spot": 9.62,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.925,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "BMO",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F3",
+   "sector": "Financial Services",
+   "mcap_bucket": "10-50B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.043,
+   "spot": 156.08,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.222,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "BMO",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F3",
+   "sector": "Financial Services",
+   "mcap_bucket": "10-50B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.043,
+   "spot": 156.08,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.222,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "BNS",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F3",
+   "sector": "Financial Services",
+   "mcap_bucket": "10-50B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.045,
+   "spot": 84.25,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.224,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "BNS",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F3",
+   "sector": "Financial Services",
+   "mcap_bucket": "10-50B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.045,
+   "spot": 84.25,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.224,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "BOX",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "A2_sector",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.105,
+   "spot": 45.68,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.538,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CBRL",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F3",
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.125,
+   "spot": 76.75,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.64,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CBRL",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F3",
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.125,
+   "spot": 76.75,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.64,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CRDO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F7",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.199,
+   "spot": 117.14,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 1.038,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CRDO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F7",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.199,
+   "spot": 117.14,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 1.038,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CRNC",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F2",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.185,
+   "spot": 7.18,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.965,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CRNC",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F2",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.185,
+   "spot": 7.18,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.965,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CXM",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F2",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.149,
+   "spot": 6.645,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.563,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "CXM",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F2",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.149,
+   "spot": 6.645,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.563,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "DCI",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F5",
+   "sector": "Industrials",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.07,
+   "spot": 85.5,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.362,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "DCI",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F5",
+   "sector": "Industrials",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.07,
+   "spot": 85.5,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.362,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "GTLB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F6",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.151,
+   "spot": 47.55,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.775,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "GTLB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F6",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.151,
+   "spot": 47.55,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.775,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "HQY",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F5",
+   "sector": "Healthcare",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.088,
+   "spot": 94.2,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.449,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "HQY",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F5",
+   "sector": "Healthcare",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.088,
+   "spot": 94.2,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.449,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "MDB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F7",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.157,
+   "spot": 336.42,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.811,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "MDB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F7",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.157,
+   "spot": 336.42,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.811,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "MRVL",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F3",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.145,
+   "spot": 153.76,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.747,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "MRVL",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F3",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.145,
+   "spot": 153.76,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.747,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "NCNO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F4",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.135,
+   "spot": 20.175,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.698,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "NCNO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F4",
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.135,
+   "spot": 20.175,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.698,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "NTAP",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "A2_sector",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.121,
+   "spot": 179.79,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.62,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "OKTA",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F7",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.165,
+   "spot": 206.56,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.855,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "OKTA",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F7",
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.165,
+   "spot": 206.56,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.855,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "OOMA",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F3",
+   "sector": "Communication Services",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.116,
+   "spot": 18.03,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.599,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "OOMA",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F3",
+   "sector": "Communication Services",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.116,
+   "spot": 18.03,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.599,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "RGCO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F3",
+   "sector": "Utilities",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 22.19,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.549,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "RGCO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F3",
+   "sector": "Utilities",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 22.19,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.549,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "SIG",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F5",
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.135,
+   "spot": 107.96,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.689,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "SIG",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F5",
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.135,
+   "spot": 107.96,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.689,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "TCOM",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A1",
+   "first_fail": "F5",
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.082,
+   "spot": 41.26,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.407,
+   "iv30d_post": null
+  },
+  {
+   "ticker": "TCOM",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "variant": "A2",
+   "first_fail": "F5",
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.082,
+   "spot": 41.26,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.407,
+   "iv30d_post": null
+  }
+ ],
+ "dropped": [
+  {
+   "ticker": "NTAP",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "reason": "unmarkable_wing_entry"
+  }
+ ],
+ "graded": [
+  {
+   "ticker": "CPRT",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-11-30T00:00:00.000",
+   "post": "2026-12-01T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 32.5,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 3199.0,
+   "credit_entry": 2.6846578678,
+   "debit_exit": 2.2855053191,
+   "gross_usd": 39.9152548672,
+   "entry_cost_usd": 22.3175451632,
+   "exit_cost_usd": 18.8576655236,
+   "cost_usd": 41.1752106869,
+   "net_usd": -1.2599558197,
+   "n_touches": 4,
+   "gross_pct": 0.0124774163,
+   "cost_pct": 0.0128712756,
+   "net_pct": -0.0003938593,
+   "credit_net_pct": 0.0769453709,
+   "stress_loss_usd": 451.3092132179,
+   "risk_usd": 451.3092132179,
+   "straddle_over_implied": 1.118957119,
+   "exit_tier_max": 1,
+   "entry_tier_max": 1,
+   "model_exit": false,
+   "model_entry": false,
+   "dte": 14,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"CPRT261218C00032500\", \"option_type\": \"call\", \"strike\": 32.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.1672256097560976, \"entry_spread\": 0.10373373780487805, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"CPRT261218P00032500\", \"option_type\": \"put\", \"strike\": 32.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.517432258064516, \"entry_spread\": 0.19722147483870967, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "CPRT261218C00032500",
+   "call_entry": 1.1672256098,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.1037337378,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "CPRT261218P00032500",
+   "put_entry": 1.5174322581,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.1972214748,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Industrials",
+   "mcap_bucket": "10-50B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 21.9599990845,
+   "month": "2026-11",
+   "season": "S3",
+   "implied": 0.075,
+   "spot": 31.99,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.381,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F6",
+   "variant": "A1",
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 0,
+   "emitted_at": "2026-11-30"
+  },
+  {
+   "ticker": "CPRT",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-11-30T00:00:00.000",
+   "post": "2026-12-01T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 32.5,
+   "k_up": 37.5,
+   "k_dn": 27.5,
+   "contracts": 1,
+   "notional_usd": 3199.0,
+   "credit_entry": 2.3950526047,
+   "debit_exit": 2.0568386525,
+   "gross_usd": 33.821395218,
+   "entry_cost_usd": 29.9316177785,
+   "exit_cost_usd": 23.3656810973,
+   "cost_usd": 53.2972988758,
+   "net_usd": -19.4759036578,
+   "n_touches": 8,
+   "gross_pct": 0.0105724899,
+   "cost_pct": 0.0166606123,
+   "net_pct": -0.0060881224,
+   "credit_net_pct": 0.0655122359,
+   "stress_loss_usd": null,
+   "risk_usd": 260.4947395337,
+   "straddle_over_implied": 1.118957119,
+   "exit_tier_max": 1,
+   "entry_tier_max": 1,
+   "model_exit": false,
+   "model_entry": false,
+   "dte": 14,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"CPRT261218C00032500\", \"option_type\": \"call\", \"strike\": 32.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.1672256097560976, \"entry_spread\": 0.10373373780487805, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"CPRT261218P00032500\", \"option_type\": \"put\", \"strike\": 32.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.517432258064516, \"entry_spread\": 0.19722147483870967, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"CPRT261218C00037500\", \"option_type\": \"call\", \"strike\": 37.5, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.1393421052631579, \"entry_spread\": 0.4, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"CPRT261218P00027500\", \"option_type\": \"put\", \"strike\": 27.5, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.15026315789473685, \"entry_spread\": 0.46947376315789474, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "CPRT261218C00032500",
+   "call_entry": 1.1672256098,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.1037337378,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "CPRT261218P00032500",
+   "put_entry": 1.5174322581,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.1972214748,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Industrials",
+   "mcap_bucket": "10-50B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 21.9599990845,
+   "month": "2026-11",
+   "season": "S3",
+   "implied": 0.075,
+   "spot": 31.99,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.381,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F6",
+   "variant": "A1",
+   "max_loss_usd": 260.4947395337,
+   "wing_call_id": "CPRT261218C00037500",
+   "wing_call_entry": 0.1393421053,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.4,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "CPRT261218P00027500",
+   "wing_put_entry": 0.1502631579,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.4694737632,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 0,
+   "emitted_at": "2026-11-30"
+  },
+  {
+   "ticker": "RBRK",
+   "E": "2026-11-30T00:00:00.000",
+   "pre": "2026-11-30T00:00:00.000",
+   "post": "2026-12-01T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 117.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 11687.0,
+   "credit_entry": 16.7454976925,
+   "debit_exit": 17.0783397461,
+   "gross_usd": -33.284205354,
+   "entry_cost_usd": 100.7049316281,
+   "exit_cost_usd": 113.6727095305,
+   "cost_usd": 214.3776411586,
+   "net_usd": -247.6618465125,
+   "n_touches": 4,
+   "gross_pct": -0.0028479683,
+   "cost_pct": 0.0183432567,
+   "net_pct": -0.021191225,
+   "credit_net_pct": 0.134666282,
+   "stress_loss_usd": 4075.4542307483,
+   "risk_usd": 4075.4542307483,
+   "straddle_over_implied": 0.8736775327,
+   "exit_tier_max": 1,
+   "entry_tier_max": 1,
+   "model_exit": false,
+   "model_entry": false,
+   "dte": 4,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"RBRK261204C00117000\", \"option_type\": \"call\", \"strike\": 117.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 8.407093023255815, \"entry_spread\": 0.0890572965116279, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"RBRK261204P00117000\", \"option_type\": \"put\", \"strike\": 117.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 8.3384046692607, \"entry_spread\": 0.14863582490272373, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "RBRK261204C00117000",
+   "call_entry": 8.4070930233,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0890572965,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "RBRK261204P00117000",
+   "put_entry": 8.3384046693,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.1486358249,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 21.9599990845,
+   "month": "2026-11",
+   "season": "S3",
+   "implied": 0.164,
+   "spot": 116.87,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.846,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F6",
+   "variant": "A1",
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 0,
+   "emitted_at": "2026-11-30"
+  },
+  {
+   "ticker": "RBRK",
+   "E": "2026-11-30T00:00:00.000",
+   "pre": "2026-11-30T00:00:00.000",
+   "post": "2026-12-01T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 117.0,
+   "k_up": 155.0,
+   "k_dn": 79.0,
+   "contracts": 1,
+   "notional_usd": 11687.0,
+   "credit_entry": 16.4420529016,
+   "debit_exit": 16.987510253,
+   "gross_usd": -54.5457351397,
+   "entry_cost_usd": 111.226839676,
+   "exit_cost_usd": 115.1997832632,
+   "cost_usd": 226.4266229392,
+   "net_usd": -280.9723580789,
+   "n_touches": 8,
+   "gross_pct": -0.0046672144,
+   "cost_pct": 0.0193742297,
+   "net_pct": -0.0240414442,
+   "credit_net_pct": 0.1311695431,
+   "stress_loss_usd": null,
+   "risk_usd": 2155.7947098428,
+   "straddle_over_implied": 0.8736775327,
+   "exit_tier_max": 1,
+   "entry_tier_max": 1,
+   "model_exit": false,
+   "model_entry": false,
+   "dte": 4,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"RBRK261204C00117000\", \"option_type\": \"call\", \"strike\": 117.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 8.407093023255815, \"entry_spread\": 0.0890572965116279, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"RBRK261204P00117000\", \"option_type\": \"put\", \"strike\": 117.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 8.3384046692607, \"entry_spread\": 0.14863582490272373, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"RBRK261204C00155000\", \"option_type\": \"call\", \"strike\": 155.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.2566880341880342, \"entry_spread\": 0.6029326987179487, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"RBRK261204P00079000\", \"option_type\": \"put\", \"strike\": 79.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.04675675675675676, \"entry_spread\": 0.6346152692307693, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "RBRK261204C00117000",
+   "call_entry": 8.4070930233,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0890572965,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "RBRK261204P00117000",
+   "put_entry": 8.3384046693,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.1486358249,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 21.9599990845,
+   "month": "2026-11",
+   "season": "S3",
+   "implied": 0.164,
+   "spot": 116.87,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.846,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F6",
+   "variant": "A1",
+   "max_loss_usd": 2155.7947098428,
+   "wing_call_id": "RBRK261204C00155000",
+   "wing_call_entry": 0.2566880342,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.6029326987,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "RBRK261204P00079000",
+   "wing_put_entry": 0.0467567568,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.6346152692,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null,
+   "cap_pass": true,
+   "cap_rank": 0,
+   "emitted_at": "2026-11-30"
+  }
+ ],
+ "season_running": [],
+ "exploration": [
+  {
+   "ticker": "BOX",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 45.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 4568.0,
+   "credit_entry": 4.9652073733,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 19.6321176913,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1043976838,
+   "stress_loss_usd": 942.3992626728,
+   "risk_usd": 942.3992626728,
+   "straddle_over_implied": 1.0351945987,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"BOX261218C00045000\", \"option_type\": \"call\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.6421428571428573, \"entry_spread\": 0.07520229464285715, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"BOX261218P00045000\", \"option_type\": \"put\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.3230645161290324, \"entry_spread\": 0.07229551612903226, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "BOX261218C00045000",
+   "call_entry": 2.6421428571,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0752022946,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "BOX261218P00045000",
+   "put_entry": 2.3230645161,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0722955161,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.105,
+   "spot": 45.68,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.538,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "BOX",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 45.0,
+   "k_up": 55.0,
+   "k_dn": 36.0,
+   "contracts": 1,
+   "notional_usd": 4568.0,
+   "credit_entry": 4.4864520541,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 31.5040383876,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0913181189,
+   "stress_loss_usd": null,
+   "risk_usd": 551.3547945877,
+   "straddle_over_implied": 1.0351945987,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"BOX261218C00045000\", \"option_type\": \"call\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.6421428571428573, \"entry_spread\": 0.07520229464285715, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"BOX261218P00045000\", \"option_type\": \"put\", \"strike\": 45.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 2.3230645161290324, \"entry_spread\": 0.07229551612903226, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"BOX261218C00055000\", \"option_type\": \"call\", \"strike\": 55.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.2522553191489362, \"entry_spread\": 0.46706016170212766, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"BOX261218P00036000\", \"option_type\": \"put\", \"strike\": 36.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.2265, \"entry_spread\": 0.41333335, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "BOX261218C00045000",
+   "call_entry": 2.6421428571,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0752022946,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "BOX261218P00045000",
+   "put_entry": 2.3230645161,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0722955161,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.105,
+   "spot": 45.68,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.538,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": 551.3547945877,
+   "wing_call_id": "BOX261218C00055000",
+   "wing_call_entry": 0.2522553191,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.4670601617,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "BOX261218P00036000",
+   "wing_put_entry": 0.2265,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.41333335,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "CBRL",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 77.5,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 7675.0,
+   "credit_entry": 9.9732717283,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 71.9762600963,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1205668942,
+   "stress_loss_usd": 1880.7978271728,
+   "risk_usd": 1880.7978271728,
+   "straddle_over_implied": 1.0395592681,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"CBRL261218C00077500\", \"option_type\": \"call\", \"strike\": 77.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 4.568076923076923, \"entry_spread\": 0.21626273076923078, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"CBRL261218P00077500\", \"option_type\": \"put\", \"strike\": 77.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 5.405194805194805, \"entry_spread\": 0.07874284415584415, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "CBRL261218C00077500",
+   "call_entry": 4.5680769231,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.2162627308,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "CBRL261218P00077500",
+   "put_entry": 5.4051948052,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0787428442,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.125,
+   "spot": 76.75,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.64,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F3",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "CBRL",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 77.5,
+   "k_up": 95.0,
+   "k_dn": 57.5,
+   "contracts": 1,
+   "notional_usd": 7675.0,
+   "credit_entry": 9.0482717283,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 105.7762600963,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1041108681,
+   "stress_loss_usd": null,
+   "risk_usd": 1095.1728271728,
+   "straddle_over_implied": 1.0395592681,
+   "exit_tier_max": null,
+   "entry_tier_max": 2,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"CBRL261218C00077500\", \"option_type\": \"call\", \"strike\": 77.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 4.568076923076923, \"entry_spread\": 0.21626273076923078, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"CBRL261218P00077500\", \"option_type\": \"put\", \"strike\": 77.5, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 5.405194805194805, \"entry_spread\": 0.07874284415584415, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"CBRL261218C00095000\", \"option_type\": \"call\", \"strike\": 95.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.55, \"entry_spread\": 0.7272727272727273, \"entry_tier\": 2, \"entry_source\": \"print_nbbo\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"CBRL261218P00057500\", \"option_type\": \"put\", \"strike\": 57.5, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.375, \"entry_spread\": 0.6666666666666666, \"entry_tier\": 2, \"entry_source\": \"print_nbbo\"}]",
+   "call_id": "CBRL261218C00077500",
+   "call_entry": 4.5680769231,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.2162627308,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "CBRL261218P00077500",
+   "put_entry": 5.4051948052,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0787428442,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.125,
+   "spot": 76.75,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.64,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F3",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": 1095.1728271728,
+   "wing_call_id": "CBRL261218C00095000",
+   "wing_call_entry": 0.55,
+   "wing_call_entry_tier": 2.0,
+   "wing_call_entry_spread": 0.7272727273,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "CBRL261218P00057500",
+   "wing_put_entry": 0.375,
+   "wing_put_entry_tier": 2.0,
+   "wing_put_entry_spread": 0.6666666667,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "CRDO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 117.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 11714.0,
+   "credit_entry": 17.0535317928,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 53.135996855,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1410463704,
+   "stress_loss_usd": 5287.9048207242,
+   "risk_usd": 5287.9048207242,
+   "straddle_over_implied": 0.7315702549,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"CRDO261204C00117000\", \"option_type\": \"call\", \"strike\": 117.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 8.70156976744186, \"entry_spread\": 0.058206255813953486, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"CRDO261204P00117000\", \"option_type\": \"put\", \"strike\": 117.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 8.351962025316455, \"entry_spread\": 0.06348617721518987, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "CRDO261204C00117000",
+   "call_entry": 8.7015697674,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0582062558,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "CRDO261204P00117000",
+   "put_entry": 8.3519620253,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0634861772,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.199,
+   "spot": 117.14,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 1.038,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F7",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "GTLB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 47.5,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 4755.0,
+   "credit_entry": 6.3354839203,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 55.480314061,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1215705737,
+   "stress_loss_usd": 1520.4666079726,
+   "risk_usd": 1520.4666079726,
+   "straddle_over_implied": 0.8823732314,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"GTLB261204C00047500\", \"option_type\": \"call\", \"strike\": 47.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 3.1551293103448277, \"entry_spread\": 0.12330503017241379, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"GTLB261204P00047500\", \"option_type\": \"put\", \"strike\": 47.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 3.180354609929078, \"entry_spread\": 0.21839167375886526, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "GTLB261204C00047500",
+   "call_entry": 3.1551293103,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.1233050302,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "GTLB261204P00047500",
+   "put_entry": 3.1803546099,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.2183916738,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.151,
+   "spot": 47.55,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.775,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F6",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "M",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 25.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 2480.0,
+   "credit_entry": 2.312172309,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 8.4500151996,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0898254902,
+   "stress_loss_usd": 564.8627690972,
+   "risk_usd": 564.8627690972,
+   "straddle_over_implied": 0.8713341532,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"M261204C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.11939453125, \"entry_spread\": 0.067173185546875, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"M261204P00025000\", \"option_type\": \"put\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.1927777777777777, \"entry_spread\": 0.05684798015873016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "M261204C00025000",
+   "call_entry": 1.1193945312,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0671731855,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "M261204P00025000",
+   "put_entry": 1.1927777778,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0568479802,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 24.8,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.552,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "M",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 25.0,
+   "k_up": 30.0,
+   "k_dn": 19.5,
+   "contracts": 1,
+   "notional_usd": 2480.0,
+   "credit_entry": 2.1689977059,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 14.5193013915,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0816050279,
+   "stress_loss_usd": null,
+   "risk_usd": 333.1002294147,
+   "straddle_over_implied": 0.8713341532,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"M261204C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.11939453125, \"entry_spread\": 0.067173185546875, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"M261204P00025000\", \"option_type\": \"put\", \"strike\": 25.0, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 1.1927777777777777, \"entry_spread\": 0.05684798015873016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"M261204C00030000\", \"option_type\": \"call\", \"strike\": 30.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.11317460317460318, \"entry_spread\": 0.8428191587301588, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"M261204P00019500\", \"option_type\": \"put\", \"strike\": 19.5, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.03, \"entry_spread\": 0.0, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "M261204C00025000",
+   "call_entry": 1.1193945312,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0671731855,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "M261204P00025000",
+   "put_entry": 1.1927777778,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0568479802,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Consumer Cyclical",
+   "mcap_bucket": "2-10B",
+   "timing": "premarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.107,
+   "spot": 24.8,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.552,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": 333.1002294147,
+   "wing_call_id": "M261204C00030000",
+   "wing_call_entry": 0.1131746032,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.8428191587,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "M261204P00019500",
+   "wing_put_entry": 0.03,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 0.0,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "MDB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 337.5,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 33642.0,
+   "credit_entry": 47.7057091154,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 35.1076987184,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1407604546,
+   "stress_loss_usd": 11074.8110884649,
+   "risk_usd": 11074.8110884649,
+   "straddle_over_implied": 0.9032103319,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"MDB261204C00337500\", \"option_type\": \"call\", \"strike\": 337.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 23.34729641693811, \"entry_spread\": 0.010812228013029316, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"MDB261204P00337500\", \"option_type\": \"put\", \"strike\": 337.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 24.3584126984127, \"entry_spread\": 0.017395126984126985, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "MDB261204C00337500",
+   "call_entry": 23.3472964169,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.010812228,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "MDB261204P00337500",
+   "put_entry": 24.3584126984,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.017395127,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.157,
+   "spot": 336.42,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.811,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F7",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "NCNO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 20.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 2017.5,
+   "credit_entry": 2.8617714286,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 28.4754962439,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1277331582,
+   "stress_loss_usd": 530.9103571429,
+   "risk_usd": 530.9103571429,
+   "straddle_over_implied": 1.0507215305,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"NCNO261218C00020000\", \"option_type\": \"call\", \"strike\": 20.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.4905714285714287, \"entry_spread\": 0.1702076, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"NCNO261218P00020000\", \"option_type\": \"put\", \"strike\": 20.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.3712, \"entry_spread\": 0.21135016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "NCNO261218C00020000",
+   "call_entry": 1.4905714286,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.1702076,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "NCNO261218P00020000",
+   "put_entry": 1.3712,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.21135016,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.135,
+   "spot": 20.175,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.698,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F4",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "NCNO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 20.0,
+   "k_up": 25.0,
+   "k_dn": 15.0,
+   "contracts": 1,
+   "notional_usd": 2017.5,
+   "credit_entry": 2.4076047619,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 46.7730448203,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.0961523823,
+   "stress_loss_usd": null,
+   "risk_usd": 259.2395238095,
+   "straddle_over_implied": 1.0507215305,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"NCNO261218C00020000\", \"option_type\": \"call\", \"strike\": 20.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.4905714285714287, \"entry_spread\": 0.1702076, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"NCNO261218P00020000\", \"option_type\": \"put\", \"strike\": 20.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 1.3712, \"entry_spread\": 0.21135016, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"NCNO261218C00025000\", \"option_type\": \"call\", \"strike\": 25.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.26416666666666666, \"entry_spread\": 0.42378916666666666, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"NCNO261218P00015000\", \"option_type\": \"put\", \"strike\": 15.0, \"expiry\": \"2026-12-18\", \"side\": 1, \"entry_price\": 0.19, \"entry_spread\": 1.2, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "NCNO261218C00020000",
+   "call_entry": 1.4905714286,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.1702076,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "NCNO261218P00020000",
+   "put_entry": 1.3712,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.21135016,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "2-10B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.135,
+   "spot": 20.175,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.698,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F4",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": 259.2395238095,
+   "wing_call_id": "NCNO261218C00025000",
+   "wing_call_entry": 0.2641666667,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.4237891667,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "NCNO261218P00015000",
+   "wing_put_entry": 0.19,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 1.2,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "NTAP",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-18T00:00:00.000",
+   "k": 180.0,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 17979.0,
+   "credit_entry": 22.9961904762,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 95.4485424558,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1225969467,
+   "stress_loss_usd": 4226.757952381,
+   "risk_usd": 4226.757952381,
+   "straddle_over_implied": 1.057073035,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 13,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"NTAP261218C00180000\", \"option_type\": \"call\", \"strike\": 180.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 10.622619047619047, \"entry_spread\": 0.09500278571428572, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"NTAP261218P00180000\", \"option_type\": \"put\", \"strike\": 180.0, \"expiry\": \"2026-12-18\", \"side\": -1, \"entry_price\": 12.373571428571429, \"entry_spread\": 0.07061764285714285, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "NTAP261218C00180000",
+   "call_entry": 10.6226190476,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0950027857,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "NTAP261218P00180000",
+   "put_entry": 12.3735714286,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0706176429,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.121,
+   "spot": 179.79,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.62,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "PASS",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "OKTA",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "SS",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 207.5,
+   "k_up": null,
+   "k_dn": null,
+   "contracts": 1,
+   "notional_usd": 20656.0,
+   "credit_entry": 29.2771554341,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 52.3221640182,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 4,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1392037848,
+   "stress_loss_usd": 7297.0044565877,
+   "risk_usd": 7297.0044565877,
+   "straddle_over_implied": 0.8590109685,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"OKTA261204C00207500\", \"option_type\": \"call\", \"strike\": 207.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 13.865925925925925, \"entry_spread\": 0.03897674074074074, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"OKTA261204P00207500\", \"option_type\": \"put\", \"strike\": 207.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 15.41122950819672, \"entry_spread\": 0.031145774590163936, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "OKTA261204C00207500",
+   "call_entry": 13.8659259259,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0389767407,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "OKTA261204P00207500",
+   "put_entry": 15.4112295082,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0311457746,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.165,
+   "spot": 206.56,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.855,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F7",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": null,
+   "wing_call_id": null,
+   "wing_call_entry": null,
+   "wing_call_entry_tier": null,
+   "wing_call_entry_spread": null,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": null,
+   "wing_put_entry": null,
+   "wing_put_entry_tier": null,
+   "wing_put_entry_spread": null,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  },
+  {
+   "ticker": "OKTA",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "expiry": "2026-12-04T00:00:00.000",
+   "k": 207.5,
+   "k_up": 275.0,
+   "k_dn": 138.0,
+   "contracts": 1,
+   "notional_usd": 20656.0,
+   "credit_entry": 28.701695948,
+   "debit_exit": null,
+   "gross_usd": null,
+   "entry_cost_usd": 70.215672543,
+   "exit_cost_usd": null,
+   "cost_usd": null,
+   "net_usd": null,
+   "n_touches": 8,
+   "gross_pct": null,
+   "cost_pct": null,
+   "net_pct": null,
+   "credit_net_pct": 0.1355516035,
+   "stress_loss_usd": null,
+   "risk_usd": 4079.8304052043,
+   "straddle_over_implied": 0.8590109685,
+   "exit_tier_max": null,
+   "entry_tier_max": 1,
+   "model_exit": null,
+   "model_entry": false,
+   "dte": 3,
+   "legs_json": "[{\"name\": \"call\", \"option_chain_id\": \"OKTA261204C00207500\", \"option_type\": \"call\", \"strike\": 207.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 13.865925925925925, \"entry_spread\": 0.03897674074074074, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"put\", \"option_chain_id\": \"OKTA261204P00207500\", \"option_type\": \"put\", \"strike\": 207.5, \"expiry\": \"2026-12-04\", \"side\": -1, \"entry_price\": 15.41122950819672, \"entry_spread\": 0.031145774590163936, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_call\", \"option_chain_id\": \"OKTA261204C00275000\", \"option_type\": \"call\", \"strike\": 275.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.4392094861660079, \"entry_spread\": 0.290192581027668, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"wing_put\", \"option_chain_id\": \"OKTA261204P00138000\", \"option_type\": \"put\", \"strike\": 138.0, \"expiry\": \"2026-12-04\", \"side\": 1, \"entry_price\": 0.13625, \"entry_spread\": 1.500292375, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+   "call_id": "OKTA261204C00207500",
+   "call_entry": 13.8659259259,
+   "call_entry_tier": 1,
+   "call_entry_spread": 0.0389767407,
+   "call_exit": null,
+   "call_exit_tier": null,
+   "call_exit_spread": null,
+   "put_id": "OKTA261204P00207500",
+   "put_entry": 15.4112295082,
+   "put_entry_tier": 1,
+   "put_entry_spread": 0.0311457746,
+   "put_exit": null,
+   "put_exit_tier": null,
+   "put_exit_spread": null,
+   "sector": "Technology",
+   "mcap_bucket": "10-50B",
+   "timing": "postmarket",
+   "how": "labelled",
+   "regime_pre": "PULLBACK",
+   "vix_pre": 19.2600002289,
+   "month": "2026-12",
+   "season": "off",
+   "implied": 0.165,
+   "spot": 206.56,
+   "realized_move": null,
+   "gap_signed": null,
+   "iv30d_pre": 0.855,
+   "iv30d_post": null,
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "gate_verdict": "F7",
+   "variant": "A1",
+   "cap_pass": true,
+   "cap_rank": 0,
+   "max_loss_usd": 4079.8304052043,
+   "wing_call_id": "OKTA261204C00275000",
+   "wing_call_entry": 0.4392094862,
+   "wing_call_entry_tier": 1.0,
+   "wing_call_entry_spread": 0.290192581,
+   "wing_call_exit": null,
+   "wing_call_exit_tier": null,
+   "wing_call_exit_spread": null,
+   "wing_put_id": "OKTA261204P00138000",
+   "wing_put_entry": 0.13625,
+   "wing_put_entry_tier": 1.0,
+   "wing_put_entry_spread": 1.500292375,
+   "wing_put_exit": null,
+   "wing_put_exit_tier": null,
+   "wing_put_exit_spread": null
+  }
+ ],
+ "exploration_dropped": [
+  {
+   "ticker": "ASAN",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "both",
+   "reason": "no_atm_pair"
+  },
+  {
+   "ticker": "CRDO",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "reason": "unmarkable_wing_entry"
+  },
+  {
+   "ticker": "DCI",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "both",
+   "reason": "no_atm_pair"
+  },
+  {
+   "ticker": "GTLB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "reason": "unmarkable_wing_entry"
+  },
+  {
+   "ticker": "HQY",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "both",
+   "reason": "no_atm_pair"
+  },
+  {
+   "ticker": "MDB",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "reason": "unmarkable_wing_entry"
+  },
+  {
+   "ticker": "NTAP",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "IC",
+   "reason": "unmarkable_wing_entry"
+  },
+  {
+   "ticker": "SIG",
+   "E": "2026-12-02T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "both",
+   "reason": "no_atm_pair"
+  },
+  {
+   "ticker": "TCOM",
+   "E": "2026-12-01T00:00:00.000",
+   "pre": "2026-12-01T00:00:00.000",
+   "post": "2026-12-02T00:00:00.000",
+   "structure": "both",
+   "reason": "no_atm_pair"
+  }
+ ],
+ "ledger": {
+  "emitted": 7,
+  "skipped": 0,
+  "graded": 4,
+  "ledger_open": true,
+  "exploration_emitted": 14,
+  "exploration_skipped": 0,
+  "wb_emitted": 135,
+  "wb_graded": 464
+ },
+ "sb_state": {
+  "date": "2026-12-01",
+  "index_vol_through": "2026-12-01",
+  "is_entry_day": false,
+  "gate": {
+   "SPY": {
+    "date": "2026-12-01",
+    "asof": "2026-11-30",
+    "reason": "OFF:G2",
+    "on": false,
+    "known": true,
+    "vix": 21.96,
+    "vix3m": 22.63,
+    "x": 21.96,
+    "x_median": 23.36
+   },
+   "QQQ": {
+    "date": "2026-12-01",
+    "asof": "2026-11-30",
+    "reason": "OFF:G2",
+    "on": false,
+    "known": true,
+    "vix": 21.96,
+    "vix3m": 22.63,
+    "x": 30.46,
+    "x_median": 33.01
+   }
+  },
+  "gate_next": {
+   "SPY": {
+    "date": "2026-12-02",
+    "asof": "2026-12-01",
+    "reason": "UNKNOWN:null input at 2026-12-01",
+    "on": false,
+    "known": false,
+    "vix": null,
+    "vix3m": null,
+    "x": null,
+    "x_median": null
+   },
+   "QQQ": {
+    "date": "2026-12-02",
+    "asof": "2026-12-01",
+    "reason": "UNKNOWN:null input at 2026-12-01",
+    "on": false,
+    "known": false,
+    "vix": null,
+    "vix3m": null,
+    "x": null,
+    "x_median": null
+   }
+  },
+  "candidates": [],
+  "skipped": [],
+  "graded": [],
+  "unsettled": [],
+  "exploration": [],
+  "exploration_skipped": [],
+  "open_positions": {
+   "QQQ-IC": 1,
+   "QQQ-PS": 1
+  },
+  "running": [
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "QQQ-IC",
+    "n": 6,
+    "mean_ror": -0.10726208535285052,
+    "nw_t": -1.1058436842015547,
+    "net_usd_total": -2892.7394145078497
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "QQQ-PS",
+    "n": 7,
+    "mean_ror": -0.1969646787708454,
+    "nw_t": -2.353908039842648,
+    "net_usd_total": -5790.260323161248
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "SPY-IC",
+    "n": 3,
+    "mean_ror": -0.23561841149449658,
+    "nw_t": -1.2445720075593976,
+    "net_usd_total": -2411.0348542007987
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "SPY-PS",
+    "n": 6,
+    "mean_ror": -0.10145681452055823,
+    "nw_t": -0.7712952605819479,
+    "net_usd_total": -2087.283139724597
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "QQQ-IC",
+    "n": 7,
+    "mean_ror": -0.07612268799484415,
+    "nw_t": -1.0886782403974156,
+    "net_usd_total": -2395.5273222655915
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "QQQ-PS",
+    "n": 9,
+    "mean_ror": -0.1368845337016654,
+    "nw_t": -1.874001341339121,
+    "net_usd_total": -5217.100409252008
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "SPY-IC",
+    "n": 5,
+    "mean_ror": -0.1158188323300888,
+    "nw_t": -0.7504348843735804,
+    "net_usd_total": -2059.261661026301
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "SPY-PS",
+    "n": 9,
+    "mean_ror": -0.050748959642762714,
+    "nw_t": -0.6018265796456811,
+    "net_usd_total": -1661.5655466593232
+   }
+  ],
+  "ledger": {
+   "emitted": 0,
+   "skipped": 0,
+   "graded": 0,
+   "ledger_open": true,
+   "exploration_emitted": 0,
+   "exploration_skipped": 0
+  },
+  "refresh": {
+   "ok": true,
+   "through": "2026-12-01"
+  }
+ },
+ "watch_basket": {
+  "available": true,
+  "reason": null,
+  "universe_n": 2001,
+  "count_distribution": {
+   "bull": {
+    "0": 765,
+    "1": 700,
+    "2": 426,
+    "3": 98,
+    "4": 12,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "bear": {
+    "0": 763,
+    "1": 769,
+    "2": 356,
+    "3": 99,
+    "4": 12,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   }
+  },
+  "top_bull": [
+   {
+    "ticker": "CTRI",
+    "bull": 4,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "EQPT",
+    "bull": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING",
+     "C-OIBUILD"
+    ]
+   },
+   {
+    "ticker": "FELE",
+    "bull": 4,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "KAI",
+    "bull": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "KYN",
+    "bull": 4,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP"
+    ]
+   },
+   {
+    "ticker": "MDGL",
+    "bull": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "NFG",
+    "bull": 4,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-POC-LOSS"
+    ]
+   },
+   {
+    "ticker": "PLUS",
+    "bull": 4,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "RAPP",
+    "bull": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "TDW",
+    "bull": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "THRM",
+    "bull": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "VRNS",
+    "bull": 4,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "ABM",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "ADP",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AEIS",
+    "bull": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AFG",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AGX",
+    "bull": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-CROWD"
+    ]
+   },
+   {
+    "ticker": "AIZ",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "ALK",
+    "bull": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "ARMK",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ]
+   }
+  ],
+  "top_bear": [
+   {
+    "ticker": "GME",
+    "bear": 5,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "LULU",
+    "bear": 5,
+    "true_ids": [
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "ADBE",
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-POC-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AMBA",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "BMNR",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "BOH",
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "BSP",
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "CRCL",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "GLXY",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "HIMS",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "MCHB",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "NHI",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "ORCL",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "WHR",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AAOI",
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "ACAD",
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "ACI",
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AG",
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AI",
+    "bear": 3,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD"
+    ]
+   },
+   {
+    "ticker": "APLD",
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ]
+   }
+  ],
+  "long": [
+   {
+    "ticker": "ABM",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AEIS",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AIZ",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ALK",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ASND",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ASR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ATR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AWR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BEN",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CB",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CCK",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CIGI",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CTRI",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DD",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DEO",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DRH",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ECG",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "EME",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "EQT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FELE",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FOUR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FWONA",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FWONK",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GFF",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HLT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HONA",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ICE",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ITT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "KYN",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LASR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LNG",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MDGL",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MLM",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MMM",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MSI",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MWH",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MYE",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV-D",
+     "C-AVWAP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MZTI",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "NATL",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "OSW",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PG",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PLUS",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PPC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "RXO",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "SOLS",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TALO",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TDG",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TECH",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "THRM",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TPC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "VCTR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "VLTO",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "VNT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "VRNS",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "VRSN",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WDFC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   }
+  ],
+  "short": [
+   {
+    "ticker": "AAOI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ACAD",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ACI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ADBE",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-POC-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AMBA",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "APLD",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ASST",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "ASTS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BABA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BBWI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BIDU",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BMNR",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "BSP",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BURL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BXSL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CDP",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CFR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CHEF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CNA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "COIN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CORT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "CRCL",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "CTBI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-POC-LOSS",
+     "C-POC-A-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-OIBUILD"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DEA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DOCU",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FIG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "FLG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FLNG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "FLUT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FRHC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FSLR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GLXY",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GME",
+    "bull": 0,
+    "bear": 5,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GRBK",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "HIMS",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "HL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HOPE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-POC-A-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "HYMC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IMKTA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IONQ",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IREN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "KR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "L",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LEN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "LMAT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LOGI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LUNR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MAT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MBIN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MCHB",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MESO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "MSTR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "NBIS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "NHI",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "NOW",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "NVCR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "OKLO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ORCL",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PAAS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PCVX",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PRDO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "RACE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "RBRK",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "RDDT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SEZL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SIG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "SKHY",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SMMT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SOFI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "UGI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "UPST",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "UVSP",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "WAL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WDAY",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WHR",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WOLF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   }
+  ],
+  "vol": [
+   {
+    "ticker": "AAL",
+    "bull": 0,
+    "bear": 2,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-VOL",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   }
+  ],
+  "conflict": [
+   {
+    "ticker": "AGX",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ARCC",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "AWK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BATRK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BHF",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-DIV-D",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BKV",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BL",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BLBD",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BLSH",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BX",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CASH",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CBRS",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CCEP",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CHD",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CHE",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CINF",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CLS",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CMPR",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "CNR",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CODI",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CORZ",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CPAY",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CRTO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CTAS",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CUBE",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CVNA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CVSA",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DELL",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DNLI",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DOX",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DYN",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ENR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "EPRT",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-POC-A",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "EYE",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FICO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-SWING",
+     "C-LOW",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FIZZ",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FLR",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FLY",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FPS",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FRT",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FRVO",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "GOLF",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "GSK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "HOG",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "HSAI",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "IPAR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "KARD",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "KNF",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "KOD",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "KSS",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MCY",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MP",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MU",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "NFG",
+    "bull": 4,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "OCSL",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "OKE",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "OTTR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV-D",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PLTR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PRAX",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PTCT",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-LOW",
+     "C-SHORT",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "QXO",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "RBA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "REPL",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "RIOT",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ROIV",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING",
+     "C-SHORT",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "SAIL",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "SEI",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "SFM",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "SHC",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "SMA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "STRA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "STRF",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TEX",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TGT",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TNDM",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV-D",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TPL",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TRVI",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "UBER",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-POC-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "USFD",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "VSAT",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "WDC",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "WLDN",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "WSO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   }
+  ],
+  "ledger_open": true,
+  "wb_emitted": 135,
+  "wb_skipped": 0,
+  "wb_graded": 464,
+  "borrow": {
+   "asof": "2026-12-01",
+   "stale_days": 0,
+   "names_with_fee": 1994
+  },
+  "elapsed_s": 64.53
+ },
+ "sc_state": {
+  "date": "2026-12-01",
+  "is_entry_day": false,
+  "ledger_open": true,
+  "funnel": {},
+  "candidates": [],
+  "graded": [],
+  "unsettled": [],
+  "exploration": {
+   "names": 0,
+   "by_verdict": {},
+   "graded": 0
+  },
+  "open_book": {
+   "sb_open": true,
+   "sleeves": [
+    {
+     "pair": "C1-SS",
+     "positions": 5,
+     "open_risk_usd": 7539.378788166545,
+     "budget_usd": 8000.0,
+     "max_sector_positions": 2
+    },
+    {
+     "pair": "C1-IB",
+     "positions": 5,
+     "open_risk_usd": 3846.944786558677,
+     "budget_usd": 4000.0,
+     "max_sector_positions": 2
+    },
+    {
+     "pair": "C2-SS",
+     "positions": 4,
+     "open_risk_usd": 6172.039812440056,
+     "budget_usd": 8000.0,
+     "max_sector_positions": 2
+    },
+    {
+     "pair": "C2-IB",
+     "positions": 4,
+     "open_risk_usd": 3034.1136679467195,
+     "budget_usd": 4000.0,
+     "max_sector_positions": 2
+    }
+   ]
+  },
+  "running": [
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C1-SS",
+    "n": 10,
+    "weeks": 4,
+    "mean_ror": -0.10766121196611875,
+    "nw_t": -1.499576871233223,
+    "net_usd_total": -1931.4563690655216
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C1-IB",
+    "n": 10,
+    "weeks": 4,
+    "mean_ror": -0.2100362690062832,
+    "nw_t": -1.6342696632175253,
+    "net_usd_total": -2220.6305433311354
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C2-SS",
+    "n": 9,
+    "weeks": 4,
+    "mean_ror": -0.09809007840903008,
+    "nw_t": -1.451486551405046,
+    "net_usd_total": -1660.4145414405214
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C2-IB",
+    "n": 9,
+    "weeks": 4,
+    "mean_ror": -0.19474501628936158,
+    "nw_t": -1.5982318668535742,
+    "net_usd_total": -1937.6220381741937
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "exploration",
+    "pair": "C1-SS",
+    "n": 554,
+    "weeks": 5,
+    "mean_ror": -0.17553352918836068,
+    "nw_t": -19.941946243045802,
+    "net_usd_total": -673244.5276940239
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "exploration",
+    "pair": "C1-IB",
+    "n": 549,
+    "weeks": 5,
+    "mean_ror": -0.27800481786665665,
+    "nw_t": -16.319460041616665,
+    "net_usd_total": -559101.6059420934
+   }
+  ],
+  "progress": [
+   {
+    "pair": "C1-SS",
+    "forward_weeks": 4,
+    "required": 40
+   },
+   {
+    "pair": "C1-IB",
+    "forward_weeks": 4,
+    "required": 40
+   },
+   {
+    "pair": "C2-SS",
+    "forward_weeks": 4,
+    "required": 40
+   },
+   {
+    "pair": "C2-IB",
+    "forward_weeks": 4,
+    "required": 40
+   }
+  ],
+  "ledger": {
+   "emitted": 0,
+   "skipped": 0,
+   "exploration_emitted": 0,
+   "exploration_skipped": 0,
+   "graded": 0
+  }
+ }
+}
