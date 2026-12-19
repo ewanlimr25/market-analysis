@@ -1,0 +1,345 @@
+{
+ "schema": "n1.0",
+ "policy_id": "sheet-1.0",
+ "ticker": "LRCX",
+ "date": "2026-12-18",
+ "generated": "2026-12-19T04:25:27+00:00",
+ "E": 100000.0,
+ "direction": null,
+ "liquidity": {
+  "can_price": false,
+  "failing": "L6",
+  "contracts": 792,
+  "hot_chain_days": 21,
+  "adv_usd": 2710251341.837387,
+  "atm_spread": null,
+  "tier": null,
+  "atm_strike": null,
+  "atm_expiry": "2027-01-15",
+  "verdicts": {
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": true,
+   "L5": true,
+   "L6": false
+  },
+  "source": {
+   "issue_type": "screener 2026-12-18",
+   "close": "screener 2026-12-18",
+   "contracts": "daily_contract 2026-12-18",
+   "hot_chain_days": "daily_contract 2026-11-19..2026-12-18 (21 sessions)",
+   "adv_usd": "prices.parquet 20 sessions to 2026-12-18",
+   "atm_spread": "daily_contract late window 2026-12-18",
+   "tier": "engine.marking.print_mark late, daily_contract 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "liquidity.atm_spread",
+    "reason": "no ATM pair within 2.5% of 197.18 at 2027-01-15 with 5+ lots on both legs"
+   }
+  ]
+ },
+ "events": {
+  "earnings": {
+   "date": "2027-01-26",
+   "session": "unknown",
+   "session_date": "2027-01-27",
+   "sources": [
+    {
+     "name": "finnhub",
+     "date": "2027-01-26",
+     "hour": null
+    },
+    {
+     "name": "screener",
+     "date": "2027-01-27",
+     "hour": "unknown"
+    },
+    {
+     "name": "yfinance",
+     "date": null,
+     "hour": null
+    }
+   ],
+   "confirmed": true,
+   "days_to": 40
+  },
+  "ex_div": null,
+  "expiries": [
+   "2026-12-31",
+   "2027-01-08"
+  ],
+  "macro": [
+   {
+    "date": "2027-01-27",
+    "event": "FOMC"
+   }
+  ],
+  "x1_window_end": "2027-01-27",
+  "source": {
+   "earnings": "finnhub /calendar/earnings + screener 2026-12-18 + yfinance calendar",
+   "ex_div": "screener 2026-12-18",
+   "expiries": "daily_contract 2026-12-18",
+   "macro": "FOMC published calendar (engine.name.data.FOMC_DATES)"
+  },
+  "nulls": []
+ },
+ "premium": {
+  "iv30d": 0.581,
+  "iv_pct_own": 20.634920634920633,
+  "rv5_21": 55.40026774203739,
+  "rv_c2c_21": 94.49935323429851,
+  "spread_rv5": 2.6997322579626015,
+  "spread_c2c": -36.399353234298516,
+  "slope": null,
+  "earnings_history": [
+   {
+    "E": "2026-07-29",
+    "implied_move": 0.0789468116021735,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.17978995054423108,
+    "ratio": 2.277355435837275
+   },
+   {
+    "E": "2026-10-21",
+    "implied_move": 0.115,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.11755685728734877,
+    "ratio": 1.0222335416291197
+   }
+  ],
+  "median_ratio_8": 1.6497944887331975,
+  "sc": {
+   "pass": false,
+   "failing": "F3",
+   "expiry": null,
+   "dte_cal": null,
+   "sigma_hold": null,
+   "verdicts": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "F4": true,
+    "F5": null,
+    "F6": true,
+    "F7": null,
+    "F8": null,
+    "F9": null
+   }
+  },
+  "sa": null,
+  "x1": false,
+  "verdict": "CHEAP",
+  "source": {
+   "iv30d": "screener 2026-12-18 (a decimal, as the screener carries it)",
+   "iv_pct_own": "screener 2026-06-23..2026-12-18 (126 sessions)",
+   "rv5_21": "intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date)",
+   "rv_c2c_21": "daily bars close-to-close, 21 returns 2026-11-19..2026-12-18",
+   "spread_rv5": "vol points: 100 x iv30d (screener 2026-12-18) - rv5_21 (intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date))",
+   "spread_c2c": "vol points: 100 x iv30d (screener 2026-12-18) - rv_c2c_21 (daily bars close-to-close, 21 returns 2026-11-19..2026-12-18)",
+   "slope": "none 2026-12-18 ATM IV at 2026-12-31 then 2027-01-08, vol points",
+   "earnings_history": "earnings_events <= 2026-10-21 + earnings_history/events.parquet <= 2026-07-29",
+   "sc": "engine.strategies.sc_filters.evaluate_name on SC_PARAMS, daily_contract 2026-12-18",
+   "sa": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "premium.slope",
+    "reason": "no live chain to read ATM IV from"
+   }
+  ]
+ },
+ "range": {
+  "straddle_front": {
+   "expiry": "2026-12-31",
+   "strike": 197.5,
+   "mark": 15.925,
+   "mark_source": "daily_contract tier 2",
+   "tier": 2
+  },
+  "box_1s_front": 15.925,
+  "box_1s_21": 32.84378418968092,
+  "atr14": 13.819470726534698,
+  "gex_total": null,
+  "gex_sign": null,
+  "zero_gamma": null,
+  "zero_gamma_all_crossings": [],
+  "spot": 197.18,
+  "source": {
+   "straddle_front": "daily_contract tier 2",
+   "box_1s_front": "daily_contract tier 2",
+   "box_1s_21": "screener 2026-12-18",
+   "atr14": "earnings_history/bars <= 2026-12-18",
+   "gex_total": "none 2026-12-18",
+   "gex_sign": "none 2026-12-18",
+   "zero_gamma": "none 2026-12-18",
+   "spot": "screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "gex_total",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'LRCX': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "zero_gamma",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'LRCX': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   }
+  ]
+ },
+ "flags": {
+  "borrow": {
+   "fee": 0.25,
+   "available": 10000000.0,
+   "date": "2026-12-18",
+   "decile": 0.12332967690466694,
+   "stale_days": 0
+  },
+  "si": {
+   "pct_float": null,
+   "dtc": 2.24,
+   "settlement": "2026-11-30",
+   "publication": "2026-12-11",
+   "position": 32195567.0
+  },
+  "beta_250": 3.178940195476609,
+  "beta_n": 249,
+  "analyst": [],
+  "analyst_n": 0,
+  "form4": {
+   "buys": 0,
+   "sells": 0,
+   "other": 3,
+   "rows": [
+    {
+     "date": "2026-11-20",
+     "name": "Rammohan Karthikeyan",
+     "code": "G",
+     "shares": -1514.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-11-20",
+     "name": "Rammohan Karthikeyan",
+     "code": "A",
+     "shares": 1524.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-11-20",
+     "name": "Rammohan Karthikeyan",
+     "code": "G",
+     "shares": -1524.0,
+     "price": 0.0
+    }
+   ]
+  },
+  "vix": {
+   "vix": 17.39,
+   "vix3m": 20.29,
+   "vxn": 23.53,
+   "term": "contango",
+   "date": "2026-12-18"
+  },
+  "regime": "CHOP/REBOUND-THRUST",
+  "regime_asof": "2026-12-18",
+  "regime_stale": false,
+  "x2": false,
+  "x2_reason": null,
+  "x5": false,
+  "source": {
+   "borrow": "borrow (IBKR) 2026-12-18",
+   "si": "short_interest (FINRA) settlement 2026-11-30, published 2026-12-11 + short float n/a",
+   "beta_250": "earnings_history/bars x SPY 250 sessions to 2026-12-18",
+   "analyst": "yfinance upgrades_downgrades <= 2026-12-18",
+   "form4": "finnhub /stock/insider-transactions <= 2026-12-18",
+   "vix": "index_vol 2026-12-18",
+   "regime": "_regime.classify_regime asof 2026-12-18",
+   "x2": "borrow (IBKR) 2026-12-18",
+   "x5": "short float None"
+  },
+  "nulls": [
+   {
+    "field": "si.pct_float",
+    "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "x5",
+    "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+   }
+  ]
+ },
+ "context": {
+  "ret_21": -0.06845564141593086,
+  "ret_63": -0.3476909042210633,
+  "w52_pos": 0.12723324656702079,
+  "flow_pct_universe": 0.38514207463197536,
+  "flow_pct_self": 23.015873015873016,
+  "vol_pct_universe": 45.51193358699412,
+  "vol_pct_self": 69.04761904761905,
+  "net_premium": -6061040.0,
+  "volume_ratio": 0.7709753644923986,
+  "universe_n": 5842,
+  "self_n": 63,
+  "sentence": "Direction: no input on this sheet has a measured directional edge at 1\u20134 weeks; the engine emits none.",
+  "source": {
+   "ret_21": "earnings_history/bars <= 2026-12-18",
+   "ret_63": "earnings_history/bars <= 2026-12-18",
+   "w52_pos": "earnings_history/bars 252 sessions to 2026-12-18",
+   "net_premium": "screener 2026-12-18",
+   "volume_ratio": "screener 2026-12-18",
+   "flow_pct_universe": "screener universe 2026-12-18",
+   "vol_pct_universe": "screener universe 2026-12-18",
+   "flow_pct_self": "screener 63 sessions to 2026-12-18",
+   "vol_pct_self": "screener 63 sessions to 2026-12-18",
+   "sentence": "DESIGN/70 \u00a74F, DECISIONS D3 (frozen 2026-09-20)"
+  },
+  "nulls": []
+ },
+ "structures": [],
+ "ledger_rows": [],
+ "context_read": "none",
+ "inputs_dir": "analyses/ticker/LRCX/2026-12-18/inputs",
+ "nulls": [
+  {
+   "field": "chain",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'LRCX': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "short_interest.short_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "earnings_dates.yfinance",
+   "reason": "yfinance calendar: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "liquidity.atm_spread",
+   "reason": "no ATM pair within 2.5% of 197.18 at 2027-01-15 with 5+ lots on both legs"
+  },
+  {
+   "field": "premium.slope",
+   "reason": "no live chain to read ATM IV from"
+  },
+  {
+   "field": "range.gex_total",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'LRCX': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "range.zero_gamma",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'LRCX': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.si.pct_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.x5",
+   "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+  }
+ ]
+}

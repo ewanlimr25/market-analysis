@@ -1,0 +1,332 @@
+{
+ "schema": "n1.0",
+ "policy_id": "sheet-1.0",
+ "ticker": "SMR",
+ "date": "2026-12-18",
+ "generated": "2026-12-19T04:25:40+00:00",
+ "E": 100000.0,
+ "direction": null,
+ "liquidity": {
+  "can_price": false,
+  "failing": "L2",
+  "contracts": 223,
+  "hot_chain_days": 21,
+  "adv_usd": 103033314.06331182,
+  "atm_spread": null,
+  "tier": null,
+  "atm_strike": null,
+  "atm_expiry": "2027-01-15",
+  "verdicts": {
+   "L1": true,
+   "L2": false,
+   "L3": false,
+   "L4": true,
+   "L5": true,
+   "L6": false
+  },
+  "source": {
+   "issue_type": "screener 2026-12-18",
+   "close": "screener 2026-12-18",
+   "contracts": "daily_contract 2026-12-18",
+   "hot_chain_days": "daily_contract 2026-11-19..2026-12-18 (21 sessions)",
+   "adv_usd": "prices.parquet 20 sessions to 2026-12-18",
+   "atm_spread": "daily_contract late window 2026-12-18",
+   "tier": "engine.marking.print_mark late, daily_contract 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "liquidity.atm_spread",
+    "reason": "no ATM pair within 2.5% of 3.105 at 2027-01-15 with 5+ lots on both legs"
+   }
+  ]
+ },
+ "events": {
+  "earnings": {
+   "date": "2027-02-24",
+   "session": "post",
+   "session_date": "2027-02-25",
+   "sources": [
+    {
+     "name": "finnhub",
+     "date": "2027-02-24",
+     "hour": "amc"
+    },
+    {
+     "name": "screener",
+     "date": "2027-02-25",
+     "hour": "unknown"
+    },
+    {
+     "name": "yfinance",
+     "date": null,
+     "hour": null
+    }
+   ],
+   "confirmed": true,
+   "days_to": 69
+  },
+  "ex_div": null,
+  "expiries": [
+   "2026-12-31",
+   "2027-01-08"
+  ],
+  "macro": [
+   {
+    "date": "2027-01-27",
+    "event": "FOMC"
+   }
+  ],
+  "x1_window_end": "2027-02-25",
+  "source": {
+   "earnings": "finnhub /calendar/earnings + screener 2026-12-18 + yfinance calendar",
+   "ex_div": "screener 2026-12-18",
+   "expiries": "daily_contract 2026-12-18",
+   "macro": "FOMC published calendar (engine.name.data.FOMC_DATES)"
+  },
+  "nulls": [
+   {
+    "field": "events.ex_div",
+    "reason": "screener next_dividend_date is not a date: 'NaT'"
+   }
+  ]
+ },
+ "premium": {
+  "iv30d": 0.981,
+  "iv_pct_own": 67.46031746031747,
+  "rv5_21": 86.06186611850251,
+  "rv_c2c_21": 100.68000493227913,
+  "spread_rv5": 12.038133881497487,
+  "spread_c2c": -2.580004932279138,
+  "slope": null,
+  "earnings_history": [
+   {
+    "E": "2026-05-07",
+    "implied_move": 0.072390552844734,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.0023847164668625576,
+    "ratio": 0.03294237125080931
+   },
+   {
+    "E": "2026-08-05",
+    "implied_move": 0.0917221506419256,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.009594898879514036,
+    "ratio": 0.10460830685241554
+   }
+  ],
+  "median_ratio_8": 0.06877533905161243,
+  "sc": {
+   "pass": false,
+   "failing": "F2",
+   "expiry": null,
+   "dte_cal": null,
+   "sigma_hold": null,
+   "verdicts": {
+    "F1": true,
+    "F2": false,
+    "F3": true,
+    "F4": true,
+    "F5": null,
+    "F6": false,
+    "F7": null,
+    "F8": null,
+    "F9": null
+   }
+  },
+  "sa": null,
+  "x1": false,
+  "verdict": "FAIR",
+  "source": {
+   "iv30d": "screener 2026-12-18 (a decimal, as the screener carries it)",
+   "iv_pct_own": "screener 2026-06-23..2026-12-18 (126 sessions)",
+   "rv5_21": "intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date)",
+   "rv_c2c_21": "daily bars close-to-close, 21 returns 2026-11-19..2026-12-18",
+   "spread_rv5": "vol points: 100 x iv30d (screener 2026-12-18) - rv5_21 (intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date))",
+   "spread_c2c": "vol points: 100 x iv30d (screener 2026-12-18) - rv_c2c_21 (daily bars close-to-close, 21 returns 2026-11-19..2026-12-18)",
+   "slope": "none 2026-12-18 ATM IV at 2026-12-31 then 2027-01-08, vol points",
+   "earnings_history": "earnings_events <= 2026-08-05 + earnings_history/events.parquet <= 2026-08-05",
+   "sc": "engine.strategies.sc_filters.evaluate_name on SC_PARAMS, daily_contract 2026-12-18",
+   "sa": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "premium.slope",
+    "reason": "no live chain to read ATM IV from"
+   }
+  ]
+ },
+ "range": {
+  "straddle_front": {
+   "expiry": "2026-12-31",
+   "strike": 3.0,
+   "mark": 0.4347,
+   "mark_source": "daily_contract tier 2",
+   "tier": 2
+  },
+  "box_1s_front": 0.4347,
+  "box_1s_21": 0.8732624921958044,
+  "atr14": 0.3471523890060761,
+  "gex_total": null,
+  "gex_sign": null,
+  "zero_gamma": null,
+  "zero_gamma_all_crossings": [],
+  "spot": 3.105,
+  "source": {
+   "straddle_front": "daily_contract tier 2",
+   "box_1s_front": "daily_contract tier 2",
+   "box_1s_21": "screener 2026-12-18",
+   "atr14": "earnings_history/bars <= 2026-12-18",
+   "gex_total": "none 2026-12-18",
+   "gex_sign": "none 2026-12-18",
+   "zero_gamma": "none 2026-12-18",
+   "spot": "screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "gex_total",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'SMR': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "zero_gamma",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'SMR': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   }
+  ]
+ },
+ "flags": {
+  "borrow": {
+   "fee": 0.5109,
+   "available": 1200000.0,
+   "date": "2026-12-18",
+   "decile": 0.3881880733944954,
+   "stale_days": 0
+  },
+  "si": {
+   "pct_float": null,
+   "dtc": 3.44,
+   "settlement": "2026-11-30",
+   "publication": "2026-12-11",
+   "position": 98195525.0
+  },
+  "beta_250": 3.2968412117382107,
+  "beta_n": 249,
+  "analyst": [],
+  "analyst_n": 0,
+  "form4": {
+   "buys": 0,
+   "sells": 0,
+   "other": 0,
+   "rows": []
+  },
+  "vix": {
+   "vix": 17.39,
+   "vix3m": 20.29,
+   "vxn": 23.53,
+   "term": "contango",
+   "date": "2026-12-18"
+  },
+  "regime": "CHOP/REBOUND-THRUST",
+  "regime_asof": "2026-12-18",
+  "regime_stale": false,
+  "x2": false,
+  "x2_reason": null,
+  "x5": false,
+  "source": {
+   "borrow": "borrow (IBKR) 2026-12-18",
+   "si": "short_interest (FINRA) settlement 2026-11-30, published 2026-12-11 + short float n/a",
+   "beta_250": "earnings_history/bars x SPY 250 sessions to 2026-12-18",
+   "analyst": "yfinance upgrades_downgrades <= 2026-12-18",
+   "form4": "finnhub /stock/insider-transactions <= 2026-12-18",
+   "vix": "index_vol 2026-12-18",
+   "regime": "_regime.classify_regime asof 2026-12-18",
+   "x2": "borrow (IBKR) 2026-12-18",
+   "x5": "short float None"
+  },
+  "nulls": [
+   {
+    "field": "si.pct_float",
+    "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "x5",
+    "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+   }
+  ]
+ },
+ "context": {
+  "ret_21": -0.2071611671144078,
+  "ret_63": -0.6473265167137663,
+  "w52_pos": 0.027369484806356873,
+  "flow_pct_universe": 93.53817185895241,
+  "flow_pct_self": 83.33333333333333,
+  "vol_pct_universe": 87.00276720857835,
+  "vol_pct_self": 99.2063492063492,
+  "net_premium": 165553.0,
+  "volume_ratio": 1.3629099108807083,
+  "universe_n": 5842,
+  "self_n": 63,
+  "sentence": "Direction: no input on this sheet has a measured directional edge at 1\u20134 weeks; the engine emits none.",
+  "source": {
+   "ret_21": "earnings_history/bars <= 2026-12-18",
+   "ret_63": "earnings_history/bars <= 2026-12-18",
+   "w52_pos": "earnings_history/bars 252 sessions to 2026-12-18",
+   "net_premium": "screener 2026-12-18",
+   "volume_ratio": "screener 2026-12-18",
+   "flow_pct_universe": "screener universe 2026-12-18",
+   "vol_pct_universe": "screener universe 2026-12-18",
+   "flow_pct_self": "screener 63 sessions to 2026-12-18",
+   "vol_pct_self": "screener 63 sessions to 2026-12-18",
+   "sentence": "DESIGN/70 \u00a74F, DECISIONS D3 (frozen 2026-09-20)"
+  },
+  "nulls": []
+ },
+ "structures": [],
+ "ledger_rows": [],
+ "context_read": "none",
+ "inputs_dir": "analyses/ticker/SMR/2026-12-18/inputs",
+ "nulls": [
+  {
+   "field": "chain",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'SMR': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "short_interest.short_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "earnings_dates.yfinance",
+   "reason": "yfinance calendar: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "liquidity.atm_spread",
+   "reason": "no ATM pair within 2.5% of 3.105 at 2027-01-15 with 5+ lots on both legs"
+  },
+  {
+   "field": "events.ex_div",
+   "reason": "screener next_dividend_date is not a date: 'NaT'"
+  },
+  {
+   "field": "premium.slope",
+   "reason": "no live chain to read ATM IV from"
+  },
+  {
+   "field": "range.gex_total",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'SMR': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "range.zero_gamma",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'SMR': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.si.pct_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.x5",
+   "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+  }
+ ]
+}

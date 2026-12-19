@@ -3,27 +3,27 @@
 
 ## §4.3 reproduction and straddle checks
 
-E1 headline from `earnings_events`: N 5628 (ref 3260), 158 pre-dates, mean implied−realized +2.6762% (ref +1.5591%), t 10.92 (ref 7.24) — N match: False, mean match: False, t match: False.
+E1 headline from `earnings_events`: N 5654 (ref 3260), 162 pre-dates, mean implied−realized +2.6849% (ref +1.5591%), t 11.00 (ref 7.24) — N match: False, mean match: False, t match: False.
 
-(a) marked late straddle / vendor implied move on the 252 A1 events: mean 1.191, median 1.178, IQR 1.141–1.212 (07-29 spot check: 1.20).
+(a) marked late straddle / vendor implied move on the 254 A1 events: mean 1.188, median 1.178, IQR 1.140–1.211 (07-29 spot check: 1.20).
 
-(b) on the same events: proxy (implied−realized) +1.45%, marked SS gross +0.58%, cost 1.25%, net -0.67% of spot. Gap proxy→gross +0.87pp; gross→net 1.25pp.
+(b) on the same events: proxy (implied−realized) +1.45%, marked SS gross +0.59%, cost 1.25%, net -0.66% of spot. Gap proxy→gross +0.86pp; gross→net 1.25pp.
 
-Mean absolute realized move 8.15% vs mean marked straddle 11.26% of spot (the §4.3 comparison); exit debit 10.68%.
+Mean absolute realized move 8.16% vs mean marked straddle 11.23% of spot (the §4.3 comparison); exit debit 10.64%.
 
 
 ## Filter funnel (A1, first failing filter)
 
-5628 events → A1 252 traded, A2 160 traded (A2 sector cut removed 92).
+5654 events → A1 254 traded, A2 162 traded (A2 sector cut removed 92).
 
 | filter | first_fail_count |
 |---|---|
 | F1 | 0 |
-| F2 | 342 |
-| F3 | 1421 |
-| F4 | 865 |
-| F5 | 2004 |
-| F6 | 667 |
+| F2 | 343 |
+| F3 | 1432 |
+| F4 | 868 |
+| F5 | 2005 |
+| F6 | 675 |
 | F7 | 72 |
 | F8 | 5 |
 
@@ -32,8 +32,8 @@ Mean absolute realized move 8.15% vs mean marked straddle 11.26% of spot (the §
 
 | structure | n | entry_tier1 | entry_tier3_wing | exit_tier1 | exit_tier2 | exit_tier3_model | mean_entry_spread | mean_exit_spread | median_dte | share_dte_le5 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| IC | 252 | 140 | 84 | 121 | 28 | 103 | 0.0579 | 0.3017 | 5.00 | 0.5238 |
-| SS | 252 | 252 | 0 | 236 | 14 | 2 | 0.0579 | 0.3017 | 5.00 | 0.5238 |
+| IC | 254 | 141 | 85 | 122 | 28 | 104 | 0.0580 | 0.3032 | 4.50 | 0.5276 |
+| SS | 254 | 254 | 0 | 238 | 14 | 2 | 0.0580 | 0.3032 | 4.50 | 0.5276 |
 
 
 ## Primary table: mean net P&L in % of notional, t clustered by print date
@@ -52,10 +52,10 @@ Mean absolute realized move 8.15% vs mean marked straddle 11.26% of spot (the §
 | A1 | IC | S3 | 40 | 20 | -0.79% | -0.13% | 0.4000 | -1.43 | 0.1689 | +0.63% | +1.42% | 0.9127 |
 | A2 | SS | S3 | 32 | 18 | -0.26% | +0.28% | 0.5625 | -0.3317 | 0.7442 | +0.87% | +1.13% | 0.9205 |
 | A2 | IC | S3 | 32 | 18 | -0.56% | -0.10% | 0.4062 | -0.8750 | 0.3938 | +0.85% | +1.42% | 0.9205 |
-| A1 | SS | pooled | 252 | 87 | -0.67% | +0.25% | 0.5198 | -2.31 | 0.0232 | +0.58% | +1.25% | 1.19 |
-| A1 | IC | pooled | 252 | 87 | -1.12% | -0.64% | 0.3889 | -4.99 | 0.0000 | +0.57% | +1.69% | 1.19 |
-| A2 | SS | pooled | 160 | 79 | -0.21% | +0.25% | 0.5250 | -0.6840 | 0.4960 | +0.94% | +1.15% | 1.17 |
-| A2 | IC | pooled | 160 | 79 | -0.80% | -0.55% | 0.3750 | -3.26 | 0.0016 | +0.74% | +1.54% | 1.17 |
+| A1 | SS | pooled | 254 | 88 | -0.66% | +0.25% | 0.5197 | -2.31 | 0.0233 | +0.59% | +1.25% | 1.19 |
+| A1 | IC | pooled | 254 | 88 | -1.12% | -0.63% | 0.3898 | -5.00 | 0.0000 | +0.57% | +1.69% | 1.19 |
+| A2 | SS | pooled | 162 | 80 | -0.21% | +0.25% | 0.5247 | -0.6802 | 0.4984 | +0.94% | +1.15% | 1.16 |
+| A2 | IC | pooled | 162 | 80 | -0.79% | -0.54% | 0.3765 | -3.27 | 0.0016 | +0.75% | +1.54% | 1.16 |
 
 
 ## BH(0.10) across the four primary tests — S1
@@ -82,10 +82,10 @@ Mean absolute realized move 8.15% vs mean marked straddle 11.26% of spot (the §
 
 | variant | structure | n | mean_net_pct | t | p | bh_pass |
 |---|---|---|---|---|---|---|
-| A1 | SS | 252 | -0.67% | -2.31 | 0.0232 | yes |
-| A1 | IC | 252 | -1.12% | -4.99 | 0.0000 | yes |
-| A2 | SS | 160 | -0.21% | -0.6840 | 0.4960 | no |
-| A2 | IC | 160 | -0.80% | -3.26 | 0.0016 | yes |
+| A1 | SS | 254 | -0.66% | -2.31 | 0.0233 | yes |
+| A1 | IC | 254 | -1.12% | -5.00 | 0.0000 | yes |
+| A2 | SS | 162 | -0.21% | -0.6802 | 0.4984 | no |
+| A2 | IC | 162 | -0.79% | -3.27 | 0.0016 | yes |
 
 
 ## Deflated Sharpe (6 trials) — S1
@@ -112,30 +112,30 @@ Mean absolute realized move 8.15% vs mean marked straddle 11.26% of spot (the §
 
 | variant | structure | n | sr | sr_star | deflated_sr | dsr_prob | skew | kurt |
 |---|---|---|---|---|---|---|---|---|
-| A1 | SS | 252 | -0.1365 | 0.1467 | -0.2832 | 0.0000 | -2.18 | 9.66 |
-| A1 | IC | 252 | -0.3057 | 0.1467 | -0.4524 | 0.0000 | -1.53 | 7.29 |
-| A2 | SS | 160 | -0.0536 | 0.1467 | -0.2004 | 0.0038 | -2.10 | 10.80 |
-| A2 | IC | 160 | -0.2486 | 0.1467 | -0.3953 | 0.0000 | -1.75 | 10.07 |
+| A1 | SS | 254 | -0.1358 | 0.1466 | -0.2823 | 0.0000 | -2.19 | 9.74 |
+| A1 | IC | 254 | -0.3048 | 0.1466 | -0.4513 | 0.0000 | -1.54 | 7.35 |
+| A2 | SS | 162 | -0.0530 | 0.1466 | -0.1996 | 0.0037 | -2.12 | 10.93 |
+| A2 | IC | 162 | -0.2477 | 0.1466 | -0.3943 | 0.0000 | -1.77 | 10.20 |
 
 
 ## PBO (CSCV over 16 print-date blocks, pooled)
 
-- pbo: 0.03139083139083139
-- mean_logit: 1.2992604960239413
+- pbo: 0.031002331002331
+- mean_logit: 1.3003376478196833
 - n_combinations: 12870
 - n_configs: 4
 - n_blocks: 16
-- n_dates: 87
+- n_dates: 88
 
 
 ## Tail report — pooled
 
 | variant | structure | n | mean_net_pct | worst_event_pct | best_event_pct | mean_win_pct | worst_to_mean_win | worst_decile_share_of_loss | mean_without_worst_1pct | mean_without_best_1pct | skew | kurt | stress_breaches |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A1 | SS | 252 | -0.67% | -24.03% | +7.57% | +2.38% | 10.09 | 0.6232 | -0.40% | -0.76% | -2.18 | 6.66 | 4 |
-| A1 | IC | 252 | -1.12% | -18.78% | +7.10% | +1.93% | 9.73 | 0.4904 | -0.93% | -1.21% | -1.53 | 4.29 | 6 |
-| A2 | SS | 160 | -0.21% | -22.15% | +7.57% | +2.21% | 10.01 | 0.6644 | +0.04% | -0.30% | -2.10 | 7.80 | 0 |
-| A2 | IC | 160 | -0.80% | -18.78% | +5.52% | +1.91% | 9.82 | 0.5023 | -0.60% | -0.88% | -1.75 | 7.07 | 1 |
+| A1 | SS | 254 | -0.66% | -24.03% | +7.57% | +2.37% | 10.16 | 0.6230 | -0.40% | -0.76% | -2.19 | 6.74 | 4 |
+| A1 | IC | 254 | -1.12% | -18.78% | +7.10% | +1.91% | 9.83 | 0.4899 | -0.92% | -1.20% | -1.54 | 4.35 | 6 |
+| A2 | SS | 162 | -0.21% | -22.15% | +7.57% | +2.19% | 10.11 | 0.6639 | +0.04% | -0.29% | -2.12 | 7.93 | 0 |
+| A2 | IC | 162 | -0.79% | -18.78% | +5.52% | +1.88% | 9.98 | 0.5014 | -0.60% | -0.87% | -1.77 | 7.20 | 1 |
 
 Worst 10 events, A1 SS (pooled):
 
@@ -159,7 +159,7 @@ Worst 10 events, A1 IC (pooled):
 | DKNG | 2026-11-05 | 2026-11-05 | +12.90% | +21.30% | -18.78% | -441.69 |
 | TEAM | 2026-08-06 | 2026-08-06 | +12.18% | +35.31% | -16.41% | -1,808 |
 | TEAM | 2026-04-30 | 2026-04-30 | +10.79% | +29.58% | -16.17% | -1,109 |
-| CHWY | 2026-12-09 | 2026-12-08 | +11.80% | +28.25% | -14.19% | -291.88 |
+| CHWY | 2026-12-09 | 2026-12-08 | +11.80% | +28.25% | -14.16% | -291.24 |
 | QUBT | 2026-05-11 | 2026-05-11 | +11.35% | +15.72% | -12.80% | -390.87 |
 | DDOG | 2026-05-07 | 2026-05-06 | +11.05% | +31.33% | -12.48% | -1,794 |
 | DKS | 2026-08-25 | 2026-08-24 | +10.31% | +30.68% | -8.96% | -1,608 |
@@ -252,30 +252,30 @@ Worst 10 events, A1 IC (S2):
 
 | sensitivity | variant | structure | n | dates | mean_net_pct | t | mean_cost_pct |
 |---|---|---|---|---|---|---|---|
-| base | A1 | SS | 252 | 87 | -0.67% | -2.31 | +1.25% |
-| base | A1 | IC | 252 | 87 | -1.12% | -4.99 | +1.69% |
-| base | A2 | SS | 160 | 79 | -0.21% | -0.6840 | +1.15% |
-| base | A2 | IC | 160 | 79 | -0.80% | -3.26 | +1.54% |
-| no_model_exit | A1 | SS | 250 | 87 | -0.67% | -2.29 | +1.25% |
-| no_model_exit | A1 | IC | 149 | 68 | -1.09% | -4.61 | +1.69% |
-| no_model_exit | A2 | SS | 158 | 79 | -0.21% | -0.6561 | +1.14% |
-| no_model_exit | A2 | IC | 95 | 57 | -0.72% | -2.59 | +1.51% |
-| costs_x2 | A1 | SS | 252 | 87 | -1.92% | -6.09 | +2.51% |
-| costs_x2 | A1 | IC | 252 | 87 | -2.81% | -10.32 | +3.38% |
-| costs_x2 | A2 | SS | 160 | 79 | -1.36% | -4.13 | +2.30% |
-| costs_x2 | A2 | IC | 160 | 79 | -2.34% | -8.53 | +3.09% |
-| spread_7.5pct | A1 | SS | 148 | 66 | -0.32% | -0.8421 | +1.10% |
-| spread_7.5pct | A1 | IC | 148 | 66 | -0.75% | -2.65 | +1.47% |
-| spread_7.5pct | A2 | SS | 90 | 54 | +0.16% | 0.3385 | +0.98% |
-| spread_7.5pct | A2 | IC | 90 | 54 | -0.42% | -1.15 | +1.32% |
-| spread_12.5pct | A1 | SS | 362 | 97 | -0.75% | -3.34 | +1.39% |
-| spread_12.5pct | A1 | IC | 362 | 97 | -1.25% | -6.70 | +1.85% |
-| spread_12.5pct | A2 | SS | 235 | 91 | -0.56% | -2.38 | +1.29% |
-| spread_12.5pct | A2 | IC | 235 | 91 | -1.10% | -5.80 | +1.73% |
-| mcap_1B_100B | A1 | SS | 330 | 96 | -0.70% | -2.44 | +1.19% |
-| mcap_1B_100B | A1 | IC | 330 | 96 | -1.06% | -5.14 | +1.59% |
-| mcap_1B_100B | A2 | SS | 207 | 86 | -0.29% | -1.16 | +1.11% |
-| mcap_1B_100B | A2 | IC | 207 | 86 | -0.81% | -4.00 | +1.48% |
+| base | A1 | SS | 254 | 88 | -0.66% | -2.31 | +1.25% |
+| base | A1 | IC | 254 | 88 | -1.12% | -5.00 | +1.69% |
+| base | A2 | SS | 162 | 80 | -0.21% | -0.6802 | +1.15% |
+| base | A2 | IC | 162 | 80 | -0.79% | -3.27 | +1.54% |
+| no_model_exit | A1 | SS | 252 | 88 | -0.66% | -2.29 | +1.25% |
+| no_model_exit | A1 | IC | 150 | 69 | -1.08% | -4.61 | +1.70% |
+| no_model_exit | A2 | SS | 160 | 80 | -0.20% | -0.6523 | +1.14% |
+| no_model_exit | A2 | IC | 96 | 58 | -0.71% | -2.59 | +1.52% |
+| costs_x2 | A1 | SS | 254 | 88 | -1.92% | -6.12 | +2.50% |
+| costs_x2 | A1 | IC | 254 | 88 | -2.80% | -10.36 | +3.37% |
+| costs_x2 | A2 | SS | 162 | 80 | -1.36% | -4.17 | +2.30% |
+| costs_x2 | A2 | IC | 162 | 80 | -2.33% | -8.60 | +3.08% |
+| spread_7.5pct | A1 | SS | 149 | 67 | -0.31% | -0.8451 | +1.09% |
+| spread_7.5pct | A1 | IC | 149 | 67 | -0.75% | -2.66 | +1.47% |
+| spread_7.5pct | A2 | SS | 91 | 55 | +0.15% | 0.3346 | +0.98% |
+| spread_7.5pct | A2 | IC | 91 | 55 | -0.42% | -1.16 | +1.32% |
+| spread_12.5pct | A1 | SS | 365 | 98 | -0.74% | -3.33 | +1.38% |
+| spread_12.5pct | A1 | IC | 365 | 98 | -1.24% | -6.68 | +1.85% |
+| spread_12.5pct | A2 | SS | 238 | 92 | -0.55% | -2.37 | +1.29% |
+| spread_12.5pct | A2 | IC | 238 | 92 | -1.08% | -5.78 | +1.73% |
+| mcap_1B_100B | A1 | SS | 333 | 97 | -0.69% | -2.43 | +1.19% |
+| mcap_1B_100B | A1 | IC | 333 | 97 | -1.05% | -5.14 | +1.59% |
+| mcap_1B_100B | A2 | SS | 210 | 87 | -0.29% | -1.15 | +1.11% |
+| mcap_1B_100B | A2 | IC | 210 | 87 | -0.80% | -3.99 | +1.48% |
 
 
 ## Go / no-go (DESIGN/70 §4.2, read on Season 3 alone)

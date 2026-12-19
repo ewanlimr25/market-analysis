@@ -1,0 +1,712 @@
+{
+ "schema": "n1.0",
+ "policy_id": "sheet-1.0",
+ "ticker": "NVDA",
+ "date": "2026-12-18",
+ "generated": "2026-12-19T04:24:24+00:00",
+ "E": 100000.0,
+ "direction": null,
+ "liquidity": {
+  "can_price": true,
+  "failing": null,
+  "contracts": 3072,
+  "hot_chain_days": 21,
+  "adv_usd": 46855284896.23576,
+  "atm_spread": 0.008388437142403051,
+  "tier": 1,
+  "atm_strike": 140.0,
+  "atm_expiry": "2027-01-15",
+  "verdicts": {
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": true,
+   "L5": true,
+   "L6": true
+  },
+  "source": {
+   "issue_type": "screener 2026-12-18",
+   "close": "screener 2026-12-18",
+   "contracts": "daily_contract 2026-12-18",
+   "hot_chain_days": "daily_contract 2026-11-19..2026-12-18 (21 sessions)",
+   "adv_usd": "prices.parquet 20 sessions to 2026-12-18",
+   "atm_spread": "daily_contract late window 2026-12-18",
+   "tier": "engine.marking.print_mark late, daily_contract 2026-12-18"
+  },
+  "nulls": []
+ },
+ "events": {
+  "earnings": {
+   "date": "2027-02-23",
+   "session": "post",
+   "session_date": "2027-02-24",
+   "sources": [
+    {
+     "name": "finnhub",
+     "date": "2027-02-23",
+     "hour": "amc"
+    },
+    {
+     "name": "screener",
+     "date": "2027-02-24",
+     "hour": "unknown"
+    },
+    {
+     "name": "yfinance",
+     "date": null,
+     "hour": null
+    }
+   ],
+   "confirmed": true,
+   "days_to": 68
+  },
+  "ex_div": null,
+  "expiries": [
+   "2026-12-28",
+   "2026-12-30"
+  ],
+  "macro": [
+   {
+    "date": "2027-01-27",
+    "event": "FOMC"
+   }
+  ],
+  "x1_window_end": "2027-02-24",
+  "source": {
+   "earnings": "finnhub /calendar/earnings + screener 2026-12-18 + yfinance calendar",
+   "ex_div": "screener 2026-12-18",
+   "expiries": "daily_contract 2026-12-18",
+   "macro": "FOMC published calendar (engine.name.data.FOMC_DATES)"
+  },
+  "nulls": []
+ },
+ "premium": {
+  "iv30d": 0.51,
+  "iv_pct_own": 76.98412698412699,
+  "rv5_21": 50.81394818890078,
+  "rv_c2c_21": 127.88938432246242,
+  "spread_rv5": 0.18605181109921887,
+  "spread_c2c": -76.88938432246242,
+  "slope": null,
+  "earnings_history": [
+   {
+    "E": "2026-05-20",
+    "implied_move": 0.0500260133317428,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.017720529342800773,
+    "ratio": 0.35422629473367684
+   },
+   {
+    "E": "2026-08-26",
+    "implied_move": 0.0507184118089238,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.0873795275466771,
+    "ratio": 1.722836430207439
+   },
+   {
+    "E": "2026-11-17",
+    "implied_move": 0.127,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.028946351509443247,
+    "ratio": 0.22792402763341138
+   }
+  ],
+  "median_ratio_8": 0.35422629473367684,
+  "sc": {
+   "pass": false,
+   "failing": "F3",
+   "expiry": null,
+   "dte_cal": null,
+   "sigma_hold": null,
+   "verdicts": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "F4": true,
+    "F5": null,
+    "F6": true,
+    "F7": null,
+    "F8": null,
+    "F9": null
+   }
+  },
+  "sa": null,
+  "x1": false,
+  "verdict": "CHEAP",
+  "source": {
+   "iv30d": "screener 2026-12-18 (a decimal, as the screener carries it)",
+   "iv_pct_own": "screener 2026-06-23..2026-12-18 (126 sessions)",
+   "rv5_21": "intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date)",
+   "rv_c2c_21": "daily bars close-to-close, 21 returns 2026-11-19..2026-12-18",
+   "spread_rv5": "vol points: 100 x iv30d (screener 2026-12-18) - rv5_21 (intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date))",
+   "spread_c2c": "vol points: 100 x iv30d (screener 2026-12-18) - rv_c2c_21 (daily bars close-to-close, 21 returns 2026-11-19..2026-12-18)",
+   "slope": "none 2026-12-18 ATM IV at 2026-12-28 then 2026-12-30, vol points",
+   "earnings_history": "earnings_events <= 2026-11-17 + earnings_history/events.parquet <= 2026-08-26",
+   "sc": "engine.strategies.sc_filters.evaluate_name on SC_PARAMS, daily_contract 2026-12-18",
+   "sa": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "premium.slope",
+    "reason": "no live chain to read ATM IV from"
+   }
+  ]
+ },
+ "range": {
+  "straddle_front": {
+   "expiry": "2026-12-28",
+   "strike": 141.0,
+   "mark": 8.473766995467875,
+   "mark_source": "daily_contract tier 1",
+   "tier": 1
+  },
+  "box_1s_front": 8.473766995467875,
+  "box_1s_21": 20.649585113660304,
+  "atr14": 9.449917791259965,
+  "gex_total": null,
+  "gex_sign": null,
+  "zero_gamma": null,
+  "zero_gamma_all_crossings": [],
+  "spot": 141.23,
+  "source": {
+   "straddle_front": "daily_contract tier 1",
+   "box_1s_front": "daily_contract tier 1",
+   "box_1s_21": "screener 2026-12-18",
+   "atr14": "earnings_history/bars <= 2026-12-18",
+   "gex_total": "none 2026-12-18",
+   "gex_sign": "none 2026-12-18",
+   "zero_gamma": "none 2026-12-18",
+   "spot": "screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "gex_total",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'NVDA': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "zero_gamma",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'NVDA': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   }
+  ]
+ },
+ "flags": {
+  "borrow": {
+   "fee": 0.25,
+   "available": 10000000.0,
+   "date": "2026-12-18",
+   "decile": 0.12332967690466694,
+   "stale_days": 0
+  },
+  "si": {
+   "pct_float": null,
+   "dtc": 1.0,
+   "settlement": "2026-11-30",
+   "publication": "2026-12-11",
+   "position": 333748482.0
+  },
+  "beta_250": 2.4279258229700758,
+  "beta_n": 249,
+  "analyst": [],
+  "analyst_n": 0,
+  "form4": {
+   "buys": 0,
+   "sells": 19,
+   "other": 12,
+   "rows": [
+    {
+     "date": "2026-12-14",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -9134.0,
+     "price": 129.1612
+    },
+    {
+     "date": "2026-12-14",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -16700.0,
+     "price": 128.5293
+    },
+    {
+     "date": "2026-12-14",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -4629.0,
+     "price": 127.2796
+    },
+    {
+     "date": "2026-12-10",
+     "name": "Kress Colette",
+     "code": "S",
+     "shares": -899.0,
+     "price": 132.2792
+    },
+    {
+     "date": "2026-12-10",
+     "name": "Kress Colette",
+     "code": "S",
+     "shares": -5691.0,
+     "price": 131.6692
+    },
+    {
+     "date": "2026-12-10",
+     "name": "Kress Colette",
+     "code": "S",
+     "shares": -861.0,
+     "price": 130.8437
+    },
+    {
+     "date": "2026-12-09",
+     "name": "Parker Nicholas P.",
+     "code": "F",
+     "shares": -7954.0,
+     "price": 129.86
+    },
+    {
+     "date": "2026-12-09",
+     "name": "Teter Timothy S.",
+     "code": "F",
+     "shares": -35742.0,
+     "price": 129.86
+    },
+    {
+     "date": "2026-12-09",
+     "name": "Kress Colette",
+     "code": "F",
+     "shares": -40740.0,
+     "price": 129.86
+    },
+    {
+     "date": "2026-12-09",
+     "name": "Shoquist Debora",
+     "code": "F",
+     "shares": -35012.0,
+     "price": 129.86
+    },
+    {
+     "date": "2026-12-09",
+     "name": "GAWEL SCOTT",
+     "code": "F",
+     "shares": -2933.0,
+     "price": 129.86
+    },
+    {
+     "date": "2026-12-08",
+     "name": "Parker Nicholas P.",
+     "code": "A",
+     "shares": 89977.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-08",
+     "name": "Teter Timothy S.",
+     "code": "A",
+     "shares": 89977.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-08",
+     "name": "Kress Colette",
+     "code": "A",
+     "shares": 209946.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-08",
+     "name": "Shoquist Debora",
+     "code": "A",
+     "shares": 89977.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-08",
+     "name": "GAWEL SCOTT",
+     "code": "A",
+     "shares": 72160.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-08",
+     "name": "GAWEL SCOTT",
+     "code": "A",
+     "shares": 2214.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-07",
+     "name": "Dabiri John",
+     "code": "S",
+     "shares": -439.0,
+     "price": 129.72
+    },
+    {
+     "date": "2026-12-02",
+     "name": "COXE TENCH",
+     "code": "G",
+     "shares": -500000.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -1410.0,
+     "price": 157.4947
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -2383.0,
+     "price": 156.7099
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -2312.0,
+     "price": 155.5607
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -1459.0,
+     "price": 154.5982
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -2971.0,
+     "price": 153.3654
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -4104.0,
+     "price": 152.6977
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -930.0,
+     "price": 151.7508
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -1160.0,
+     "price": 150.4106
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -2760.0,
+     "price": 149.3466
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -4860.0,
+     "price": 148.4804
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -4217.0,
+     "price": 147.2413
+    },
+    {
+     "date": "2026-11-19",
+     "name": "Teter Timothy S.",
+     "code": "S",
+     "shares": -1434.0,
+     "price": 146.0298
+    }
+   ]
+  },
+  "vix": {
+   "vix": 17.39,
+   "vix3m": 20.29,
+   "vxn": 23.53,
+   "term": "contango",
+   "date": "2026-12-18"
+  },
+  "regime": "CHOP/REBOUND-THRUST",
+  "regime_asof": "2026-12-18",
+  "regime_stale": false,
+  "x2": false,
+  "x2_reason": null,
+  "x5": false,
+  "source": {
+   "borrow": "borrow (IBKR) 2026-12-18",
+   "si": "short_interest (FINRA) settlement 2026-11-30, published 2026-12-11 + short float n/a",
+   "beta_250": "earnings_history/bars x SPY 250 sessions to 2026-12-18",
+   "analyst": "yfinance upgrades_downgrades <= 2026-12-18",
+   "form4": "finnhub /stock/insider-transactions <= 2026-12-18",
+   "vix": "index_vol 2026-12-18",
+   "regime": "_regime.classify_regime asof 2026-12-18",
+   "x2": "borrow (IBKR) 2026-12-18",
+   "x5": "short float None"
+  },
+  "nulls": [
+   {
+    "field": "si.pct_float",
+    "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "x5",
+    "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+   }
+  ]
+ },
+ "context": {
+  "ret_21": -0.06452043627439341,
+  "ret_63": -0.37892515529900994,
+  "w52_pos": 0.1835837765114153,
+  "flow_pct_universe": 0.008558712769599451,
+  "flow_pct_self": 7.142857142857143,
+  "vol_pct_universe": 38.45555171221031,
+  "vol_pct_self": 45.23809523809524,
+  "net_premium": -126631746.0,
+  "volume_ratio": 0.7194959158800271,
+  "universe_n": 5842,
+  "self_n": 63,
+  "sentence": "Direction: no input on this sheet has a measured directional edge at 1\u20134 weeks; the engine emits none.",
+  "source": {
+   "ret_21": "earnings_history/bars <= 2026-12-18",
+   "ret_63": "earnings_history/bars <= 2026-12-18",
+   "w52_pos": "earnings_history/bars 252 sessions to 2026-12-18",
+   "net_premium": "screener 2026-12-18",
+   "volume_ratio": "screener 2026-12-18",
+   "flow_pct_universe": "screener universe 2026-12-18",
+   "vol_pct_universe": "screener universe 2026-12-18",
+   "flow_pct_self": "screener 63 sessions to 2026-12-18",
+   "vol_pct_self": "screener 63 sessions to 2026-12-18",
+   "sentence": "DESIGN/70 \u00a74F, DECISIONS D3 (frozen 2026-09-20)"
+  },
+  "nulls": []
+ },
+ "structures": [
+  {
+   "family": "IB",
+   "legs": [
+    {
+     "right": "P",
+     "strike": 100.0,
+     "side": 1,
+     "mark": 0.3976107899807322,
+     "half_spread": 0.0057387916105152564,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "P",
+     "strike": 140.0,
+     "side": -1,
+     "mark": 7.43010101010101,
+     "half_spread": 0.03444559093522461,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 140.0,
+     "side": -1,
+     "mark": 8.401682206682207,
+     "half_spread": 0.031527188446416526,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 180.0,
+     "side": 1,
+     "mark": 0.6222456575682382,
+     "half_spread": 0.006252581448888301,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    }
+   ],
+   "expiry": "2027-01-15",
+   "dte_cal": 28,
+   "mark": 14.811926769234246,
+   "mark_source": "daily_contract tier 1",
+   "max_loss": 2518.8073230765754,
+   "credit_debit": "credit",
+   "breakevens": [
+    125.188073,
+    154.811927
+   ],
+   "p_inside": 0.3594346143041093,
+   "p_touch": null,
+   "cost": 7.15310650255701,
+   "n": 0,
+   "usd_at_risk": 0.0,
+   "excluded_by": null,
+   "note": "max loss exceeds 0.5% of E at one contract",
+   "unit": "contract",
+   "rank": 1
+  },
+  {
+   "family": "IC",
+   "legs": [
+    {
+     "right": "P",
+     "strike": 100.0,
+     "side": 1,
+     "mark": 0.3976107899807322,
+     "half_spread": 0.0057387916105152564,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "P",
+     "strike": 120.0,
+     "side": -1,
+     "mark": 1.6507510013351134,
+     "half_spread": 0.007733922492976167,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 160.0,
+     "side": -1,
+     "mark": 2.141869801663468,
+     "half_spread": 0.009130959518544854,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 180.0,
+     "side": 1,
+     "mark": 0.6222456575682382,
+     "half_spread": 0.006252581448888301,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    }
+   ],
+   "expiry": "2027-01-15",
+   "dte_cal": 28,
+   "mark": 2.7727643554496106,
+   "mark_source": "daily_contract tier 1",
+   "max_loss": 1722.723564455039,
+   "credit_debit": "credit",
+   "breakevens": [
+    117.227236,
+    162.772764
+   ],
+   "p_inside": 0.529949512020943,
+   "p_touch": null,
+   "cost": 4.285205296141996,
+   "n": 0,
+   "usd_at_risk": 0.0,
+   "excluded_by": null,
+   "note": "max loss exceeds 0.5% of E at one contract",
+   "unit": "contract",
+   "rank": 2
+  },
+  {
+   "family": "SS",
+   "legs": [
+    {
+     "right": "P",
+     "strike": 140.0,
+     "side": -1,
+     "mark": 7.43010101010101,
+     "half_spread": 0.03444559093522461,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 140.0,
+     "side": -1,
+     "mark": 8.401682206682207,
+     "half_spread": 0.031527188446416526,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    }
+   ],
+   "expiry": "2027-01-15",
+   "dte_cal": 28,
+   "mark": 15.831783216783217,
+   "mark_source": "daily_contract tier 1",
+   "max_loss": null,
+   "credit_debit": "credit",
+   "breakevens": [
+    124.168217,
+    155.831783
+   ],
+   "p_inside": 0.3825101156851548,
+   "p_touch": null,
+   "cost": 5.152810315887843,
+   "n": 0,
+   "usd_at_risk": 0.0,
+   "excluded_by": null,
+   "note": "ALLOW_UNDEFINED=0: measurement only",
+   "unit": "contract",
+   "stress_loss_3s": 4524.640029012809,
+   "rank": 3
+  }
+ ],
+ "ledger_rows": [
+  {
+   "policy_id": "sheet-1.0",
+   "role": "exploration",
+   "gate_verdict": "F3",
+   "structure": "IB",
+   "written": true,
+   "reason": null
+  }
+ ],
+ "context_read": "none",
+ "inputs_dir": "analyses/ticker/NVDA/2026-12-18/inputs",
+ "nulls": [
+  {
+   "field": "chain",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'NVDA': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "short_interest.short_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "earnings_dates.yfinance",
+   "reason": "yfinance calendar: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "premium.slope",
+   "reason": "no live chain to read ATM IV from"
+  },
+  {
+   "field": "range.gex_total",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'NVDA': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "range.zero_gamma",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'NVDA': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.si.pct_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.x5",
+   "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+  }
+ ]
+}

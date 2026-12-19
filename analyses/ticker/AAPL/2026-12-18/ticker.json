@@ -1,0 +1,595 @@
+{
+ "schema": "n1.0",
+ "policy_id": "sheet-1.0",
+ "ticker": "AAPL",
+ "date": "2026-12-18",
+ "generated": "2026-12-19T04:24:30+00:00",
+ "E": 100000.0,
+ "direction": null,
+ "liquidity": {
+  "can_price": true,
+  "failing": null,
+  "contracts": 1743,
+  "hot_chain_days": 21,
+  "adv_usd": 16977556705.444489,
+  "atm_spread": 0.02801992416364637,
+  "tier": 1,
+  "atm_strike": 340.0,
+  "atm_expiry": "2027-01-15",
+  "verdicts": {
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": true,
+   "L5": true,
+   "L6": true
+  },
+  "source": {
+   "issue_type": "screener 2026-12-18",
+   "close": "screener 2026-12-18",
+   "contracts": "daily_contract 2026-12-18",
+   "hot_chain_days": "daily_contract 2026-11-19..2026-12-18 (21 sessions)",
+   "adv_usd": "prices.parquet 20 sessions to 2026-12-18",
+   "atm_spread": "daily_contract late window 2026-12-18",
+   "tier": "engine.marking.print_mark late, daily_contract 2026-12-18"
+  },
+  "nulls": []
+ },
+ "events": {
+  "earnings": {
+   "date": "2027-01-27",
+   "session": "unknown",
+   "session_date": "2027-01-27",
+   "sources": [
+    {
+     "name": "finnhub",
+     "date": "2027-01-27",
+     "hour": null
+    },
+    {
+     "name": "screener",
+     "date": "2027-02-04",
+     "hour": "unknown"
+    },
+    {
+     "name": "yfinance",
+     "date": null,
+     "hour": null
+    }
+   ],
+   "confirmed": false,
+   "days_to": 40
+  },
+  "ex_div": null,
+  "expiries": [
+   "2026-12-28",
+   "2026-12-30"
+  ],
+  "macro": [
+   {
+    "date": "2027-01-27",
+    "event": "FOMC"
+   }
+  ],
+  "x1_window_end": "2027-02-01",
+  "source": {
+   "earnings": "finnhub /calendar/earnings + screener 2026-12-18 + yfinance calendar",
+   "ex_div": "screener 2026-12-18",
+   "expiries": "daily_contract 2026-12-18",
+   "macro": "FOMC published calendar (engine.name.data.FOMC_DATES)"
+  },
+  "nulls": [
+   {
+    "field": "events.earnings.confirmed",
+    "reason": "the earnings sources disagree on the session: finnhub 2027-01-27 None, screener 2027-02-04 unknown"
+   }
+  ]
+ },
+ "premium": {
+  "iv30d": 0.221,
+  "iv_pct_own": 7.142857142857142,
+  "rv5_21": 19.44919722987331,
+  "rv_c2c_21": 22.08914613608571,
+  "spread_rv5": 2.650802770126692,
+  "spread_c2c": 0.010853863914292106,
+  "slope": null,
+  "earnings_history": [
+   {
+    "E": "2026-04-30",
+    "implied_move": 0.03202491431984532,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.032393618379240596,
+    "ratio": 1.0115130381212853
+   },
+   {
+    "E": "2026-07-30",
+    "implied_move": 0.03162503606084025,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.07353864245054431,
+    "ratio": 2.325329916116796
+   },
+   {
+    "E": "2026-11-02",
+    "implied_move": 0.059,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.018976156564048385,
+    "ratio": 0.32162977227200656
+   }
+  ],
+  "median_ratio_8": 1.0115130381212853,
+  "sc": {
+   "pass": false,
+   "failing": "F3",
+   "expiry": null,
+   "dte_cal": null,
+   "sigma_hold": null,
+   "verdicts": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "F4": true,
+    "F5": null,
+    "F6": false,
+    "F7": null,
+    "F8": null,
+    "F9": null
+   }
+  },
+  "sa": null,
+  "x1": true,
+  "verdict": "FAIR",
+  "source": {
+   "iv30d": "screener 2026-12-18 (a decimal, as the screener carries it)",
+   "iv_pct_own": "screener 2026-06-23..2026-12-18 (126 sessions)",
+   "rv5_21": "intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date)",
+   "rv_c2c_21": "daily bars close-to-close, 21 returns 2026-11-19..2026-12-18",
+   "spread_rv5": "vol points: 100 x iv30d (screener 2026-12-18) - rv5_21 (intraday_rv rv5, 21 quality sessions 2026-11-19..2026-12-18 (the panel lags the sheet date))",
+   "spread_c2c": "vol points: 100 x iv30d (screener 2026-12-18) - rv_c2c_21 (daily bars close-to-close, 21 returns 2026-11-19..2026-12-18)",
+   "slope": "none 2026-12-18 ATM IV at 2026-12-28 then 2026-12-30, vol points",
+   "earnings_history": "earnings_events <= 2026-11-02 + earnings_history/events.parquet <= 2026-07-30",
+   "sc": "engine.strategies.sc_filters.evaluate_name on SC_PARAMS, daily_contract 2026-12-18",
+   "sa": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "premium.slope",
+    "reason": "no live chain to read ATM IV from"
+   }
+  ]
+ },
+ "range": {
+  "straddle_front": {
+   "expiry": "2026-12-28",
+   "strike": 337.5,
+   "mark": 8.57174603174603,
+   "mark_source": "daily_contract tier 1",
+   "tier": 1
+  },
+  "box_1s_front": 8.57174603174603,
+  "box_1s_21": 21.417151768419767,
+  "atr14": 7.434027588767444,
+  "gex_total": null,
+  "gex_sign": null,
+  "zero_gamma": null,
+  "zero_gamma_all_crossings": [],
+  "spot": 338.03,
+  "source": {
+   "straddle_front": "daily_contract tier 1",
+   "box_1s_front": "daily_contract tier 1",
+   "box_1s_21": "screener 2026-12-18",
+   "atr14": "earnings_history/bars <= 2026-12-18",
+   "gex_total": "none 2026-12-18",
+   "gex_sign": "none 2026-12-18",
+   "zero_gamma": "none 2026-12-18",
+   "spot": "screener 2026-12-18"
+  },
+  "nulls": [
+   {
+    "field": "gex_total",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'AAPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "zero_gamma",
+    "reason": "cboe fetch failed: cboe_chain fetch failed for 'AAPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+   }
+  ]
+ },
+ "flags": {
+  "borrow": {
+   "fee": 0.25,
+   "available": 10000000.0,
+   "date": "2026-12-18",
+   "decile": 0.12332967690466694,
+   "stale_days": 0
+  },
+  "si": {
+   "pct_float": null,
+   "dtc": 3.48,
+   "settlement": "2026-11-30",
+   "publication": "2026-12-11",
+   "position": 164838306.0
+  },
+  "beta_250": 0.5761796172429163,
+  "beta_n": 249,
+  "analyst": [],
+  "analyst_n": 0,
+  "form4": {
+   "buys": 0,
+   "sells": 7,
+   "other": 6,
+   "rows": [
+    {
+     "date": "2026-12-16",
+     "name": "Borders Ben",
+     "code": "S",
+     "shares": -114.0,
+     "price": 326.64
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Borders Ben",
+     "code": "M",
+     "shares": -239.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Borders Ben",
+     "code": "F",
+     "shares": -125.0,
+     "price": 327.68
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Borders Ben",
+     "code": "M",
+     "shares": 239.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Newstead Jennifer",
+     "code": "M",
+     "shares": -30104.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Newstead Jennifer",
+     "code": "F",
+     "shares": -16216.0,
+     "price": 327.68
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Newstead Jennifer",
+     "code": "M",
+     "shares": 30104.0,
+     "price": 0.0
+    },
+    {
+     "date": "2026-12-15",
+     "name": "Newstead Jennifer",
+     "code": "S",
+     "shares": -2398.0,
+     "price": 332.42
+    },
+    {
+     "date": "2026-12-08",
+     "name": "Newstead Jennifer",
+     "code": "S",
+     "shares": -2398.0,
+     "price": 350.37
+    },
+    {
+     "date": "2026-12-01",
+     "name": "Newstead Jennifer",
+     "code": "S",
+     "shares": -2398.0,
+     "price": 350.93
+    },
+    {
+     "date": "2026-11-27",
+     "name": "Khan Sabih",
+     "code": "S",
+     "shares": -55000.0,
+     "price": 356.26
+    },
+    {
+     "date": "2026-11-25",
+     "name": "Khan Sabih",
+     "code": "S",
+     "shares": -55000.0,
+     "price": 349.38
+    },
+    {
+     "date": "2026-11-24",
+     "name": "Newstead Jennifer",
+     "code": "S",
+     "shares": -2398.0,
+     "price": 347.56
+    }
+   ]
+  },
+  "vix": {
+   "vix": 17.39,
+   "vix3m": 20.29,
+   "vxn": 23.53,
+   "term": "contango",
+   "date": "2026-12-18"
+  },
+  "regime": "CHOP/REBOUND-THRUST",
+  "regime_asof": "2026-12-18",
+  "regime_stale": false,
+  "x2": false,
+  "x2_reason": null,
+  "x5": false,
+  "source": {
+   "borrow": "borrow (IBKR) 2026-12-18",
+   "si": "short_interest (FINRA) settlement 2026-11-30, published 2026-12-11 + short float n/a",
+   "beta_250": "earnings_history/bars x SPY 250 sessions to 2026-12-18",
+   "analyst": "yfinance upgrades_downgrades <= 2026-12-18",
+   "form4": "finnhub /stock/insider-transactions <= 2026-12-18",
+   "vix": "index_vol 2026-12-18",
+   "regime": "_regime.classify_regime asof 2026-12-18",
+   "x2": "borrow (IBKR) 2026-12-18",
+   "x5": "short float None"
+  },
+  "nulls": [
+   {
+    "field": "si.pct_float",
+    "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "x5",
+    "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+   }
+  ]
+ },
+ "context": {
+  "ret_21": -0.04167967635869241,
+  "ret_63": -0.003599035875753498,
+  "w52_pos": 0.8035092489116691,
+  "flow_pct_universe": 99.78603218076002,
+  "flow_pct_self": 94.44444444444444,
+  "vol_pct_universe": 88.8706329989623,
+  "vol_pct_self": 97.61904761904762,
+  "net_premium": 21822302.0,
+  "volume_ratio": 1.444962283130986,
+  "universe_n": 5842,
+  "self_n": 63,
+  "sentence": "Direction: no input on this sheet has a measured directional edge at 1\u20134 weeks; the engine emits none.",
+  "source": {
+   "ret_21": "earnings_history/bars <= 2026-12-18",
+   "ret_63": "earnings_history/bars <= 2026-12-18",
+   "w52_pos": "earnings_history/bars 252 sessions to 2026-12-18",
+   "net_premium": "screener 2026-12-18",
+   "volume_ratio": "screener 2026-12-18",
+   "flow_pct_universe": "screener universe 2026-12-18",
+   "vol_pct_universe": "screener universe 2026-12-18",
+   "flow_pct_self": "screener 63 sessions to 2026-12-18",
+   "vol_pct_self": "screener 63 sessions to 2026-12-18",
+   "sentence": "DESIGN/70 \u00a74F, DECISIONS D3 (frozen 2026-09-20)"
+  },
+  "nulls": []
+ },
+ "structures": [
+  {
+   "family": "IB",
+   "legs": [
+    {
+     "right": "P",
+     "strike": 295.0,
+     "side": 1,
+     "mark": 0.5191666666666667,
+     "half_spread": 0.030513101475694446,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "P",
+     "strike": 340.0,
+     "side": -1,
+     "mark": 8.904039735099337,
+     "half_spread": 0.12204758419828075,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 340.0,
+     "side": -1,
+     "mark": 7.420687679083095,
+     "half_spread": 0.10621181370826184,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 380.0,
+     "side": 1,
+     "mark": 0.17438356164383562,
+     "half_spread": 0.009765024382623382,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    }
+   ],
+   "expiry": "2027-01-15",
+   "dte_cal": 28,
+   "mark": 15.631177185871929,
+   "mark_source": "daily_contract tier 1",
+   "max_loss": 2936.8822814128075,
+   "credit_debit": "credit",
+   "breakevens": [
+    324.368823,
+    355.631177
+   ],
+   "p_inside": 0.545676780102852,
+   "p_touch": null,
+   "cost": 18.28259138786785,
+   "n": 0,
+   "usd_at_risk": 0.0,
+   "excluded_by": "X1",
+   "note": null,
+   "unit": "contract",
+   "rank": 1
+  },
+  {
+   "family": "IC",
+   "legs": [
+    {
+     "right": "P",
+     "strike": 295.0,
+     "side": 1,
+     "mark": 0.5191666666666667,
+     "half_spread": 0.030513101475694446,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "P",
+     "strike": 315.0,
+     "side": -1,
+     "mark": 1.8571428571428572,
+     "half_spread": 0.033367725127551026,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 360.0,
+     "side": -1,
+     "mark": 1.259880239520958,
+     "half_spread": 0.04665809736455233,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 380.0,
+     "side": 1,
+     "mark": 0.17438356164383562,
+     "half_spread": 0.009765024382623382,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    }
+   ],
+   "expiry": "2027-01-15",
+   "dte_cal": 28,
+   "mark": 2.423472868353313,
+   "mark_source": "daily_contract tier 1",
+   "max_loss": 1757.6527131646685,
+   "credit_debit": "credit",
+   "breakevens": [
+    312.576527,
+    362.423473
+   ],
+   "p_inside": 0.7734599030102451,
+   "p_touch": null,
+   "cost": 9.625750583664598,
+   "n": 0,
+   "usd_at_risk": 0.0,
+   "excluded_by": "X1",
+   "note": null,
+   "unit": "contract",
+   "rank": 2
+  },
+  {
+   "family": "SS",
+   "legs": [
+    {
+     "right": "P",
+     "strike": 340.0,
+     "side": -1,
+     "mark": 8.904039735099337,
+     "half_spread": 0.12204758419828075,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    },
+    {
+     "right": "C",
+     "strike": 340.0,
+     "side": -1,
+     "mark": 7.420687679083095,
+     "half_spread": 0.10621181370826184,
+     "mark_source": "daily_contract tier 1",
+     "expiry": "2027-01-15"
+    }
+   ],
+   "expiry": "2027-01-15",
+   "dte_cal": 28,
+   "mark": 16.324727414182433,
+   "mark_source": "daily_contract tier 1",
+   "max_loss": null,
+   "credit_debit": "credit",
+   "breakevens": [
+    323.675273,
+    356.324727
+   ],
+   "p_inside": 0.5655549537680657,
+   "p_touch": null,
+   "cost": 14.630348837742087,
+   "n": 0,
+   "usd_at_risk": 0.0,
+   "excluded_by": "X1",
+   "note": null,
+   "unit": "contract",
+   "stress_loss_3s": 4771.807560711525,
+   "rank": 3
+  }
+ ],
+ "ledger_rows": [
+  {
+   "policy_id": "sheet-1.0",
+   "role": "exploration",
+   "gate_verdict": "X1",
+   "structure": "IB",
+   "written": true,
+   "reason": null
+  }
+ ],
+ "context_read": "none",
+ "inputs_dir": "analyses/ticker/AAPL/2026-12-18/inputs",
+ "nulls": [
+  {
+   "field": "chain",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'AAPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "short_interest.short_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "earnings_dates.yfinance",
+   "reason": "yfinance calendar: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "events.earnings.confirmed",
+   "reason": "the earnings sources disagree on the session: finnhub 2027-01-27 None, screener 2027-02-04 unknown"
+  },
+  {
+   "field": "premium.slope",
+   "reason": "no live chain to read ATM IV from"
+  },
+  {
+   "field": "range.gex_total",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'AAPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "range.zero_gamma",
+   "reason": "cboe fetch failed: cboe_chain fetch failed for 'AAPL': HTTP Error 403: Forbidden; yfinance option_chain: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.si.pct_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.x5",
+   "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+  }
+ ]
+}
