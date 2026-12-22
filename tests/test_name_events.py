@@ -208,34 +208,34 @@ def test_x1_blocks_for_the_unknown_earnings_window_when_they_do_not():
 # the three stored fixtures and the schema
 # --------------------------------------------------------------------------------------------
 
-def test_the_nvda_fixture_agrees_on_the_november_eighteenth_session():
-    out = E.evaluate(name_fixtures.load_fixture("NVDA"), NAME_PARAMS)
+def test_the_liquid_fixtures_sources_agree_on_the_session_after_an_evening_print():
+    out = E.evaluate(name_fixtures.load_fixture(name_fixtures.LIQUID), NAME_PARAMS)
 
     assert out["earnings"]["confirmed"] is True
-    assert out["earnings"]["session_date"] == "2026-11-18"
-    assert out["earnings"]["date"] == "2026-11-17"
+    assert out["earnings"]["session_date"] == "2026-10-30"
+    assert out["earnings"]["date"] == "2026-10-29"
     assert out["earnings"]["session"] == "post"
-    assert out["earnings"]["days_to"] == 61
-    assert out["ex_div"] is None                                 # 2026-09-10 is behind the sheet
+    assert out["earnings"]["days_to"] == 42
+    assert out["ex_div"] is None                                 # 2026-09-08 is behind the sheet
     assert out["expiries"] == ["2026-09-25", "2026-09-28"]
     assert out["macro"] == [{"date": "2026-10-28", "event": "FOMC"}]
     _validate(out)
 
 
-def test_the_bl_fixture_sources_disagree_so_x1_runs_for_the_unknown_window():
-    out = E.evaluate(name_fixtures.load_fixture("BL"), NAME_PARAMS)
+def test_the_thin_fixtures_sources_disagree_so_x1_runs_for_the_unknown_window():
+    out = E.evaluate(name_fixtures.load_fixture(name_fixtures.THIN), NAME_PARAMS)
 
     assert out["earnings"]["confirmed"] is False
     assert out["x1_window_end"] == "2026-11-02"
     _validate(out)
 
 
-def test_the_oklo_fixture_confirms_on_a_null_primary_hour():
-    out = E.evaluate(name_fixtures.load_fixture("OKLO"), NAME_PARAMS)
+def test_the_band_fixture_confirms_on_a_null_primary_hour():
+    out = E.evaluate(name_fixtures.load_fixture(name_fixtures.BAND), NAME_PARAMS)
 
     assert out["earnings"]["confirmed"] is True
     assert out["earnings"]["session"] == "unknown"
-    assert out["earnings"]["session_date"] == "2026-11-10"
+    assert out["earnings"]["session_date"] == "2026-11-20"
     assert out["expiries"] == ["2026-09-25", "2026-10-02"]
     _validate(out)
 

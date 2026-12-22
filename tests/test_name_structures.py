@@ -437,9 +437,9 @@ def _fixture_sections(inputs, *, can_price: bool, expiry: date | None, atr14: fl
             "range_": {"atr14": atr14}, "flags": {"x2": False, "x5": False}}
 
 
-def test_nvda_prices_the_premium_menu_from_the_stored_live_chain():
-    inputs = name_fixtures.load_fixture("NVDA")
-    # the fixture chain is trimmed to the six nearest expiries, so S-C's own expiry is supplied
+def test_the_liquid_name_prices_the_premium_menu_from_the_stored_live_chain():
+    inputs = name_fixtures.load_fixture(name_fixtures.LIQUID)
+    # the fixture chain stops at its sixth expiry, before the monthly, so S-C's own expiry is supplied
     # here the way R2 supplies it on a full chain (DESIGN/70 §5, "premium: S-C's expiry").
     lines = S.build(inputs, NAME_PARAMS, NAME_SIZING, direction=None,
                     **_fixture_sections(inputs, can_price=True, expiry=date(2026, 10, 2), atr14=5.2))
@@ -455,8 +455,8 @@ def test_nvda_prices_the_premium_menu_from_the_stored_live_chain():
     assert by_family["SS"]["max_loss"] is None and by_family["SS"]["stress_loss_3s"] > 0
 
 
-def test_nvda_is_too_large_for_a_100k_account_and_sizes_at_a_million():
-    inputs = name_fixtures.load_fixture("NVDA")
+def test_the_liquid_name_is_too_large_for_a_100k_account_and_sizes_at_a_million():
+    inputs = name_fixtures.load_fixture(name_fixtures.LIQUID)
     sections = _fixture_sections(inputs, can_price=True, expiry=date(2026, 10, 2), atr14=5.2)
     small = _by_family(S.build(inputs, NAME_PARAMS, NAME_SIZING, direction=None, **sections))
     assert small["IB"]["n"] == 0                     # max loss > 0.5% of $100,000 at one contract
@@ -466,20 +466,22 @@ def test_nvda_is_too_large_for_a_100k_account_and_sizes_at_a_million():
     assert any(big[family]["n"] >= 1 for family in ("IB", "IC"))
 
 
-def test_bl_cannot_price_writes_no_structure():
-    inputs = name_fixtures.load_fixture("BL")
+def test_a_name_that_cannot_price_writes_no_structure():
+    inputs = name_fixtures.load_fixture(name_fixtures.THIN)
     sections = _fixture_sections(inputs, can_price=False, expiry=None, atr14=1.0)
     assert S.build(inputs, NAME_PARAMS, NAME_SIZING, direction="long", **sections) == []
 
 
-def test_oklo_directional_menu_is_priced_and_graded():
-    inputs = name_fixtures.load_fixture("OKLO")
+def test_the_band_names_directional_menu_is_priced_and_graded():
+    inputs = name_fixtures.load_fixture(name_fixtures.BAND)
     sections = _fixture_sections(inputs, can_price=True, expiry=date(2026, 10, 2), atr14=3.0)
     lines = _by_family(S.build(inputs, NAME_PARAMS, NAME_SIZING, direction="long", **sections))
     shares = lines["SHARES"]
     assert shares["entry"] == pytest.approx(inputs.screener["close"])
     assert shares["stop"] == pytest.approx(inputs.screener["close"] - 2 * 3.0)
     assert shares["n"] >= 1 and shares["usd_at_risk"] > 0
+    # two sigma under the close is 37.9; the listed 37.5 is nearest, but its quotes were pulled
+    assert [leg["strike"] for leg in lines["IB"]["legs"]] == [40.0, 47.5, 47.5, 60.0]
     for family in ("IB", "IC"):
         graded = grade_vertical(lines[family]["legs"], inputs.screener["close"])
         assert graded["max_loss_per_share"] * 100 == pytest.approx(lines[family]["max_loss"])

@@ -1,17 +1,18 @@
-"""The ticker-sheet input fixtures: three real names on 2026-09-18, loaded offline.
+"""The ticker-sheet input fixtures: three made-up names on 2026-09-18, loaded offline.
 
-`tests/fixtures/name/<TICKER>/<DATE>/` is `engine.name.data.write_inputs` output from a live
-`load_inputs(..., online=True)` run on 2026-09-20, trimmed so each directory stays small: the chain
-to the 6 nearest expiries and both bar series to 2 years (`sources` says so on the trimmed fields).
-Everything else -- `universe_today`'s 6,310 screener rows included -- is whole.
+`tests/fixtures/name/<TICKER>/<DATE>/` is what `engine.name.data.write_inputs` writes, filled with
+invented values by `tests/build_name_fixtures.py`. None of it comes from the export, a mart or a
+market: the repository is public and the export's rows may not be redistributed. Until 2026-12-22 the
+folders held a live run's inputs for three real names; `tests/test_name_fixtures.py` keeps such rows
+out. The numbers themselves are chosen in `tests/made_up_names.py`.
 
-The three names are chosen against `findings/stock-deep-dive/RESEARCH/20 §1.2` and DESIGN/70 §2:
+Each name stands for a case of `findings/stock-deep-dive RESEARCH/20 §1.2` and DESIGN/70 §2:
 
 | ticker | why |
 |---|---|
-| `NVDA` | the liquid one: 2,051 contracts on the day, clears every L1..L6 floor, fails S-C F3 and F6 |
-| `BL`   | the thin one: 15 contracts on the day, fails L3 (< 300) -- a `CANNOT_PRICE` sheet |
-| `OKLO` | mcap $7.4B and `iv30d` 0.697: inside S-C's F3 and F6 bands, but no 5-lot ATM pair at the monthly (S-C F8, sheet L6 under B1) |
+| `LIQ0X`  | the liquid one: clears every L1..L6 floor; too large for S-C, so it fails F3 and passes F6 |
+| `THIN0X` | the thin one: 15 contracts on the day, fails L3 (< 300) -- a `CANNOT_PRICE` sheet |
+| `BAND0X` | $11.7B and `iv30d` 0.56: inside S-C's F3 and F6 bands, but no 5-lot ATM pair at the monthly (S-C F8, sheet L6 under B1) |
 
 No test that uses these touches the network or `~/Documents/Stocks`.
 """
@@ -19,10 +20,12 @@ from __future__ import annotations
 
 import os
 
+import made_up_names
 from engine.name.data import NameInputs, read_inputs
 
-FIXTURE_TICKERS = ("NVDA", "BL", "OKLO")
-FIXTURE_DATE = "2026-09-18"
+LIQUID, THIN, BAND = (name.ticker for name in made_up_names.NAMES)
+FIXTURE_TICKERS = (LIQUID, THIN, BAND)
+FIXTURE_DATE = made_up_names.DATE.isoformat()
 FIXTURE_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "name")
 
 

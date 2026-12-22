@@ -270,14 +270,14 @@ def test_an_empty_inputs_object_still_produces_a_valid_all_null_section():
 
 
 # --------------------------------------------------------------------------------------------
-# the three stored fixtures (RESEARCH/20 §1.2: NVDA and OKLO price, BL does not)
+# the three stored fixtures (RESEARCH/20 §1.2: two clear the contract floor, the thin one does not)
 # --------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("ticker", ["NVDA", "OKLO"])
+@pytest.mark.parametrize("ticker", [name_fixtures.LIQUID, name_fixtures.BAND])
 def test_the_liquid_fixtures_can_price(ticker):
     out = L.evaluate(name_fixtures.load_fixture(ticker), NAME_PARAMS)
 
-    if ticker == "OKLO":      # B1: L6 is measured at the monthly the sheet prices; OKLO has no 5-lot ATM pair there (S-C F8 agrees)
+    if ticker == name_fixtures.BAND:      # B1: L6 is measured at the monthly the sheet prices; no 5-lot ATM pair there (S-C F8 agrees)
         assert out["can_price"] is False and out["failing"] == "L6" and out["atm_expiry"] == "2026-10-16"
         _validate(out)
         return
@@ -289,7 +289,7 @@ def test_the_liquid_fixtures_can_price(ticker):
 
 
 def test_the_thin_fixture_fails_l3_on_fifteen_contracts():
-    out = L.evaluate(name_fixtures.load_fixture("BL"), NAME_PARAMS)
+    out = L.evaluate(name_fixtures.load_fixture(name_fixtures.THIN), NAME_PARAMS)
 
     assert out["can_price"] is False
     assert out["failing"] == "L3"
@@ -298,17 +298,17 @@ def test_the_thin_fixture_fails_l3_on_fifteen_contracts():
     _validate(out)
 
 
-def test_the_nvda_fixture_reports_the_premium_expiry_atm_pair():
-    out = L.evaluate(name_fixtures.load_fixture("NVDA"), NAME_PARAMS)
+def test_the_liquid_fixture_reports_the_premium_expiry_atm_pair():
+    out = L.evaluate(name_fixtures.load_fixture(name_fixtures.LIQUID), NAME_PARAMS)
 
     assert out["atm_expiry"] == "2026-10-16"                          # B1: S-C's [21, 35]-DTE Friday nearest t + 28
-    assert out["atm_strike"] == 220.0                                 # nearest close (222.27) with 5+ lots on both legs
-    assert out["contracts"] == 2051
+    assert out["atm_strike"] == 150.0                                 # 152.5 is nearer 151.30, but its put printed 3 lots
+    assert out["contracts"] == 560
     assert out["hot_chain_days"] == 21
 
 
 def test_every_number_in_the_section_names_a_source():
-    out = L.evaluate(name_fixtures.load_fixture("NVDA"), NAME_PARAMS)
+    out = L.evaluate(name_fixtures.load_fixture(name_fixtures.LIQUID), NAME_PARAMS)
 
     assert {"contracts", "hot_chain_days", "adv_usd", "atm_spread"} <= set(out["source"])
     assert all(isinstance(v, str) and v for v in out["source"].values())

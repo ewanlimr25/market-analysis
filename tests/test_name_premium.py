@@ -6,7 +6,8 @@ Offline throughout. The synthetic baseline is built so every number has a closed
     one +3% session in 21 close-to-close ones -> rv_c2c_21 = 100 * ln(1.03) * sqrt(20)/21 * sqrt(252)
     iv30d 0.30                                -> spread_rv5 = +10.00, spread_c2c = +20.00 -> RICH
 
-Each test then breaks exactly one of those inputs. The three stored fixtures pin the real numbers.
+Each test then breaks exactly one of those inputs. The three stored fixtures are
+made up (tests/made_up_names.py), so their numbers have closed forms too.
 """
 from __future__ import annotations
 
@@ -383,35 +384,36 @@ def _fixture(ticker: str) -> dict:
     return P.evaluate(inputs, NAME_PARAMS, E.evaluate(inputs, NAME_PARAMS))
 
 
-def test_the_nvda_fixture_is_cheap_on_close_to_close_and_fails_s_c_f3():
-    out = _fixture("NVDA")
+def test_the_liquid_fixture_is_cheap_on_close_to_close_and_fails_s_c_f3():
+    out = _fixture(name_fixtures.LIQUID)
+    rv_c2c = 100 * 0.035 * math.sqrt(252 * 20 / 21)          # ten +3.5% sessions, ten -3.5% and one flat
 
-    assert out["iv30d"] == pytest.approx(0.3139, abs=1e-4)
-    assert out["rv5_21"] == pytest.approx(24.07, abs=0.01)
-    assert out["rv_c2c_21"] == pytest.approx(43.64, abs=0.01)
-    assert out["spread_rv5"] == pytest.approx(7.32, abs=0.01)
-    assert out["spread_c2c"] == pytest.approx(-12.25, abs=0.01)
-    assert out["slope"] == pytest.approx(-1.61, abs=0.01)
+    assert out["iv30d"] == pytest.approx(0.44)
+    assert out["rv5_21"] == pytest.approx(39.0)             # the daily variances average 0.39^2 / 252
+    assert out["rv_c2c_21"] == pytest.approx(rv_c2c, abs=0.001)     # of `close`: `adj` has a dividend in the window
+    assert out["spread_rv5"] == pytest.approx(44.0 - 39.0)
+    assert out["spread_c2c"] == pytest.approx(44.0 - rv_c2c, abs=0.001)
+    assert out["slope"] == pytest.approx(1.5)               # ATM IV 0.430, then 0.445
     assert out["verdict"] == "CHEAP"                          # spread_c2c <= -5
     assert out["sc"]["failing"] == "F3"                       # marketcap above $20B
-    assert out["sc"]["verdicts"]["F6"] is True                # and F6 still passes at 0.314
+    assert out["sc"]["verdicts"]["F6"] is True                # and F6 still passes at 0.44
     assert out["x1"] is False and out["sa"] is None
-    assert out["median_ratio_8"] == pytest.approx(1.0385, abs=1e-4)
+    assert out["median_ratio_8"] == pytest.approx(0.80)     # of 0.036 / 0.072 and 0.099 / 0.090
     _validate(out)
 
 
-def test_the_oklo_fixture_reaches_f8_before_failing():
-    out = _fixture("OKLO")
+def test_the_band_fixture_reaches_f8_before_failing():
+    out = _fixture(name_fixtures.BAND)
 
-    assert out["sc"]["failing"] == "F8"                       # no ATM pair at 20+ lots on both legs
+    assert out["sc"]["failing"] == "F8"                       # no ATM pair at 5+ lots on both legs
     assert out["sc"]["verdicts"]["F3"] is True and out["sc"]["verdicts"]["F6"] is True
     assert out["sc"]["expiry"] == "2026-10-16"
     assert out["verdict"] == "CHEAP"
     _validate(out)
 
 
-def test_the_bl_fixture_cannot_measure_because_no_rv_session_is_quality():
-    out = _fixture("BL")
+def test_the_thin_fixture_cannot_measure_because_no_rv_session_is_quality():
+    out = _fixture(name_fixtures.THIN)
 
     assert out["rv5_21"] is None and out["verdict"] == "CANNOT_MEASURE"
     assert out["sc"]["failing"] in {"F3", "F4", "F7", "F8"}

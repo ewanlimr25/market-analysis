@@ -208,10 +208,10 @@ def test_every_fixture_flag_carries_a_date_in_its_source(ticker):
     assert json.loads(json.dumps(out)) == out
 
 
-def test_oklo_short_float_is_under_x5_and_nvda_beta_is_measured():
-    oklo = F.evaluate(name_fixtures.load_fixture("OKLO"), NAME_PARAMS)
-    nvda = F.evaluate(name_fixtures.load_fixture("NVDA"), NAME_PARAMS)
+def test_the_band_names_short_float_is_under_x5_and_the_liquid_names_beta_is_measured():
+    band = F.evaluate(name_fixtures.load_fixture(name_fixtures.BAND), NAME_PARAMS)
+    liquid = F.evaluate(name_fixtures.load_fixture(name_fixtures.LIQUID), NAME_PARAMS)
 
-    assert oklo["si"]["pct_float"] == pytest.approx(0.2047) and oklo["x5"] is False
-    assert oklo["x2"] is False                   # decile 0.40, 2.6M shares available
-    assert nvda["beta_250"] is not None and nvda["vix"]["term"] == "contango"
+    assert band["si"]["pct_float"] == pytest.approx(0.155) and band["x5"] is False
+    assert band["x2"] is False                   # decile 0.66, 900,000 shares available
+    assert liquid["beta_250"] is not None and liquid["vix"]["term"] == "contango"

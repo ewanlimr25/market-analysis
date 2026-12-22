@@ -68,6 +68,9 @@ Never run on your own:
 - **The repo is public** (`github.com/ewanlimr25/market-analysis`). Nothing in `analyses/`, `ledger/` or a
   commit may contain a credential or an absolute local path. Never commit `data/*.parquet`, `data/mart/`,
   `analyses/audit/`, `analyses/ticker/*/*/inputs/`, `legacy/local/` or `.env`.
+- Never commit a row copied from the export, as a test fixture or in any other form: its User Agreement forbids
+  redistributing the data. The ticker sheet's stored inputs are made up (`tests/build_name_fixtures.py`), and
+  `tests/test_name_fixtures.py` lists every other file under `tests/fixtures/`.
 - Tracked and committed each night: `analyses/daily/`, `ledger/`. Each weekend: `data/backtest/*.md`.
   `analyses/scan/` and `analyses/weekly/` are the frozen journal (read-only).
 - `README.md` is the public entry point: keep its data-layout section true when panel paths, filename

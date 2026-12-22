@@ -420,16 +420,16 @@ def test_every_fixture_loads_offline_with_the_shape_r2_expects(ticker):
     assert len(inputs.contract_sessions) == 21                 # NAME_PARAMS.hot_chain_window
     assert list(inputs.chain.columns) == list(cboe_chain.CHAIN_COLUMNS)
     assert set(inputs.earnings_dates) == {"finnhub", "screener", "yfinance"}
-    assert inputs.nulls == []                                  # all three loaded clean on 2026-09-20
+    assert inputs.nulls == []                                  # nothing is missing from a made-up name
     assert set(inputs.sources) >= set(D.FRAME_FIELDS) | set(D.VALUE_FIELDS) - {"chain_meta"}
 
 
 @pytest.mark.unit
 def test_the_fixtures_span_the_liquidity_floor():
-    """BL is the thin name (fails L3 at 300 contracts), NVDA the liquid one (RESEARCH/20 §1.2)."""
-    assert len(name_fixtures.load_fixture("NVDA").contracts_today) == 2051
-    assert len(name_fixtures.load_fixture("BL").contracts_today) < 300
-    assert len(name_fixtures.load_fixture("OKLO").contracts_today) >= 300
+    """The thin name is under L3's floor of 300 contracts, the other two are over it (RESEARCH/20 §1.2)."""
+    assert len(name_fixtures.load_fixture(name_fixtures.LIQUID).contracts_today) == 560
+    assert len(name_fixtures.load_fixture(name_fixtures.THIN).contracts_today) < 300
+    assert len(name_fixtures.load_fixture(name_fixtures.BAND).contracts_today) >= 300
 
 
 @pytest.mark.unit

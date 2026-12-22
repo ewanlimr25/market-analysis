@@ -202,10 +202,11 @@ def test_every_fixture_context_section_validates_and_names_its_sources(ticker):
     assert json.loads(json.dumps(out)) == out
 
 
-def test_nvda_flow_percentiles_come_from_the_stored_universe_and_history():
-    out = C.evaluate(name_fixtures.load_fixture("NVDA"), NAME_PARAMS)
+def test_the_liquid_names_flow_percentiles_come_from_the_stored_universe_and_history():
+    out = C.evaluate(name_fixtures.load_fixture(name_fixtures.LIQUID), NAME_PARAMS)
 
-    assert out["universe_n"] == 5829                          # 6,310 screener rows minus non-names
+    assert out["universe_n"] == 550      # 600 rows minus 30 untyped, 6 units, 4 indexes, 10 ETFs marked as indexes
     assert out["self_n"] == 63
-    assert out["net_premium"] == pytest.approx(316_187_086.0 - 303_064_946.0)
+    assert out["net_premium"] == pytest.approx(120_000_000.0 - 95_000_000.0)
+    assert 0.0 < out["vol_pct_universe"] < 100.0      # though some of the 550 have no volume, or no average
     assert out["source"]["ret_21"].startswith("earnings_history/bars")

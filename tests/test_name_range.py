@@ -237,13 +237,11 @@ def test_every_fixture_range_section_validates_and_names_its_sources(ticker):
     assert json.loads(json.dumps(out)) == out                    # strict JSON, no numpy, no NaN
 
 
-def test_nvda_gex_and_zero_gamma_come_from_the_stored_chain():
-    out = R.evaluate(name_fixtures.load_fixture("NVDA"), NAME_PARAMS)
+def test_the_liquid_names_gex_and_zero_gamma_come_from_the_stored_chain():
+    out = R.evaluate(name_fixtures.load_fixture(name_fixtures.LIQUID), NAME_PARAMS)
 
-    assert out["gex_sign"] in ("+", "-") and out["gex_total"] is not None
+    assert out["gex_sign"] == "+" and out["gex_total"] > 0        # made up with more calls than puts ..
     assert out["straddle_front"]["expiry"] == "2026-09-25"       # the 3- and 5-DTE expiries are skipped
     assert out["straddle_front"]["mark_source"] == "cboe_chain 2026-09-18"
-    if out["zero_gamma"] is not None:                            # a crossing is a fact of the chain
-        assert out["zero_gamma"] in out["zero_gamma_all_crossings"]
-        nearest = min(out["zero_gamma_all_crossings"], key=lambda k: abs(k - out["spot"]))
-        assert out["zero_gamma"] == nearest
+    assert out["zero_gamma_all_crossings"] == [out["zero_gamma"]]    # .. and puts below them: one crossing
+    assert abs(out["zero_gamma"] - out["spot"]) < 0.15 * out["spot"]
