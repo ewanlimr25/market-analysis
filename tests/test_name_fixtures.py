@@ -10,6 +10,10 @@ names' contracts (findings/trading-platforms RESEARCH/60, DECISIONS O17). Three 
   * every stored file equals what `build_name_fixtures` writes from its seed, and that module cannot
     open a file while it builds;
   * every other file under `tests/fixtures/` is listed by name in `OTHER_FIXTURES`.
+
+Of those others, `name/seed/real/` holds the owner's own graded picks. Two columns of one file, `spot`
+and `iv_rank`, are left out: they repeated the export's IV rank for every pick and its close for most
+(findings market-analysis D47).
 """
 from __future__ import annotations
 
@@ -37,6 +41,8 @@ OTHER_FIXTURES = {                       # before adding a file, check that none
     # the synthetic and the graded-corpus CSVs of test_name_seed.py
     *(f"name/seed/{f}.csv" for f in SEED_FILES), *(f"name/seed/real/{f}.csv" for f in SEED_FILES),
 }
+GRADED_PICKS = "name/seed/real/E_calibration_rows.csv"
+LEFT_OUT = ("spot", "iv_rank")           # the export's, see above; nothing reads them
 INPUT_FILES = (*(f"{f}.parquet" for f in D.FRAME_FIELDS), D.VALUES_FILE, D.META_FILE)
 FINDER_FILE = ".DS_Store"
 READERS = ("builtins.open", "pandas.read_parquet", "pandas.read_csv", "pandas.read_json", "duckdb.connect")
@@ -58,6 +64,13 @@ def test_every_stored_file_is_a_made_up_input_or_listed_by_name():
                for ticker in name_fixtures.FIXTURE_TICKERS for name in INPUT_FILES}
 
     assert stored == OTHER_FIXTURES | made_up
+
+
+def test_the_graded_picks_leave_out_spot_and_iv_rank():
+    """The original in `findings` still has both columns, so a fresh copy of it would bring them back."""
+    columns = pd.read_csv(os.path.join(FIXTURES, GRADED_PICKS), nrows=0).columns
+
+    assert [name for name in LEFT_OUT if name in columns] == []
 
 
 def test_the_builder_cannot_open_a_file(monkeypatch):

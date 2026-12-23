@@ -3,8 +3,9 @@
 Two fixture sets under `tests/fixtures/name/seed/`: five small synthetic CSVs that exercise every
 branch (a directional decision, a RANGE decision with no walk, a no-fill, two structures of the same
 family on one decision, an open structure), and `real/`, a copy of the five graded CSVs the corpus
-actually ships, so the acceptance criterion — 62 decisions, 125 structures and 9 plans load as
-graded history — is a unit test with no dependency on `~/Development/findings` being present.
+actually ships, less two columns that nothing reads (see `test_name_fixtures.py`), so the acceptance
+criterion — 62 decisions, 125 structures and 9 plans load as graded history — is a unit test with no
+dependency on `~/Development/findings` being present.
 """
 from __future__ import annotations
 
