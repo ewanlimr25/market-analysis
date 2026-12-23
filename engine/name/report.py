@@ -68,8 +68,8 @@ def _line_e(t: dict) -> str:
             f"{' X2' if f.get('x2') else ''} · SI {_pct(si.get('pct_float'))} / DTC {_n(si.get('dtc'), '{:.1f}')} "
             f"(FINRA {si.get('settlement') or '—'}, pub {si.get('publication') or '—'}){' X5 defined-risk preferred' if f.get('x5') else ''} · "
             f"beta {_n(f.get('beta_250'), '{:.2f}')}\n"
-            f"          analyst: {len(f.get('analyst') or [])} changes last 10 sessions · Form 4: {form4.get('buys', 0)} buys / "
-            f"{form4.get('sells', 0)} sells 30d · VIX {_n(vix.get('vix'), '{:.1f}')} {vix.get('term') or ''}, {f.get('regime') or '—'}")
+            f"          analyst: {_n(f.get('analyst_n'), '{}')} changes last 10 sessions · Form 4: {_n(form4.get('buys'), '{}')} buys / "
+            f"{_n(form4.get('sells'), '{}')} sells 30d · VIX {_n(vix.get('vix'), '{:.1f}')} {vix.get('term') or ''}, {f.get('regime') or '—'}")
 
 
 def _line_f(t: dict) -> str:

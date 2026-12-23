@@ -11,7 +11,8 @@ the top decile of the day's universe or fewer than `x2_available_min` shares are
 Both exclusions are one-sided: they fire on data, never on its absence. A null borrow row or a null
 short float leaves `x2` / `x5` `False` *and* writes an entry in `nulls` saying the rule could not be
 evaluated -- "the sheet does not know" is not "the sheet says no", and the reader is told which one
-they are looking at.
+they are looking at. The analyst and Form 4 rows follow the same rule: a feed that refused leaves its
+count null with the reason, and only a feed that answered can say zero (findings D45, O23).
 
 Pure: frames and dicts are read, never mutated; the returned dict is strict JSON
 (`engine.schema.clean`) and no missing input raises.
@@ -183,6 +184,8 @@ def evaluate(inputs: NameInputs, params: NameParams = NAME_PARAMS) -> dict:
         nulls.append({"field": "vix", "reason": reason_for(inputs, "index_vol", "no index_vol row")})
     if regime is None:
         nulls.append({"field": "regime", "reason": reason_for(inputs, "regime", "no regime label")})
+    refused = {field: why for field in ("analyst", "form4") if (why := reason_for(inputs, field, ""))}
+    nulls += [{"field": field, "reason": why} for field, why in refused.items()]
     if beta is None:
         nulls.append({"field": "beta_250", "reason": _beta_reason(beta_n)})
 
@@ -195,8 +198,8 @@ def evaluate(inputs: NameInputs, params: NameParams = NAME_PARAMS) -> dict:
 
     return clean({
         "borrow": borrow, "si": si, "beta_250": beta, "beta_n": beta_n,
-        "analyst": list(inputs.analyst or []), "analyst_n": len(inputs.analyst or []),
-        "form4": form4_counts(inputs.form4), "vix": vix,
+        "analyst": list(inputs.analyst or []), "analyst_n": None if "analyst" in refused else len(inputs.analyst or []),
+        "form4": None if "form4" in refused else form4_counts(inputs.form4), "vix": vix,
         "regime": regime, "regime_asof": (inputs.regime or {}).get("asof"),
         "regime_stale": bool((inputs.regime or {}).get("stale", False)),
         "x2": x2, "x2_reason": x2_reason, "x5": x5,

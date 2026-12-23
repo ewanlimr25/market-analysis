@@ -40,6 +40,8 @@ ET_TZ = "America/New_York"
 SESSION_START = "09:30:00"
 SESSION_END_EXCL = "16:01:00"
 LATE_START = "15:00:00"      # `late` window: executed_at >= 15:00 ET
+HALF_DAY_LATE_START, HALF_DAY_END_EXCL = "12:00:00", "13:01:00"  # both cuts when the close is 13:00 (findings D45, O27) ..
+HALF_DAYS_FROM = date(2026, 12, 24)                              # .. from here on: 2026-11-27 stays as it was filed
 EARLY_END = "10:30:00"       # `early` window: executed_at <= 10:30 ET
 
 # Integer scaling for deterministic size-weighted sums (bit-for-bit across thread counts).
@@ -372,4 +374,5 @@ DISC_POLICY_ID = "disc-1.0"                      # one row per owner call (DIREC
 SEED_POLICY_ID = "sdd-llm-1.0"                   # the 62-decision corpus, graded, seeded once (D8)
 NAME_SCHEMA_VERSION = "n1.0"
 NAME_FROZEN_ON = date(2026, 9, 20)
+LAST_QUOTE_FROM = date(2026, 12, 24)             # a leg with no late print takes its last quote from this sheet on (D45, O25)
 CONTEXT_READ_VALUES = ("none", "sheet_only", "narrate")   # D13: set by the writer from file mtimes

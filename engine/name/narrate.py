@@ -68,15 +68,22 @@ def checklist(sheet: dict | None) -> list[str]:
     ]
 
 
-def render(ticker: str, d: date, sheet: dict | None, news: dict, analyst: list[dict], form4: list[dict]) -> str:
+def _feed(title: str, result: dict, line: Callable[[dict], str]) -> list[str]:
+    """A feed's heading and lines: one that refused says so, and only one that answered can say none (findings D45, O23)."""
+    if not result.get("available"):
+        return ["", f"## {title} (unavailable: {result.get('reason')})", "- no answer"]
+    return ["", f"## {title}", *([line(row) for row in result.get("value") or []] or ["- none"])]
+
+
+def render(ticker: str, d: date, sheet: dict | None, news: dict, analyst: dict, form4: dict) -> str:
     parts = [f"# {ticker} — {d.isoformat()} — narrate (facts only; changes no number)", "",
              "## Disconfirming-facts checklist", *checklist(sheet), "",
              f"## Headlines, last {NEWS_DAYS} days ({'Finnhub' if news['available'] else 'unavailable: ' + str(news['reason'])})"]
     parts += [f"- {r['date'] or '?'} · {r['headline']} ({r['source'] or '?'})" for r in news["rows"]] or ["- none"]
-    parts += ["", "## Analyst changes, last 10 sessions"]
-    parts += [f"- {a.get('date')} · {a.get('firm')}: {a.get('from') or '?'} -> {a.get('to') or '?'} ({a.get('action')})" for a in analyst] or ["- none"]
-    parts += ["", "## Form 4, last 30 days"]
-    parts += [f"- {f.get('date')} · {f.get('name')} · {f.get('code')} · {f.get('shares')} @ {f.get('price')}" for f in form4] or ["- none"]
+    parts += _feed("Analyst changes, last 10 sessions", analyst,
+                   lambda a: f"- {a.get('date')} · {a.get('firm')}: {a.get('from') or '?'} -> {a.get('to') or '?'} ({a.get('action')})")
+    parts += _feed("Form 4, last 30 days", form4,
+                   lambda f: f"- {f.get('date')} · {f.get('name')} · {f.get('code')} · {f.get('shares')} @ {f.get('price')}")
     return "\n".join(parts) + "\n"
 
 
@@ -91,8 +98,8 @@ def run(ticker: str, d: date, out_root: str = ANALYSES_TICKER, key: str | None =
         with open(sheet_path) as fh:
             sheet = json.load(fh)
     news = news_fn(ticker, d, key)
-    analyst = analyst_fn(ticker, cal.prev_session(d, 10), d).get("value") or []
-    form4 = form4_fn(ticker, d, key).get("value") or []
+    analyst = analyst_fn(ticker, cal.prev_session(d, 10), d)
+    form4 = form4_fn(ticker, d, key)
     text = render(ticker, d, sheet, news, analyst, form4)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, NARRATE_FILE)

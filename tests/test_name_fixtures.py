@@ -33,7 +33,6 @@ OPTION_CODE = re.compile(r"^(?P<root>[A-Z0-9]+X)\d{6}[CP]\d{8}$")
 FIXTURES = os.path.dirname(name_fixtures.FIXTURE_ROOT)
 SEED_FILES = ("B_path_rows", "CD_structure_rows", "E_calibration_rows", "G_plans_options", "G_plans_stock")
 OTHER_FIXTURES = {                       # before adding a file, check that none of its rows is the export's
-    "cboe_chain_spy_truncated.json",     # Cboe's own delayed chain
     "name/plans_bars.parquet",           # Yahoo's daily bars
     # the synthetic and the graded-corpus CSVs of test_name_seed.py
     *(f"name/seed/{f}.csv" for f in SEED_FILES), *(f"name/seed/real/{f}.csv" for f in SEED_FILES),

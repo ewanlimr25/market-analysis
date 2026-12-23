@@ -69,11 +69,11 @@ SPACs, and skipping it is not cosmetic.
 ```
 data/
 ├── universe.json        ← tracked; the ticker spine
-├── watch_names.txt      ← tracked; names the CBOE chain loader fetches nightly
+├── watch_names.txt      ← tracked; the names the weekend batch writes a ticker sheet for
 ├── prices.parquet       ← daily OHLC + adjclose from the Yahoo chart API
 ├── returns.parquet      ← forward returns, excess vs SPY
 ├── features.parquet     ← candidate factors joined across the panel
-├── mart/                ← daily_contract, earnings_events, index_vol, intraday_rv, cboe_chain, borrow, ...
+├── mart/                ← daily_contract, earnings_events, index_vol, intraday_rv, short_interest, borrow, ...
 └── backtest/            ← backtest outputs; the *.md reports are tracked
 ```
 
@@ -93,7 +93,7 @@ outside the liquid gate still gets a settlement close and short interest.
 
 `make daily` appends the night's marts itself and runs the preflight first (a missing or empty export stops the
 run; a truth set that does not reach the trade date is a warning, except on the last session of the week, when
-expiries settle on it and the run stops until it is rebuilt). The SPY/QQQ chains, Reg SHO, IBKR borrow and
+expiries settle on it and the run stops until it is rebuilt). Reg SHO, IBKR borrow, VVIX, SKEW and
 FINRA short interest are fetched by two scheduled loaders (`make loaders`, `make loaders-weekly`; launchd
 setup in `docs/OPERATING.md §1`). An optional third LaunchAgent, `scripts/nightly.py`, runs the nightly itself once
 the export is downloaded: the ingest, `make daily`, the commit and the push. After the week's last night it runs the
@@ -108,7 +108,7 @@ committed):
 |---|---|---|
 | `FINNHUB_API_KEY` | `engine/name/`, `engine/mart/earnings_history.py` | the ticker sheet's earnings-date cross-check and `make narrate`; the earnings-history mart |
 
-Prices, VIX-family indices, option chains, short interest and borrow come from public endpoints with no key.
+Prices, VIX-family indices, short interest and borrow come from public endpoints with no key.
 
 ---
 
@@ -123,7 +123,7 @@ tests/               pytest; `make test` runs the unit suite
 ledger/              forward ledgers, committed and append-only: sb/, sc/, wb/, name/, challengers/
 analyses/
   daily/<date>/      the nightly report.md + signals.json                       (tracked)
-  ticker/<T>/<date>/ one ticker sheet: ticker.json, report.md                    (tracked; inputs/ local)
+  ticker/<T>/<date>/ one ticker sheet: ticker.json, report.md                    (tracked; inputs/, gamma.json local)
   scan/, weekly/     the frozen journal of the old Claude Code fleet, 2026-06-22 to 2026-09-04 (read-only)
 ops/launchd/         the two loader LaunchAgents, and the nightly agent's template and installer
 docs/OPERATING.md    the operator's guide

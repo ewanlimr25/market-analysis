@@ -49,5 +49,18 @@ def test_run_writes_narrate_md_beside_the_sheet(tmp_path):
     assert path == str(out_dir / "narrate.md") and os.path.exists(path)
     text = open(path).read()
     assert "earnings inside the window: 2026-11-17 (confirmed, 60 days)" in text and "- 2026-09-17 · h (s)" in text
-    assert "F: Buy -> Buy" in text and "## Form 4" in text and "- none" in text
+    assert "F: Buy -> Buy" in text and "## Form 4, last 30 days (unavailable: offline)\n- no answer" in text
+    assert "- none" not in text
     assert json.load(open(out_dir / "ticker.json")) == sheet          # changes no number
+
+
+def test_only_a_feed_that_answered_can_say_none(tmp_path):
+    """findings D45, O23: Yahoo refused from 2026-11-20 on, and "none" read as "no analyst moved"."""
+    no_news = {"available": True, "reason": None, "rows": []}
+    path = N.run("NVDA", D, str(tmp_path), key="k", news_fn=lambda t, d, k: no_news,
+                 analyst_fn=lambda t, s, e: {"available": False, "reason": "Too Many Requests", "value": None},
+                 form4_fn=lambda t, d, k: {"available": True, "reason": None, "value": []})
+    text = open(path).read()
+
+    assert "## Analyst changes, last 10 sessions (unavailable: Too Many Requests)\n- no answer" in text
+    assert "## Form 4, last 30 days\n- none" in text

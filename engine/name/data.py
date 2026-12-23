@@ -8,7 +8,7 @@ This module is a *caller* of the engine's existing marts, never a second copy of
 (RESEARCH/20 §6): `engine.strategies.sc_data` for the screener row, the 20-day dollar ADV and the
 session's `daily_contract` rows; `engine.mart.store` partitions for `intraday_rv`; `engine.watch.bars`
 for the cached 10-year daily bars; `engine.mart.earnings_history` / `earnings_events` for the print
-history; `engine.mart.cboe_chain` for the chain; `borrow`, `short_interest`, `finviz_short`,
+history; `engine.mart.cboe_chain` for a stored chain; `borrow`, `short_interest`, `finviz_short`,
 `index_vol` for the flag row; `scripts/_regime` for the label. Only the two queries this module owns
 are written here: the trailing screener history (one DuckDB scan of the screener glob filtered by
 ticker -- 0.3 s over the 112-file export) and the trailing contract sessions (one scan of the 21
@@ -22,9 +22,9 @@ Two invariants (the brief's hard rules, DESIGN/70 §1):
   * **Every number names its source.** `sources[field]` is the mart, chain or endpoint plus the
     date the value carries, so the sheet can print it beside the number.
 
-`online=False` makes no network call at all: the Finnhub, yfinance, finviz, CBOE-fetch and Yahoo
-bars-refresh paths are skipped and recorded as nulls with reason `"offline"`. The CBOE chain is
-still read when a partition for `(ticker, d)` is already stored -- that is a mart read, not a fetch.
+`online=False` makes no network call at all: the Finnhub, yfinance, finviz and Yahoo bars-refresh
+paths are skipped and recorded as nulls with reason `"offline"`. The option chain is a mart read either
+way: a stored CBOE partition (2026-09-04 to 11-19) or a null, never a download (findings D45, O23).
 """
 from __future__ import annotations
 
@@ -243,7 +243,7 @@ def load_inputs(ticker: str, d: date, *, con=None, online: bool = True, params=N
 
     Never raises for missing data: a source that is absent, stale or refusing produces `None` (or
     an empty frame) plus one `nulls` entry naming the field and the reason. `online=False` skips
-    Finnhub, yfinance, finviz, the CBOE fetch and the Yahoo bars refresh, and records each skipped
+    Finnhub, yfinance, finviz and the Yahoo bars refresh, and records each skipped
     field with reason `"offline"`; stored marts (including a stored `cboe_chain` partition) are
     still read. `finnhub_key` defaults to `FINNHUB_API_KEY` in the environment, else the `.env` at
     `~/Development/stock-deep-dive/.env`, read by name -- it is never written to the inputs dir.
@@ -279,7 +279,7 @@ def load_inputs(ticker: str, d: date, *, con=None, online: bool = True, params=N
     adv = take("adv_usd_20d", _adv(con, ticker, d))
     events = take("earnings_events", marts.earnings_event_rows(con, ticker))
     history_events = take("earnings_history", marts.earnings_history_rows(ticker))
-    chain, chain_meta = marts.resolve_chain(ticker, d, online=online)
+    chain, chain_meta = marts.resolve_chain(ticker, d)
     sources["chain"] = f"{chain_meta['source'] or 'none'} {chain_meta['date'] or d.isoformat()}"
     if chain is None:
         nulls.append({"field": "chain", "reason": chain_meta["reason"]})

@@ -5,10 +5,11 @@ ledgered, never produced.
 
 Order of a run (`run`): the call time is taken first (the `context_read` tag is decided from what
 existed *before* this run wrote anything); inputs are read back from `inputs/` when they were
-written before (a sheet re-derives offline and identically) or loaded and written; the sections
+written before (by the same code, a sheet re-derives offline and identically) or loaded and written; the sections
 A..G are computed as pure functions over the inputs; the ledger rows are built and emitted
 (write-once); `ticker.json` is validated against `schemas/ticker.schema.json` -- a failure is a hard
-error, not a WARN -- and `report.md` is rendered from it.
+error, not a WARN -- and `report.md` is rendered from it. Last, the day's own gamma figures go to
+`gamma.json` beside them, which git ignores (`engine/name/gamma.py`; findings D45, O24).
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ from engine.name import context_tag as CT
 from engine.name import data as D
 from engine.name import events as EV
 from engine.name import flags as FL
+from engine.name import gamma as GM
 from engine.name import ledger_rows as LR
 from engine.name import liquidity as LQ
 from engine.name import premium as PR
@@ -134,7 +136,7 @@ def load_or_read_inputs(ticker: str, d: date, inputs_dir: str, *, offline: bool,
 def run(ticker: str, d: date, *, direction: str | None = None, equity: float | None = None, allow_undefined: bool = False,
         offline: bool = False, refresh: bool = False, out_root: str = ANALYSES_TICKER, ledger_dir: str | None = LEDGER_NAME_DIR,
         con=None, call_time: float | None = None) -> dict:
-    """One sheet end to end; returns the written document (with `_paths`)."""
+    """One sheet end to end; returns the written document (with `_paths`, and `_gamma`: the local figures)."""
     ticker = ticker.upper()
     if direction is not None and direction not in ("long", "short"):
         raise ValueError(f"direction must be long or short, got {direction!r}")
@@ -144,7 +146,7 @@ def run(ticker: str, d: date, *, direction: str | None = None, equity: float | N
     inputs_dir = os.path.join(out_dir, INPUTS_DIR)
     inputs = load_or_read_inputs(ticker, d, inputs_dir, offline=offline, refresh=refresh, con=con)
     sizing = dataclasses.replace(NAME_SIZING, equity=float(equity or NAME_SIZING.equity), allow_undefined=allow_undefined)
-    secs = sections(inputs)
+    secs, gamma = sections(inputs), GM.evaluate(inputs)
     structures = ST.build(inputs, NAME_PARAMS, sizing, liquidity=secs["liquidity"], events=secs["events"],
                           premium=secs["premium"], range_=secs["range"], flags=secs["flags"], direction=direction)
     rows = build_rows(inputs, secs, structures, direction, context_read)
@@ -156,7 +158,8 @@ def run(ticker: str, d: date, *, direction: str | None = None, equity: float | N
     doc = assemble(inputs, secs, structures, rows, direction=direction, sizing=sizing, context_read=context_read,
                    inputs_dir=public_path(inputs_dir), present_before=present)
     paths = write(doc, out_dir)
-    return {**doc, "_paths": paths}
+    GM.write(gamma, out_dir)
+    return {**doc, "_paths": paths, "_gamma": gamma}
 
 
 def _symbols(a) -> list[str]:
@@ -164,6 +167,15 @@ def _symbols(a) -> list[str]:
     if a.symbols_file:
         syms = cboe_chain.merge_symbols(syms, cboe_chain.read_symbols_file(a.symbols_file))
     return syms
+
+
+def _line(sym: str, doc: dict) -> str:
+    """What the terminal says of one sheet: its gates, its rows and the local gamma figures."""
+    q, p = doc["liquidity"], doc["premium"]
+    return (f"{sym}: {'CAN_PRICE' if q['can_price'] else 'CANNOT_PRICE ' + str(q['failing'])} · {p['verdict']} · "
+            f"sc {p['sc'].get('failing') or 'PASS'} · x1 {p['x1']} · structures {len(doc['structures'])} · "
+            f"ledger {[r['gate_verdict'] for r in doc['ledger_rows']]} · nulls {len(doc['nulls'])} · "
+            f"{GM.describe(doc['_gamma'])} -> {doc['_paths'][1]}")
 
 
 def main() -> int:
@@ -194,14 +206,10 @@ def main() -> int:
         try:
             doc = run(sym, d, direction=a.direction, equity=a.equity, allow_undefined=a.allow_undefined, offline=a.offline,
                       refresh=a.refresh, out_root=a.out_root, ledger_dir=None if a.no_ledger else a.ledger_dir)
+            print(_line(sym, doc))
         except Exception as exc:  # one bad name never stops a batch; the failure is printed, not hidden
             failures += 1
             print(f"{sym}: FAILED {type(exc).__name__}: {str(exc)[:300]}", file=sys.stderr)
-            continue
-        q, p = doc["liquidity"], doc["premium"]
-        print(f"{sym}: {'CAN_PRICE' if q['can_price'] else 'CANNOT_PRICE ' + str(q['failing'])} · {p['verdict']} · "
-              f"sc {p['sc'].get('failing') or 'PASS'} · x1 {p['x1']} · structures {len(doc['structures'])} · "
-              f"ledger {[r['gate_verdict'] for r in doc['ledger_rows']]} · nulls {len(doc['nulls'])} -> {doc['_paths'][1]}")
     return 1 if failures else 0
 
 

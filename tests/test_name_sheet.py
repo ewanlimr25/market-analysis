@@ -121,3 +121,18 @@ def test_a_session_still_writes_its_sheet(tmp_path, monkeypatch):
                                      "--out-root", root])
     assert SH.main() == 0
     assert os.path.exists(os.path.join(root, name_fixtures.LIQUID, D.isoformat(), "report.md"))
+
+
+def test_a_line_that_cannot_be_printed_does_not_stop_the_batch(tmp_path, monkeypatch, capsys):
+    """One bad name never stops a batch; what the terminal says of it can fail as well as its sheet."""
+    root = _stage(tmp_path, name_fixtures.LIQUID)
+    _stage(tmp_path, name_fixtures.THIN)
+    names = tmp_path / "names.txt"
+    names.write_text(f"{name_fixtures.LIQUID}\n{name_fixtures.THIN}\n")
+    describe = SH.GM.describe
+    monkeypatch.setattr(SH.GM, "describe", lambda g: 1 / 0 if g["ticker"] == name_fixtures.LIQUID else describe(g))
+    monkeypatch.setattr("sys.argv", ["sheet", "--symbols-file", str(names), "--date", D.isoformat(), "--offline", "--no-ledger",
+                                     "--out-root", root])
+    assert SH.main() == 1
+    printed = capsys.readouterr()
+    assert f"{name_fixtures.LIQUID}: FAILED ZeroDivisionError" in printed.err and f"{name_fixtures.THIN}: CANNOT_PRICE" in printed.out

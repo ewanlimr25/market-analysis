@@ -73,6 +73,7 @@ beside it, and a later sheet for that date reuses them unless run with `python3 
 | Fri 2026-10-02 | First S-B expiry; first graded rows |
 | Fri 2026-11-06 | Last S-B entry that counts toward the read |
 | Tue 2026-12-01 | The read: run both backtest pairs, then a Claude session with the prompt in `findings/.../NEXT-SESSION.md` writes the verdict |
+| Thu 2026-12-24 | A half day and the week's entry day: the first session whose late window is 12:00 to 13:00 (§1, "Half days") |
 
 **Commands you never run on your own:** `make mart` (full rebuild, only for a corrupted partition),
 `make index-vol` (only if the nightly says the CBOE refresh failed two sessions running),
@@ -167,8 +168,9 @@ exits at once, with no network call (a dry run also checks the push credentials 
 5. **The weekend block** (`scripts/weekly.py`), once the week's last session is committed: §0's weekend block in its
    order, then `git commit -m "weekly: <session>" -- data/universe.json data/backtest analyses/ticker ledger/name`
    (only what the block writes: the three reports, the watch names' sheets, `ledger/name`, the universe), the push,
-   and a notification with the sheet count, the test count, and whether a criterion of S-B's go/no-go moved since
-   the last weekly (the §4 check; what to make of it stays yours). Below, under "The weekend block".
+   and a notification with the sheet count, the test count, whether a criterion of S-B's go/no-go moved since the last
+   weekly (the §4 check; what to make of it stays yours), and any source that answered none of the sheets. Below, under
+   "The weekend block".
 
 **It runs no night, and says why, when:**
 - `analyses/daily` or `ledger` hold uncommitted changes (a hand run);
@@ -244,7 +246,7 @@ reminder. Both are gitignored.
 
 ### The loaders run from launchd, not from `make daily` (D23, 2026-09-07; moved from cron 2026-09-18)
 
-The G7 to G10 mart tables (`cboe_chain`, `regsho`, `borrow`, `index_vol_ext`, `short_interest`) are
+The G7 to G10 mart tables (`regsho`, `borrow`, `index_vol_ext`, `short_interest`) are
 refreshed by two `make` targets that launchd runs on this machine; `make daily` never calls them and no
 schema changed for them. The two LaunchAgents live in the repo under `ops/launchd/` and are installed as
 copies in `~/Library/LaunchAgents/`:
@@ -261,16 +263,15 @@ cp ops/launchd/com.market-analysis.*.plist ~/Library/LaunchAgents/
 launchctl bootout gui/$(id -u)/com.market-analysis.loaders 2>/dev/null; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.market-analysis.loaders.plist
 launchctl bootout gui/$(id -u)/com.market-analysis.loaders-weekly 2>/dev/null; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.market-analysis.loaders-weekly.plist
 launchctl list | grep market-analysis          # both rows present, last exit 0
-launchctl kickstart gui/$(id -u)/com.market-analysis.loaders   # fire it now (idempotent; a stored day logs "already stored")
+launchctl kickstart gui/$(id -u)/com.market-analysis.loaders   # fire it now (safe to repeat)
 ```
 
-16:30 local is after CBOE's 15-minute delay on the close; the weekly FINRA pull (about 2,500 requests)
+The weekly FINRA pull (about 2,500 requests)
 runs Saturday morning. **Why launchd:** a `StartCalendarInterval` job that was missed because the Mac was
 asleep runs when the Mac wakes; cron never caught up, and in the week of 09-14 it fired on one day of five.
-A job missed because the Mac was shut down (not asleep) still does not run; then `make loaders` by hand
-the same evening stores the chain under the payload's own date, and the CBOE payload holds a session's
-close until the next open. A holiday logs one `already exists` / `no file` line per loader and nothing
-else. `data/logs/` is gitignored; glance at `loaders.log` weekly. Each job sends its own output there, stderr
+A job missed because the Mac was shut down (not asleep) still does not run; then run `make loaders` by hand
+the same evening. On a holiday they run as on any weekday, and the Reg SHO line lists the day as
+`not published`. `data/logs/` is gitignored; glance at `loaders.log` weekly. Each job sends its own output there, stderr
 included, so the `launchd-loaders*.err` files stay empty unless launchd itself could not start the job. A non-zero
 exit in `launchctl list` on the weekly job means the FINRA pull failed on every symbol, and the nightly's preflight
 says so too (§5). The Reg SHO line catches up on its own: FINRA posts a session's
@@ -282,9 +283,16 @@ Do not run for a date with no export (weekends, holidays). If the export has not
 not run the previous date twice (it is harmless, the ledger writes are idempotent, but it wastes a
 commit).
 
-Optionally, `make cboe-chain` fetches the full SPY/QQQ option chain from CBOE's free delayed API
-(RESEARCH/47 G8) into `data/mart/cboe_chain/`; it is a standalone target, not part of `make daily`,
-and touches no S-A/S-B number.
+**Half days.** When the exchange closes at 13:00 the export still lands and the night runs as usual, with one
+difference: `daily_contract` reads the day to 13:01 instead of 16:01, and its `late` window, which every entry mark is
+read from, starts at 12:00 instead of 15:00 (`late_window`; the days are `EARLY_CLOSES` in `engine/calendar.py`:
+2026-12-24 and 2027-11-26). The first half day, 2026-11-27, was filed under the full day's hours, so no contract had a
+late print: S-B's exploration rows and all of S-C's are missing, no sheet could price, and the watch basket's `C-VOL`
+could not fire. It stays as filed (findings D45, O27).
+
+**No option chain is downloaded any more** (findings D45, O23). CBOE's quotes page forbids programs, and its server
+has refused every request since 2026-11-20. The chains stored from 2026-09-04 to 11-19 stay in `data/mart/cboe_chain/`,
+and the sheets of those weeks re-derive from them. No S-A, S-B or S-C number ever read one.
 
 `make daily` also runs the watch-basket step after S-B (DESIGN/110 R2, report.md's "Watch basket"
 section, `ledger/wb/`) -- a pre-registered, exploration-only paper book of 20 stacked technical/flow
@@ -464,6 +472,7 @@ picked it is still good enough. Neither is a verdict before 2026-12-01.
 | The report's preflight opens `FINRA short interest: the weekly pull failed` | the Saturday loader failed on every symbol twice, five minutes apart: usually a background wake with no network (D40, O17) | no partition was touched. Run `make loaders-weekly` by hand; the warning clears once a pull reaches FINRA. If FINRA still has nothing new, that run writes nothing and that is fine |
 | `CBOE refresh: failed` two sessions running | CBOE site or network | run `make index-vol` by hand; if still failing the gate reads `UNKNOWN` and fails closed, which is safe |
 | A report shows a `model` tier on an entry leg | no print in the late window | the engine already refuses the entry; nothing to do |
+| The weekly notification says `no sheet got ...` | that source refused the whole batch (Yahoo has, every week since 2026-11-20) | nothing breaks: each sheet names the gap and the reason in its `nulls`. If it goes on for weeks, decide whether to keep asking (findings D45, O26) |
 | `make daily` for a date already run | re-run | safe; ledger keys are unique and nothing is duplicated |
 | A number in an old report looks wrong | do not edit the report or the ledger | record it in `findings/.../DECISIONS.md`; ledger rows are never re-derived |
 | `[watch.bars] Yahoo fetch failed for <T>: HTTP Error 404` | a share class the panel writes concatenated (`BRKB`) and Yahoo hyphenates (`BRK-B`) | add the pair to `YAHOO_ALIASES` in `scripts/chart.py`, the single Yahoo boundary. The name is not dropped loudly: its bar conditions simply go null |
@@ -545,30 +554,48 @@ When you want to look at one stock, run the sheet, not a research skill:
 
 ```
 make ticker T=NVDA                      # today's sheet -> analyses/ticker/NVDA/<date>/{ticker.json, report.md}; on a weekend or holiday it refuses and names the DATE= to use (D40, O16)
-make ticker T=NVDA DATE=2026-09-18      # an earlier session (its inputs/ are kept beside it; a rerun is offline and identical)
+make ticker T=NVDA DATE=2026-09-18      # an earlier session (its inputs/ are kept beside it; a rerun is offline and gives the same rows)
 make ticker T=NVDA DIRECTION=long       # your call, priced as shares + two verticals and written to the disc-1.0 book
 make narrate T=NVDA                     # optional: headlines, analyst, Form 4, the disconfirming-facts checklist (changes no number)
 make ticker-batch DATE=...              # one sheet per data/watch_names.txt name (the exploration book)
                                         # weekly, in the weekend block (§0, §4): DATE = the Friday, never empty
 ```
 
+A sheet of 2026-11-20 to 12-18 changes when it is run again: where Yahoo had refused, its analyst line goes from 0 to
+a dash (findings D45, O23). Its ledger row does not change. A published sheet is not edited, so put the old one back
+with `git checkout`.
+
 The sheet answers, in order: **A** can this name be priced at all (L1..L6; the first failing floor is
 named and a `CANNOT_PRICE` sheet still writes B, E, F); **B** the next print from three sources, `confirmed`
 only when they agree on the session (a disagreement is X1 for 45 days -- the UW screener's
 `next_earnings_date` is often a week off Finnhub, which is the point); **C** the premium label beside its
 numbers (`spread_rv5` / `spread_c2c` in vol points, S-C's first failing filter, F6 at the value); **D** the
-1σ boxes, ATR14, chain GEX and the zero-gamma strike nearest spot (never `uw gex`'s first crossing);
-**E** borrow, short interest, beta, analyst, Form 4, VIX term, regime, with X2/X5 flagged; **F** the fixed
-sentence -- the engine emits no direction -- and three context numbers; **G** the structure menu at S-C's
-expiry with live-chain or tier-1/2 marks, cost, `P(inside)`/`P(touch)` and `n` at 0.5% of `E`; **H** what
-went to `ledger/name/`.
+1σ boxes, ATR14, and GEX with its zero-gamma strike, which are dashes since 2026-11-20 ("Gamma" below); **E** borrow,
+short interest, beta, analyst, Form 4, VIX term, regime, with X2/X5 flagged (a dash means the feed refused, a 0 that
+it answered with nothing); **F** the fixed sentence -- the engine emits no direction -- and three context numbers;
+**G** the structure menu at S-C's expiry with its marks, cost, `P(inside)`/`P(touch)` and `n` at 0.5% of `E`; **H**
+what went to `ledger/name/`.
+
+How a leg is marked: up to 2026-11-13 from the CBOE quotes stored for that day; since then from its prints in the late
+window (`daily_contract tier 1` or `2`); and from the sheets of 2026-12-24 on, when it has none, at the middle of the
+quote that stood at its last print that day (`daily_contract last quote`, which can be hours old). A contract that did
+not trade, or had no usable quote, is `unpriced`. The ledger row names every tier behind its price, so rows can be told
+apart later (findings D45, O25).
+
+**Gamma.** The day's own gamma goes to `gamma.json` beside the sheet and to the line `make ticker` prints. The file
+stays on this Mac, because no new per-name figures from the export go to a public place (findings D45, O24); the
+sheet itself keeps dashes. It is the last gamma times the open interest of every contract that traded, calls plus and
+puts minus, without those expiring that day. `sign` is `+`, `-` or `near zero` (a net under 5% of the gross), and the
+zero-gamma level appears only within 5% of the price. It is a series of its own: over 2026-09-04 to 11-19 its `+` or
+`-` was CBOE's sign on 99.3% of 1,321 name-days, but its size is not CBOE's, so compare it with itself, not with the
+sheets up to 11-13.
 
 What to expect from week to week: many names come back `CANNOT_PRICE` at L6 on some Fridays, and that is the
 calendar, not a fault. The sheet prices premium at S-C's expiry, the listed expiry 20 to 40 days out nearest
 `t + 28` (D26). When that lands on a monthly, most liquid names print an at-the-money pair with 5+ lots on
 each leg; when it lands on a weekly, many do not (2026-09-18, 10-16 monthly: 23 of 34 watch names priced;
 2026-09-25, 10-23 weekly: 12 of 34, MU failing with 4,460 contracts traded on the day). L6 reads the day's
-flagged `daily_contract` prints, not the live CBOE quote, and stays frozen (owner default, 2026-09-26). A
+flagged `daily_contract` prints, not a quote, and stays frozen (owner default, 2026-09-26). A
 `CANNOT_PRICE` sheet still writes sections B, E and F, and it adds no `sheet-1.0` row. S-C's own funnel thins
 the same way on those weeks.
 
@@ -584,10 +611,7 @@ daily` grades whatever is due (`name ledger:` line on stderr). Reads: `make adju
 70"` at 70 rows and not before 2027-03-01; both print NOT_DUE until then. The 62-decision corpus of the
 old skill sits in the same file as `sdd-llm-1.0` (graded, never re-derived). Kill rules are in DESIGN/70 §6.
 
-The CBOE chain loader reads `data/watch_names.txt` every weekday (SPY/QQQ always); add a name there the
-day you start looking at it -- its chain history starts then, not before. A weekend or after-close
-snapshot carries 0/0 quotes on strikes the market makers pulled; such a leg falls back to the day's
-`daily_contract` tier-1/2 mark, else the line is `unpriced`.
+`make ticker-batch` reads `data/watch_names.txt`; add a name there to get a sheet for it every week.
 
 ## 7. Where things live
 
@@ -597,8 +621,8 @@ snapshot carries 0/0 quotes on strikes the market makers pulled; such a leg fall
 | `ledger/sb/` | S-B forward ledger (parquet, committed) |
 | `ledger/` (S-A files) | S-A forward ledger, opens 2026-10-01 |
 | `ledger/name/` | the ticker sheet's book: `sheet-1.0`, `disc-1.0` and the `sdd-llm-1.0` seed in one file (§6b) |
-| `analyses/ticker/<SYMBOL>/<date>/` | one sheet: `ticker.json`, `report.md`, optional `narrate.md`; `inputs/` beside them is gitignored |
-| `data/watch_names.txt` | the names the CBOE chain loader fetches nightly |
+| `analyses/ticker/<SYMBOL>/<date>/` | one sheet: `ticker.json`, `report.md`, optional `narrate.md`; `inputs/` and `gamma.json` beside them are gitignored |
+| `data/watch_names.txt` | the names `make ticker-batch` writes a sheet for |
 | `data/mart/daily_contract/date=*/` | per-contract daily marks, appended nightly |
 | `data/mart/earnings_events/` | the earnings event table |
 | `data/mart/index_vol/`, `data/mart/vix/` | CBOE and VIX series |

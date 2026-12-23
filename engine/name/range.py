@@ -12,7 +12,8 @@ sign**, `None` when the running total never changes sign. This is deliberately *
 68.58 -- a strike 70% below spot that no reader would call the gamma flip (DECISIONS D10: the uw
 definition is a definition, not a bug, and it is why this block computes GEX from the full CBOE
 chain and never prints `uw gex`'s ZGL). Every crossing is reported in `zero_gamma_all_crossings`
-so a reader can see the others and judge the choice.
+so a reader can see the others and judge the choice. No chain is stored after 2026-11-19, so on a later sheet
+the gamma figures here are null; the day's own go to the local `gamma.json` (`name/gamma.py`; findings D45).
 
 Pure: every input frame is read, never mutated, and the returned dict is strict JSON
 (`engine.schema.clean`) with dates as ISO strings. A missing input is a `None` plus an entry in

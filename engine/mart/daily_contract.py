@@ -7,7 +7,8 @@ premium), divided once at the end, and "last print" is chosen by `arg_max` over 
 totally orders prints (timestamp, then every payload field), so tied keys carry identical payloads.
 
 Windows (ET, from `config`): the session is [SESSION_START, SESSION_END_EXCL); `late` is
->= LATE_START; `early` is <= EARLY_END. Prints kept: not canceled, size > 0, price > 0.
+>= LATE_START, its last hour; `early` is <= EARLY_END. A half day has its own two cuts (`late_window`).
+Prints kept: not canceled, size > 0, price > 0.
 Spread statistics use only prints with `nbbo_bid > 0 AND nbbo_ask >= nbbo_bid`.
 
 CLI: `python3 -m engine.mart.daily_contract --date 2026-07-29 | --rebuild [--force]`.
@@ -143,14 +144,24 @@ ORDER BY a.option_chain_id
 """
 
 
+def late_window(d: date) -> tuple[str, str]:
+    """`(where session d's late window starts, where the session is cut)`: 15:00 and 16:01, or 12:00 and 13:01 on a half
+    day. Read with the full day's hours, a half day has no late print, so nothing can be priced (2026-11-27). That
+    partition keeps the hours it was filed under: a rebuild has to reproduce it (findings D45, O27)."""
+    if d in cal.EARLY_CLOSES and d >= config.HALF_DAYS_FROM:
+        return config.HALF_DAY_LATE_START, config.HALF_DAY_END_EXCL
+    return config.LATE_START, config.SESSION_END_EXCL
+
+
 def _day_sql(all_options_path: str, hot_chains_path: str | None, d: date) -> str:
     late_valid, early_valid = "is_late AND valid_nbbo", "is_early AND valid_nbbo"
+    late_start, session_end = late_window(d)
     return (_PRINTS_SQL + _AGGREGATE_SQL).format(
         tz=config.ET_TZ, all_options=_quote(all_options_path), d=d.isoformat(),
         price_scale=config.PRICE_SCALE, iv_scale=config.IV_SCALE,
         premium_scale=PREMIUM_SCALE, rel_scale=REL_SPREAD_SCALE, valid_nbbo=VALID_NBBO,
-        session_start=config.SESSION_START, session_end=config.SESSION_END_EXCL,
-        late_start=config.LATE_START, early_end=config.EARLY_END,
+        session_start=config.SESSION_START, session_end=session_end,
+        late_start=late_start, early_end=config.EARLY_END,
         vwap_all=_weighted("price_s", config.PRICE_SCALE),
         vwap_late=_weighted("price_s", config.PRICE_SCALE, "is_late"),
         vwap_early=_weighted("price_s", config.PRICE_SCALE, "is_early"),

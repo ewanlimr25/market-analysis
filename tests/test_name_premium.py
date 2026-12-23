@@ -193,11 +193,11 @@ def test_slope_is_the_second_expirys_atm_iv_minus_the_firsts_in_points():
     assert out["slope"] == pytest.approx(2.0)                        # 100 x (0.32 - 0.30)
 
 
-def test_slope_is_null_without_a_live_chain():
+def test_slope_is_null_without_the_days_chain():
     out = P.evaluate(_inputs(chain=None), NAME_PARAMS, _events())
 
     assert out["slope"] is None
-    assert any(n["field"] == "premium.slope" for n in out["nulls"])
+    assert {"field": "premium.slope", "reason": "no option chain of that day to read ATM IV from"} in out["nulls"]
 
 
 def test_slope_is_null_when_the_section_found_fewer_than_two_expiries():

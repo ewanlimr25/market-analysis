@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date, datetime, timezone
+from datetime import date
 
 import pandas as pd
 import pytest
@@ -84,43 +84,6 @@ def test_fomc_window_lists_only_decisions_inside_the_next_45_days():
     assert D.fomc_window(date(2026, 9, 18), days=10) == []
     assert D.fomc_window(date(2026, 10, 28)) == ["2026-10-28", "2026-12-09"]   # today counts
     assert D.fomc_window(date(2026, 10, 29)) == ["2026-12-09"]
-
-
-# --------------------------------------------------------------------------------------------
-# yfinance chain normaliser (DESIGN/70 §1 "Live chain", fallback row)
-# --------------------------------------------------------------------------------------------
-
-def _yf_leg(right: str) -> pd.DataFrame:
-    return pd.DataFrame({
-        "contractSymbol": [f"ACME260925{right}00050000"],
-        "lastTradeDate": [pd.Timestamp("2026-09-18 19:59:59", tz="UTC")],
-        "strike": [50.0], "lastPrice": [2.5], "bid": [2.4], "ask": [2.6],
-        "volume": [11.0], "openInterest": [222.0], "impliedVolatility": [0.31],
-    })
-
-
-@pytest.mark.unit
-def test_normalize_yf_chain_matches_the_cboe_chain_column_set():
-    at = datetime(2026, 9, 20, 17, 0, tzinfo=timezone.utc)
-    out = S.normalize_yf_chain(_yf_leg("C"), _yf_leg("P"), symbol="ACME",
-                               expiry=date(2026, 9, 25), underlying_price=49.5, fetched_at=at)
-
-    assert list(out.columns) == list(cboe_chain.CHAIN_COLUMNS)
-    assert len(out) == 2
-    assert out["right"].tolist() == ["C", "P"]
-    assert out["source"].unique().tolist() == ["yfinance"]
-    assert out["expiry"].unique().tolist() == [date(2026, 9, 25)]
-    assert out["mid"].tolist() == [2.5, 2.5]
-    assert out["underlying_price"].unique().tolist() == [49.5]
-    assert out["delta"].isna().all() and out["theo"].isna().all()   # yfinance carries no greeks
-
-
-@pytest.mark.unit
-def test_normalize_yf_chain_on_empty_legs_is_the_empty_chain_schema():
-    out = S.normalize_yf_chain(pd.DataFrame(), pd.DataFrame(), symbol="ACME",
-                               expiry=date(2026, 9, 25), underlying_price=None,
-                               fetched_at=datetime.now(timezone.utc))
-    assert out.empty and list(out.columns) == list(cboe_chain.CHAIN_COLUMNS)
 
 
 # --------------------------------------------------------------------------------------------
@@ -433,17 +396,50 @@ def test_the_fixtures_span_the_liquidity_floor():
 
 
 @pytest.mark.unit
-def test_resolve_chain_uses_but_never_files_a_chain_fetched_before_the_close(tmp_path, monkeypatch):
-    """2026-10-12: `make ticker-batch` without DATE priced the session still trading, and each sheet filed its
-    live chain as that day's write-once partition, which would have kept the 16:30 loader from storing the close."""
+def test_a_sheet_reads_a_stored_chain_and_asks_nobody_for_one(tmp_path, monkeypatch):
+    """findings D45, O23: Cboe forbids programs to download its quotes, and Yahoo's chain, stamped with the sheet's
+    date whatever day it was fetched, would have become the ledger's price source without a word."""
     from engine.name import data_marts as M
     monkeypatch.setattr(cboe_chain, "CBOE_CHAIN_DIR", str(tmp_path))
-    with open(os.path.join(os.path.dirname(__file__), "fixtures", "cboe_chain_spy_truncated.json")) as fh:
-        payload = json.load(fh)                                           # last trade on Friday 2026-09-04
     d = date(2026, 9, 4)
 
-    df, meta = M.resolve_chain("SPY", d, fetch=lambda t: payload, now=lambda: datetime(2026, 9, 4, 14, 20, tzinfo=timezone.utc))
-    assert len(df) == 16 and meta["source"] == "cboe_chain" and not cboe_chain.has_chain("SPY", d)
+    df, meta = M.resolve_chain("SYN", d)
+    assert df is None and meta["source"] is None and meta["date"] is None and meta["rows"] == 0
+    assert "no stored cboe_chain partition for SYN 2026-09-04" in meta["reason"] and "gamma.json" in meta["reason"]
 
-    df, meta = M.resolve_chain("SPY", d, fetch=lambda t: payload, now=lambda: datetime(2026, 9, 4, 20, 30, tzinfo=timezone.utc))
-    assert len(df) == 16 and meta["source"] == "cboe_chain" and cboe_chain.has_chain("SPY", d)
+    cboe_chain.store_chain(_frame(symbol=["SYN"], strike=[100.0]), "SYN", d)
+    df, meta = M.resolve_chain("SYN", d)
+    assert len(df) == 1 and meta == {"source": "cboe_chain", "date": "2026-09-04", "reason": None, "rows": 1}
+
+
+@pytest.mark.unit
+def test_no_source_of_the_loader_is_an_option_chain():
+    assert not [name for name in dir(S) if "chain" in name.lower()]
+
+
+@pytest.fixture
+def nothing_built(tmp_path, monkeypatch) -> str:
+    """A machine without a mart, a price file or a panel. Returns the empty panel folder."""
+    from engine import config
+    from engine.mart import earnings_history, index_vol
+    from engine.name import data_marts as M
+    monkeypatch.setattr(config, "MART", str(tmp_path))
+    monkeypatch.setattr(config, "PRICES", str(tmp_path / "prices.parquet"))
+    monkeypatch.setattr(earnings_history, "EVENTS_PATH", str(tmp_path / "events.parquet"))
+    monkeypatch.setattr(index_vol, "load_index_vol", pd.DataFrame)
+    monkeypatch.setattr(M, "regime_row", lambda d, con: (None, "none", "no regime label"))
+    return str(tmp_path)
+
+
+@pytest.mark.unit
+def test_a_feed_that_refused_goes_by_one_name_from_the_loader_on(nothing_built):
+    """The loader names it, `flags` looks for that name to print a dash, and the weekly message translates it: renamed
+    in one place only, a refused feed would print a zero again, or go to the owner under its field's name."""
+    from engine.name import flags
+    from scripts import weekly
+
+    nothing = D.load_inputs("SYN", date(2026, 12, 22), online=False, stocks_dir=nothing_built, finnhub_key="")
+    out = flags.evaluate(nothing)
+
+    assert out["analyst_n"] is None and out["form4"] is None
+    assert set(weekly.SOURCES) | weekly.NO_SOURCE <= {null["field"] for null in nothing.nulls}

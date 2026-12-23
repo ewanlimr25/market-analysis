@@ -22,7 +22,9 @@ NYSE_HOLIDAYS: tuple[date, ...] = (
     date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26), date(2027, 5, 31),
     date(2027, 6, 18), date(2027, 7, 5), date(2027, 9, 6), date(2027, 11, 25), date(2027, 12, 24),
 )
-EARLY_CLOSES: tuple[date, ...] = (date(2026, 7, 2), date(2026, 11, 27), date(2026, 12, 24))
+# Sessions that stop at 13:00 New York (13:15 for some options): nyse.com/markets/hours-calendars, read 2026-12-22.
+# `engine.mart.daily_contract.late_window` reads them (findings D45, O27).
+EARLY_CLOSES: tuple[date, ...] = (date(2026, 11, 27), date(2026, 12, 24), date(2027, 11, 26))
 CALENDAR_START = date(2025, 1, 1)
 CALENDAR_END = date(2027, 12, 31)
 NEW_YORK = ZoneInfo("America/New_York")
@@ -92,6 +94,6 @@ def shift_days(d: date, n: int) -> date:
 
 def session_closed(d: date, now: datetime) -> bool:
     """Whether session `d` has closed at `now`: any earlier session, or `d` itself from 16:15 New York time.
-    Nothing is filed under `d` before then: a CBOE chain (findings D35), a VIX close (D36), a watch-basket bar (D38)."""
+    Nothing is filed under `d` before then: a VIX close (findings D36), a watch-basket bar (D38)."""
     t = now.astimezone(NEW_YORK)
     return d < t.date() or (d == t.date() and t.time() >= SESSION_CLOSED_AT)

@@ -185,6 +185,25 @@ def test_x5_is_false_and_recorded_when_short_float_is_null():
     assert out["si"]["pct_float"] is None
 
 
+# ---- a feed that refused is not a zero (findings D45, O23) ------------------------------------------
+
+@pytest.mark.parametrize("field, value", [("analyst", "analyst_n"), ("form4", "form4")])
+def test_a_feed_that_refused_is_null_with_its_reason(field, value):
+    """Yahoo refused every sheet from 2026-11-20 on, and each one printed "0 changes" as if it had answered."""
+    out = F.evaluate(inputs(nulls=[{"field": field, "reason": "Too Many Requests"}]), NAME_PARAMS)
+
+    assert out[value] is None
+    assert {"field": field, "reason": "Too Many Requests"} in out["nulls"]
+    assert_valid(out)
+
+
+def test_a_feed_that_answered_with_nothing_is_a_zero():
+    out = F.evaluate(inputs(analyst=[], form4=[]), NAME_PARAMS)
+
+    assert out["analyst_n"] == 0 and out["form4"]["buys"] == 0
+    assert not {"analyst", "form4"} & {n["field"] for n in out["nulls"]}
+
+
 # ---- the all-null sheet, the schema and the fixtures ----------------------------------------------
 
 def test_an_empty_name_inputs_yields_every_null_and_still_validates():

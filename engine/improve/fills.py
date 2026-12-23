@@ -41,8 +41,9 @@ BUCKET_MINUTES = 30
 
 WINDOW_EARLY, WINDOW_LATE, WINDOW_B1, WINDOW_B2 = "early", "late", "b1", "b2"
 # Candidate marking windows for the re-marking crosswalk (RESEARCH/47 §2 G1 item 2): `early` and
-# `late` are the windows the marking engine already uses (`config.EARLY_END`/`LATE_START`,
-# inclusive at the boundary they name); `b1`/`b2` are the two pre-registered later-exit variants
+# `late` are the windows the marking engine uses on a full day (`config.EARLY_END`/`LATE_START`,
+# inclusive at the boundary they name; for a half day see `daily_contract.late_window`);
+# `b1`/`b2` are the two pre-registered later-exit variants
 # ("10:30 to 11:30" and "14:30 to 15:30") tested for treatment (b). Windows may overlap (`late`
 # and `b2` share 15:00-15:30) — each is graded independently, not as a session partition.
 CANDIDATE_WINDOWS: dict[str, tuple[str, str]] = {

@@ -14,8 +14,8 @@ is committed, in the order of OPERATING.md §0's weekend block:
 
 It then checks that sb_report.md and sc_report.md were rewritten through the session (D39), commits what the block
 writes (data/universe.json, the three reports, the watch names' sheets and ledger/name) as `weekly: <session>`, pushes
-it beside the nightly commits and tells the owner: the sheet count, the tests, and whether a criterion of S-B's
-go/no-go moved since the last weekly.
+it beside the nightly commits and tells the owner: the sheet count, the tests, whether a criterion of S-B's go/no-go
+moved since the last weekly, and any source that answered none of the sheets.
 
 Its window runs from that night's commit to 09:00 of the next session. It starts no later than an hour before, and
 reads the clock again before every step, so it never runs into a session: the window holds no market hours. It runs
@@ -26,6 +26,7 @@ owner: run late, its reports would run past the session.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from collections.abc import Callable
@@ -49,6 +50,16 @@ DATED = {  # D39: what each report's Inputs say once it is rewritten through the
 GO_NO_GO = "## Go / no-go"
 WATCHED = ("c1_proxy", "c2_marked", "c3_month", "c4_dsr", "verdict")  # OPERATING.md §4: the one weekly check
 TESTS_PASSED = re.compile(r"(\d+) passed")
+SOURCES = {  # the sheet loader's fields that an outside source fills, as the owner knows them; any other keeps its name
+    "analyst": "Yahoo's analyst changes",
+    "earnings_dates.yfinance": "Yahoo's earnings dates",
+    "earnings_dates.finnhub": "Finnhub's earnings dates",
+    "form4": "Finnhub's insider trades",
+    "short_interest.short_float": "the short float (Finviz, Yahoo)",
+    "short_interest": "FINRA's short interest",
+    "borrow": "the borrow rates",
+}
+NO_SOURCE = {"chain"}  # null on every sheet by decision: no option chain is downloaded (findings D45)
 START_BY = timedelta(hours=1)  # before the window's end: a later start could not finish by 09:00
 LOG_TAIL = 15  # lines of a step's output kept in the log when it passes; all of it when it fails
 
@@ -76,12 +87,16 @@ def steps(day: date) -> tuple[Step, ...]:
     )
 
 
-def expected(repo: Path, day: date) -> tuple[str, ...]:
-    """Every path the block writes; a change anywhere else under the weekly paths is not its own."""
+def sheet_folders(repo: Path, day: date) -> list[str]:
+    """Where the batch writes: one folder per watch name."""
     from engine.mart.cboe_chain import read_symbols_file  # the reader `make ticker-batch` uses
 
-    names = read_symbols_file(str(repo / "data" / "watch_names.txt"))
-    return ("data/universe.json", *REPORTS, "ledger/name", *(f"analyses/ticker/{name}/{day}" for name in names))
+    return [f"analyses/ticker/{name}/{day}" for name in read_symbols_file(str(repo / "data" / "watch_names.txt"))]
+
+
+def expected(repo: Path, day: date) -> tuple[str, ...]:
+    """Every path the block writes; a change anywhere else under the weekly paths is not its own."""
+    return ("data/universe.json", *REPORTS, "ledger/name", *sheet_folders(repo, day))
 
 
 # ---- is a week due ------------------------------------------------------------------------------
@@ -257,6 +272,32 @@ def sheets(repo: Path, day: date) -> int:
     return sum(1 for _ in (repo / "analyses" / "ticker").glob(f"*/{day}/report.md"))
 
 
+def unanswered(path: Path) -> set[str] | None:
+    """The loader fields a sheet has no value for (a section's own nulls carry its name in front); None: unreadable."""
+    from engine.name.sheet import SECTIONS
+
+    try:
+        fields = {str(null["field"]) for null in json.loads(path.read_text())["nulls"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return {field for field in fields if field.split(".")[0] not in SECTIONS} - NO_SOURCE
+
+
+def silent_sources(repo: Path, day: date) -> list[str]:
+    """What not one sheet of the batch got an answer from. Yahoo refused five batches in a row from 2026-11-20 and
+    nobody was told, because each sheet on its own only shows one more null (findings D45, O23)."""
+    found = [unanswered(repo / folder / "ticker.json") for folder in sheet_folders(repo, day)]
+    read_ones = [fields for fields in found if fields is not None]
+    return [SOURCES.get(field, field) for field in sorted(set.intersection(*read_ones))] if read_ones else []
+
+
+def silence(silent: list[str]) -> str:
+    """The end of the weekly line: after the go/no-go, which a source that stays silent for weeks must not hide."""
+    if not silent:
+        return ""
+    return "; no sheet got " + " or ".join([", ".join(silent[:-1]), silent[-1]] if len(silent) > 1 else silent)
+
+
 def tests_passed(output: str) -> str:
     found = TESTS_PASSED.findall(output)
     return f"make test: {int(found[-1]):,} passed" if found else "make test passed"
@@ -300,6 +341,7 @@ def run_week(ctx: Context, state: dict) -> tuple[int, dict]:
         return N.tell(ctx, state, [], "", [problem])
     state = N.release(state, day, SLOT)
     line = (f"weekly: {day} committed: {sheets(ctx.repo, day)} ticker sheets; "
-            f"{tests_passed(outputs.get('make test', ''))}; {moves(before, go_no_go(read(ctx.repo / SB_REPORT)))}")
+            f"{tests_passed(outputs.get('make test', ''))}; {moves(before, go_no_go(read(ctx.repo / SB_REPORT)))}"
+            f"{silence(silent_sources(ctx.repo, day))}")
     pushed, push_problem = N.push(ctx, probe=False)
     return N.tell(ctx, state, [line], pushed, [push_problem] if push_problem is not None else [])

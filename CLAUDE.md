@@ -67,7 +67,7 @@ Never run on your own:
 - Name: Ewan · Email: liyuxuan66@hotmail.com.
 - **The repo is public** (`github.com/ewanlimr25/market-analysis`). Nothing in `analyses/`, `ledger/` or a
   commit may contain a credential or an absolute local path. Never commit `data/*.parquet`, `data/mart/`,
-  `analyses/audit/`, `analyses/ticker/*/*/inputs/`, `legacy/local/` or `.env`.
+  `analyses/audit/`, `analyses/ticker/*/*/inputs/`, `analyses/ticker/*/*/gamma.json`, `legacy/local/` or `.env`.
 - Never commit a row copied from the export, as a test fixture or in any other form: its User Agreement forbids
   redistributing the data. The ticker sheet's stored inputs are made up (`tests/build_name_fixtures.py`), and
   `tests/test_name_fixtures.py` lists every other file under `tests/fixtures/`.

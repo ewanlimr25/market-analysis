@@ -8,12 +8,8 @@ which endpoint produced it. Nothing here raises; nothing here logs a key.
 Endpoints (RESEARCH/20 §4, §5), one function each: Finnhub `/calendar/earnings` through the repo's
 cached wrapper (the primary earnings date) and `/stock/insider-transactions` (Form 4, 30 calendar
 days); yfinance `calendar` (the third earnings opinion), `upgrades_downgrades` (analyst changes,
-10 sessions), `info.shortPercentOfFloat`, and `option_chain` (the chain fallback; CBOE is primary).
-`short_float` tries `engine.mart.finviz_short` first and names whichever tool answered.
-
-`normalize_yf_chain` maps yfinance's chain columns onto `engine.mart.cboe_chain.CHAIN_COLUMNS`
-with `source = "yfinance"`, so a fallback chain is the same frame to every consumer; the greeks
-yfinance does not carry are null, never zero (RESEARCH/20 §4.1).
+10 sessions) and `info.shortPercentOfFloat`. `short_float` tries `engine.mart.finviz_short` first and
+names whichever tool answered. No option quotes are asked for anywhere (findings D45, O23).
 
 The Finnhub key is read by name (`FINNHUB_API_KEY` from the environment, else the `.env` at
 `~/Development/stock-deep-dive/.env`); it is never printed and never written to any file.
@@ -21,12 +17,10 @@ The Finnhub key is read by name (`FINNHUB_API_KEY` from the environment, else th
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from typing import Callable
 
 import pandas as pd
-
-from engine.mart import cboe_chain
 
 OFFLINE = "offline"
 FINNHUB_CALENDAR = "finnhub /calendar/earnings"
@@ -34,7 +28,6 @@ FINNHUB_INSIDER = "finnhub /stock/insider-transactions"
 YF_CALENDAR = "yfinance calendar"
 YF_UPGRADES = "yfinance upgrades_downgrades"
 YF_INFO = "yfinance info shortPercentOfFloat"
-YF_CHAIN = "yfinance option_chain"
 FINVIZ = "finviz fz quote"
 
 NETWORK_FIELDS = ("finnhub_earnings", "yf_earnings", "analyst", "form4", "short_float")
@@ -44,7 +37,6 @@ DEFAULT_ENV_PATH = os.path.expanduser("~/Development/stock-deep-dive/.env")
 FINNHUB_BASE_URL = "https://finnhub.io/api/v1"
 FINNHUB_CALENDAR_FORWARD_DAYS = 180      # one `/calendar/earnings` window; the next print is inside it
 FORM4_LOOKBACK_DAYS = 30                 # DESIGN/70 §1: Form 4 rows in the last 30 calendar days
-YF_FALLBACK_EXPIRIES = 8                 # the fallback chain is bounded: one HTTP call per expiry
 ANALYST_SESSIONS = 10                    # DESIGN/70 §1: analyst changes over the last 10 sessions
 
 
@@ -285,95 +277,6 @@ def short_float(ticker: str, *, finviz: Callable[[str], dict] = _default_finviz,
     return skipped(f"{fz.get('reason') or FINVIZ}; {fallback['reason']}")
 
 
-# --- The yfinance chain fallback, normalised onto the cboe_chain column set ----------------------
-
-_YF_CHAIN_MAP = {"bid": "bid", "ask": "ask", "iv": "impliedVolatility", "volume": "volume",
-                 "open_interest": "openInterest", "last_trade_price": "lastPrice",
-                 "strike": "strike", "option_code": "contractSymbol"}
-_YF_CHAIN_NULL = ("bid_size", "ask_size", "delta", "gamma", "theta", "vega", "rho", "theo",
-                  "prev_day_close")
-
-
-def _yf_side(frame: pd.DataFrame, right: str, symbol: str, expiry: date,
-             underlying_price: float | None, fetched_at: datetime) -> list[dict]:
-    if frame is None or len(frame) == 0:
-        return []
-    rows = []
-    for _, r in frame.iterrows():
-        row = {"symbol": symbol, "expiry": expiry, "right": right}
-        for target, source in _YF_CHAIN_MAP.items():
-            row[target] = r.get(source) if target == "option_code" else _float(r.get(source))
-        for col in _YF_CHAIN_NULL:
-            row[col] = None
-        bid, ask = row["bid"], row["ask"]
-        row["mid"] = None if bid is None or ask is None else (bid + ask) / 2.0
-        row["last_trade_time"] = _iso_datetime(r.get("lastTradeDate"))
-        row["underlying_price"] = underlying_price
-        row["fetched_at"] = fetched_at
-        row["source"] = "yfinance"
-        rows.append(row)
-    return rows
-
-
-def _iso_datetime(value) -> str | None:
-    if value is None:
-        return None
-    try:
-        ts = pd.to_datetime(value, errors="coerce")
-    except (TypeError, ValueError):
-        return None
-    return None if ts is None or pd.isna(ts) else ts.isoformat()
-
-
-def normalize_yf_chain(calls: pd.DataFrame, puts: pd.DataFrame, *, symbol: str, expiry: date,
-                       underlying_price: float | None, fetched_at: datetime) -> pd.DataFrame:
-    """One yfinance expiry -> `cboe_chain.CHAIN_COLUMNS` with `source = "yfinance"`.
-
-    yfinance carries no greeks and no quote sizes, so those columns are null (RESEARCH/20 §4.1);
-    a consumer that needs them must check `chain_meta["source"]` rather than read a zero.
-    """
-    rows = (_yf_side(calls, "C", symbol, expiry, underlying_price, fetched_at)
-            + _yf_side(puts, "P", symbol, expiry, underlying_price, fetched_at))
-    if not rows:
-        return pd.DataFrame(columns=cboe_chain.CHAIN_COLUMNS)
-    return pd.DataFrame(rows, columns=cboe_chain.CHAIN_COLUMNS)
-
-
-def yf_option_chain(ticker: str, d: date, *, yf_ticker: Callable = _yf_ticker,
-                    max_expiries: int = YF_FALLBACK_EXPIRIES) -> dict:
-    """The marked chain fallback of DESIGN/70 §1: the nearest `max_expiries` listed expiries on or
-    after `d`, each one HTTP call, concatenated into the cboe_chain column set.
-
-    Bounded on purpose -- a name with 23 expiries would otherwise be 23 requests for a fallback
-    that is only reached when CBOE is unavailable. `value` is the frame; the caller records the
-    bound in `chain_meta`.
-    """
-    fetched_at = datetime.now(timezone.utc)
-    try:
-        handle = yf_ticker(ticker)
-        expiries = [e for e in (handle.options or []) if iso_date(e) and iso_date(e) >= d.isoformat()]
-    except Exception as exc:
-        return skipped(f"{YF_CHAIN}: {str(exc)[:200]}")
-    if not expiries:
-        return skipped(f"{YF_CHAIN}: no listed expiry on or after {d.isoformat()}")
-    frames, failed = [], []
-    for raw in sorted(expiries)[:max_expiries]:
-        try:
-            chain = handle.option_chain(raw)
-            spot = _float(getattr(chain, "underlying", {}).get("regularMarketPrice")
-                          if isinstance(getattr(chain, "underlying", None), dict) else None)
-            frames.append(normalize_yf_chain(chain.calls, chain.puts, symbol=ticker.upper(),
-                                             expiry=date.fromisoformat(iso_date(raw)),
-                                             underlying_price=spot, fetched_at=fetched_at))
-        except Exception as exc:
-            failed.append(f"{raw}: {str(exc)[:80]}")
-    if not frames:
-        return skipped(f"{YF_CHAIN}: every expiry failed ({'; '.join(failed)[:200]})")
-    out = pd.concat(frames, ignore_index=True)[list(cboe_chain.CHAIN_COLUMNS)]
-    return {"available": True, "value": out,
-            "reason": f"{len(failed)} expiries failed: {'; '.join(failed)[:160]}" if failed else None}
-
-
 # --- One call per sheet: every network field at once, or every one skipped -----------------------
 
 def collect(ticker: str, d: date, *, online: bool = True, key: str | None = None,
@@ -383,8 +286,7 @@ def collect(ticker: str, d: date, *, online: bool = True, key: str | None = None
     """`NETWORK_FIELDS` -> the fail-soft dict each endpoint returned.
 
     `online=False` makes no call at all -- every field is `skipped("offline")`, which is what the
-    loader turns into a `nulls` entry. The chain is deliberately not here: it is resolved lazily
-    (CBOE first, this module's `yf_option_chain` only if that fails) by `engine.name.data`.
+    loader turns into a `nulls` entry.
     """
     if not online:
         return {field: skipped(OFFLINE) for field in NETWORK_FIELDS}

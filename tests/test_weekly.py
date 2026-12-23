@@ -37,6 +37,17 @@ def sc_report(day: str) -> str:
     return f"# S-C backtest report (generated)\n\n\n## Inputs\n\n- n_weeks: 32\n- prices_through: {day}\n\n## More\n"
 
 
+def write_sheet(path: Path, nulls: tuple[str, ...]) -> None:
+    """A `ticker.json` with only what the weekly message reads."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"nulls": [{"field": field, "reason": "refused"} for field in nulls]}))
+
+
+def write_watch_list(repo: Path, *names: str) -> None:
+    (repo / "data").mkdir(exist_ok=True)
+    (repo / "data" / "watch_names.txt").write_text("".join(f"{name}\n" for name in names))
+
+
 class Clock:
     """The time a sweep reads as it runs; a test moves it while the steps run."""
 
@@ -60,6 +71,7 @@ class WeekRunner(FakeRunner):
         self.reports_name: str | None = None  # the day report-sb and report-sc write; None: the batch's DATE
         self.index_vol: str | None = None  # the day sb_report's index vols run to; None: as its prices
         self.batch_day = ""
+        self.sheet_nulls: tuple[str, ...] = ()  # the fields the batch's sheet has no value for
         self.during_step: Callable[[str], None] | None = None  # what happens while a step runs
 
     @staticmethod
@@ -93,7 +105,7 @@ class WeekRunner(FakeRunner):
             sheet = self.repo / "analyses" / "ticker" / "AAA" / self.batch_day
             sheet.mkdir(parents=True, exist_ok=True)
             (sheet / "report.md").write_text(f"# AAA {self.batch_day}\n")
-            (sheet / "ticker.json").write_text("{}\n")
+            write_sheet(sheet / "ticker.json", self.sheet_nulls)
             with open(self.repo / "ledger" / "name" / "forward_signals.parquet", "a") as ledger:
                 ledger.write(f"{self.batch_day}\n")
         elif label == "make report-sb":
@@ -189,6 +201,59 @@ def test_after_the_weeks_last_night_the_block_runs_in_order_commits_and_pushes(w
     assert week == (f"weekly: {FRIDAY} committed: 1 ticker sheets; make test: 1,374 passed; "
                     "S-B go/no-go: no criterion moved since the last weekly; pushed 1 commit(s)")
     assert world.pings == [""]  # the night's; the block never pings success
+
+
+def test_a_source_that_answered_no_sheet_is_named_in_the_message(world: WeekWorld) -> None:
+    """findings D45, O23: Yahoo refused five batches in a row from 2026-11-20 and nothing was told."""
+    world.friday_night()
+    world.runner.sheet_nulls = ("chain", "earnings_dates.yfinance", "short_interest.short_float", "analyst", "premium.slope")
+
+    assert world.sweep(at(FRIDAY, 21, 40)) == 0
+
+    told = world.notes[-1][1]
+    assert told.startswith(f"weekly: {FRIDAY} committed: 1 ticker sheets; make test: 1,374 passed; S-B go/no-go")
+    assert ("; no sheet got Yahoo's analyst changes, Yahoo's earnings dates or the short float (Finviz, Yahoo); pushed "
+            in told), "last, so that it never hides the go/no-go"
+
+
+@pytest.mark.parametrize("nulls, silent", [
+    ({"AAA": ("analyst", "form4"), "BBB": ("analyst",)}, ["Yahoo's analyst changes"]),
+    ({"AAA": ("analyst",), "BBB": ()}, []),
+    ({"AAA": ("chain", "premium.slope", "range.gex_total"), "BBB": ("chain", "premium.slope", "range.gex_total")}, []),
+    ({"AAA": ("adv_usd_20d",), "BBB": ("adv_usd_20d",)}, ["adv_usd_20d"]),
+    ({}, [])])
+def test_only_a_source_every_sheet_lacks_is_silent(tmp_path: Path, nulls: dict[str, tuple[str, ...]], silent: list[str]) -> None:
+    write_watch_list(tmp_path, "AAA", "BBB", "NOSHEET")
+    for name, fields in nulls.items():
+        write_sheet(tmp_path / "analyses" / "ticker" / name / FRIDAY / "ticker.json", fields)
+    write_sheet(tmp_path / "analyses" / "ticker" / "AAA" / LAST_FRIDAY / "ticker.json", ("form4", "analyst"))
+
+    assert weekly.silent_sources(tmp_path, FRIDAY) == silent
+
+
+def test_a_sheet_made_by_hand_that_day_does_not_hide_a_silent_source(tmp_path: Path) -> None:
+    """The message speaks of the batch: one more name, asked at a better hour, says nothing about it."""
+    write_watch_list(tmp_path, "AAA", "BBB")
+    for name, fields in {"AAA": ("analyst",), "BBB": ("analyst",), "BYHAND": ()}.items():
+        write_sheet(tmp_path / "analyses" / "ticker" / name / FRIDAY / "ticker.json", fields)
+
+    assert weekly.silent_sources(tmp_path, FRIDAY) == ["Yahoo's analyst changes"]
+
+
+@pytest.mark.parametrize("silent, note", [
+    ([], ""), (["A"], "; no sheet got A"), (["A", "B"], "; no sheet got A or B"), (["A", "B", "C"], "; no sheet got A, B or C")])
+def test_the_note_lists_what_is_missing_and_says_nothing_when_nothing_is(silent: list[str], note: str) -> None:
+    assert weekly.silence(silent) == note
+
+
+def test_a_sheet_that_cannot_be_read_does_not_hide_or_invent_a_silent_source(tmp_path: Path) -> None:
+    write_watch_list(tmp_path, "AAA", "BBB")
+    sheets = tmp_path / "analyses" / "ticker"
+    write_sheet(sheets / "AAA" / FRIDAY / "ticker.json", ("analyst",))
+    (sheets / "BBB" / FRIDAY).mkdir(parents=True)
+    (sheets / "BBB" / FRIDAY / "ticker.json").write_text("{not json")
+
+    assert weekly.silent_sources(tmp_path, FRIDAY) == ["Yahoo's analyst changes"]
 
 
 def test_the_block_waits_for_the_weeks_last_night(world: WeekWorld) -> None:

@@ -1,55 +1,34 @@
-"""The full option chain, nightly, from CBOE's free delayed-quotes API (RESEARCH/47 G8).
+"""The option chains stored from CBOE, 2026-09-04 to 2026-11-19 (RESEARCH/47 G8), and the readers over them.
 
-`fetch_chain(symbol)` does one HTTP GET of
-`https://cdn.cboe.com/api/global/delayed_quotes/options/<SYMBOL>.json` (no key, 15-minute delayed)
-and returns the raw JSON payload. For an equity or ETF, `symbol` is the ticker as-is (`SPY`,
-`QQQ`, a single name). For a CBOE index product the API needs a leading underscore on the request
-(`_SPX`, `_VIX`, `_NDX`, ...); the payload's `data.symbol` then comes back as `^SPX` / `^VIX` and
-the contract codes use the bare root (`SPX260918C00200000`). Verified 2026-09-07 by fetching
-`_SPX.json` and `_VIX.json` directly; this module does not special-case index symbols beyond that
-documentation — pass the prefixed string in.
+**Nothing downloads a chain any more** (findings market-analysis RESEARCH/53, D45: O23). CBOE's quotes page forbids it ("It
+is strictly prohibited to download delayed quote table data from this web site by using auto-extraction programs/queries
+and/or software"), and its server has refused every request since 2026-11-20. The stored partitions stay: a sheet of those
+weeks re-derives from them. The VIX family's daily files are published for download, at another address
+(`engine/mart/index_vol.py`).
 
-`parse_chain(payload, fetched_at)` turns the payload into one row per contract: strike, expiry and
+`parse_chain(payload, fetched_at)` turns a payload into one row per contract: strike, expiry and
 right come from the OCC option code (`<ROOT><YYMMDD><C|P><STRIKE*1000, 8 digits>`); a code that does
 not match is a malformed row, dropped and counted, never silent (a `logging.warning` line reports
-`n_rejected / n_total`).
+`n_rejected / n_total`). It stays as the definition of the stored columns, and for a chain from a source that allows it.
 
 `store_chain` / `load_chain` follow the mart write-once convention (`engine/mart/store.py`), with a
 two-level partition (`symbol=<SYM>/date=<YYYY-MM-DD>`) because a chain is looked up by (symbol, date).
 
-A chain is filed under its session only once that session has closed (`session_closed`: any earlier
-session, or the same day from 16:15 New York time, when the 15-minute-delayed quotes include the 16:00
-close). A partition is write-once, so a chain fetched while the session still traded and filed under its
-date kept the 16:30 loader from storing the close (2026-10-12, a ticker batch run at 10:20 for 34 names).
-
-`refresh_chains(symbols, d)` is the fail-soft nightly hook: fetch, parse, store one symbol at a
-time, catching every exception so one bad symbol never stops the rest (`engine/mart/index_vol.py`'s
-`refresh_index_vol` fail-soft pattern). It is wired to `make cboe-chain DATE=...`, not into
-`make daily` — see the module docstring note in `engine/README.md` and
-`findings/market-analysis/artifacts/edge-gaps/g8/results.md` for why.
+`read_symbols_file` / `merge_symbols` read the watch list for `make ticker-batch` and the weekend block.
 """
 from __future__ import annotations
 
-import argparse
 import logging
 import os
 import re
-import sys
-import urllib.error
-import urllib.request
-from datetime import date, datetime, timezone
-from typing import Callable, Iterable
+from datetime import date, datetime
+from typing import Iterable
 
 import pandas as pd
 
 from engine import config
-from engine.calendar import session_closed      # D35's rule, kept in the calendar since D38
 
 log = logging.getLogger(__name__)
-
-CBOE_CHAIN_URL = "https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json"
-USER_AGENT = {"User-Agent": "market-analysis-research/1.0 (+edge-gaps G8; contact via repo)"}
-FETCH_TIMEOUT_S = 20
 
 CBOE_CHAIN_DIR = os.path.join(config.MART, "cboe_chain")
 SOURCE = "cboe_delayed"
@@ -61,10 +40,6 @@ CONTRACT_COLUMNS = ["bid", "ask", "bid_size", "ask_size", "iv", "delta", "gamma"
                      "theo", "open_interest", "volume", "last_trade_price", "prev_day_close"]
 CHAIN_COLUMNS = ["symbol", "expiry", "strike", "right", "option_code"] + CONTRACT_COLUMNS + \
     ["mid", "last_trade_time", "underlying_price", "fetched_at", "source"]
-
-
-class CboeFetchError(RuntimeError):
-    """Raised by `fetch_chain` on any network, HTTP or JSON-shape failure."""
 
 
 def _normalize_symbol(symbol: str) -> str:
@@ -82,39 +57,6 @@ def parse_occ_code(code: str) -> tuple[date, str, float] | None:
     except ValueError:
         return None
     return expiry, m["right"], int(m["strike"]) / 1000.0
-
-
-def fetch_chain(symbol: str, opener: Callable = urllib.request.urlopen,
-                 timeout: int = FETCH_TIMEOUT_S) -> dict:
-    """One GET of the CBOE delayed chain for `symbol`. Raises `CboeFetchError` on any failure."""
-    import json as _json
-    url = CBOE_CHAIN_URL.format(symbol=symbol)
-    req = urllib.request.Request(url, headers=USER_AGENT)
-    try:
-        with opener(req, timeout=timeout) as resp:
-            body = resp.read()
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise CboeFetchError(f"cboe_chain fetch failed for {symbol!r}: {exc}") from exc
-    try:
-        payload = _json.loads(body)
-    except ValueError as exc:
-        raise CboeFetchError(f"cboe_chain: unparseable JSON for {symbol!r}: {exc}") from exc
-    if not isinstance(payload, dict) or "data" not in payload:
-        raise CboeFetchError(f"cboe_chain: payload for {symbol!r} lacks a 'data' key")
-    return payload
-
-
-def chain_asof_date(payload: dict) -> date | None:
-    """The session the chain's greeks describe, taken from the underlying's `last_trade_time`
-    (not the top-level `timestamp`, which is the request's wall-clock time and, on a day the
-    market is closed, is stale by the CBOE snapshot the API keeps serving)."""
-    lt = (payload.get("data") or {}).get("last_trade_time")
-    if not lt:
-        return None
-    try:
-        return datetime.fromisoformat(lt).date()
-    except ValueError:
-        return None
 
 
 def _underlying_price(data: dict) -> float | None:
@@ -197,7 +139,7 @@ def store_chain(df: pd.DataFrame, symbol: str, d: date | str, force: bool = Fals
 
 
 def load_chain(symbol: str, d: date | str) -> pd.DataFrame:
-    """Read a stored partition. Raises `FileNotFoundError` if it was never fetched."""
+    """Read a stored partition. Raises `FileNotFoundError` when there is none."""
     path = _partition_path(symbol, d)
     if not os.path.exists(path):
         raise FileNotFoundError(f"no cboe_chain partition for {symbol!r} on {d}: {path}")
@@ -208,53 +150,10 @@ def has_chain(symbol: str, d: date | str) -> bool:
     return os.path.exists(_partition_path(symbol, d))
 
 
-def refresh_one(symbol: str, d: date | None = None, fetch: Callable[[str], dict] = fetch_chain,
-                 now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
-                 force: bool = False) -> dict:
-    """Fetch, parse and store one symbol. Never raises: returns
-    `{"available": bool, "rows": int, "reason": str|None, "fetched_at": iso, "asof_date": iso|None}`.
-
-    `d` pins the storage partition; when omitted, the date is taken from `chain_asof_date` (the
-    underlying's last trade date), which is what a holiday/weekend snapshot needs (RESEARCH/47 G8).
-    """
-    fetched_at = now()
-    try:
-        payload = fetch(symbol)
-        asof = chain_asof_date(payload) or d
-        if asof is None:
-            return {"available": False, "rows": 0, "reason": "no asof date in payload and none given",
-                    "fetched_at": fetched_at.isoformat(), "asof_date": None}
-        df = parse_chain(payload, fetched_at)
-        if df.empty:
-            return {"available": False, "rows": 0, "reason": "parsed chain is empty",
-                    "fetched_at": fetched_at.isoformat(), "asof_date": asof.isoformat()}
-        if not session_closed(asof, fetched_at):
-            return {"available": True, "rows": 0, "reason": f"{asof.isoformat()} still trading: not stored",
-                    "fetched_at": fetched_at.isoformat(), "asof_date": asof.isoformat()}
-        store_chain(df, symbol, asof, force=force)
-        return {"available": True, "rows": int(len(df)), "reason": None,
-                "fetched_at": fetched_at.isoformat(), "asof_date": asof.isoformat()}
-    except FileExistsError as exc:
-        return {"available": True, "rows": 0, "reason": f"already stored: {exc}",
-                "fetched_at": fetched_at.isoformat(), "asof_date": None}
-    except Exception as exc:  # network, parse, disk: the nightly must never crash on one symbol
-        return {"available": False, "rows": 0, "reason": str(exc)[:300],
-                "fetched_at": fetched_at.isoformat(), "asof_date": None}
-
-
-def refresh_chains(symbols: Iterable[str], d: date | None = None,
-                    fetch: Callable[[str], dict] = fetch_chain,
-                    now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
-                    force: bool = False) -> dict[str, dict]:
-    """Fail-soft per symbol; returns `{symbol: refresh_one(...)}`. `symbols` should already include
-    SPY and QQQ if the caller wants them (`engine.config` does not pin a default symbol list)."""
-    return {symbol: refresh_one(symbol, d, fetch, now, force) for symbol in symbols}
-
-
 def read_symbols_file(path: str) -> list[str]:
     """The watch list (`data/watch_names.txt`; findings/stock-deep-dive DECISIONS D6): one symbol
     per line, `#` comments and blank lines ignored, upper-cased, first occurrence kept. An absent
-    file is an empty list, never an error, so the nightly loader still fetches SPY and QQQ."""
+    file is an empty list, never an error."""
     if not os.path.exists(path):
         return []
     with open(path) as fh:
@@ -263,31 +162,9 @@ def read_symbols_file(path: str) -> list[str]:
 
 
 def merge_symbols(first: Iterable[str], second: Iterable[str]) -> list[str]:
-    """`first + second` in order, each symbol once (a name on the watch list that is already a
-    default is fetched once)."""
+    """`first + second` in order, each symbol once."""
     out: list[str] = []
     for s in (*first, *second):
         if s not in out:
             out.append(s)
     return out
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Fetch and store the CBOE delayed option chain for one or more symbols.")
-    ap.add_argument("--symbols", nargs="*", default=[], help="e.g. --symbols SPY QQQ")
-    ap.add_argument("--symbols-file", default=None, help="one symbol per line, # comments (data/watch_names.txt)")
-    ap.add_argument("--date", default=None, help="storage date override (default: the payload's own asof date)")
-    ap.add_argument("--force", action="store_true")
-    a = ap.parse_args()
-    symbols = merge_symbols(a.symbols, read_symbols_file(a.symbols_file) if a.symbols_file else [])
-    if not symbols:
-        ap.error("no symbols: pass --symbols and/or --symbols-file")
-    d = date.fromisoformat(a.date) if a.date else None
-    result = refresh_chains(symbols, d, force=a.force)
-    for symbol, r in result.items():
-        print(f"{symbol}: {r}")
-    return 0 if all(r["available"] for r in result.values()) else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

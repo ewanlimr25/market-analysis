@@ -43,6 +43,17 @@ def test_all_null_sheet_renders_every_section():
         assert tag in md, tag
 
 
+def test_a_refused_feed_prints_a_dash_and_an_empty_one_prints_zero():
+    """findings D45, O23: from 2026-11-20 Yahoo refused every sheet, and each one said "0 changes"."""
+    t = all_null_sheet()
+    refused = R.render(t)
+    t["flags"].update(analyst_n=0, form4={"buys": 0, "sells": 3, "other": 0, "rows": []})
+    answered = R.render(t)
+
+    assert "analyst: — changes last 10 sessions · Form 4: — buys / — sells 30d" in refused
+    assert "analyst: 0 changes last 10 sessions · Form 4: 0 buys / 3 sells 30d" in answered
+
+
 def test_structures_and_ledger_rows_render():
     t = all_null_sheet()
     t["liquidity"].update(can_price=True, failing=None, contracts=2051, hot_chain_days=21, adv_usd=1.84e10, atm_spread=0.018, tier=1)

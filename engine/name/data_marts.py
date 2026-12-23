@@ -1,8 +1,7 @@
 """The mart boundary of the ticker sheet's R1 loader (DESIGN/70 §1): one function per §1 row.
 
-Everything here is a read of an existing mart or export -- no network except the two places
-DESIGN/70 §1 names one (the CBOE chain fetch and the Yahoo bars refresh), and both are behind an
-`online` flag. Each function returns `(value, source, reason)`: `source` names the mart and the
+Everything here is a read of an existing mart or export -- no network except the Yahoo bars refresh,
+which is behind an `online` flag. Each function returns `(value, source, reason)`: `source` names the mart and the
 date the value carries, `reason` is `None` on success and the null's explanation otherwise.
 `engine.name.data` turns those triples into `NameInputs`, `sources` and `nulls`.
 
@@ -14,7 +13,7 @@ runs to 09-18; the sheet prints both dates).
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timezone
+from datetime import date
 
 import pandas as pd
 
@@ -22,12 +21,12 @@ from engine import config
 from engine import screener as SC
 from engine.mart import borrow as borrow_mart
 from engine.mart import cboe_chain, earnings_history, index_vol, short_interest, store
-from engine.name import data_sources as src
 from engine.strategies import sc_data
 
 CONTRACTS = "daily_contract"
 RV_TABLE = "intraday_rv"
 EARNINGS_EVENTS = "earnings_events"
+NO_CHAIN = "the day's own gamma is in gamma.json, which stays off GitHub (findings market-analysis D45)"
 
 
 def _partition_list(table: str, d: date, window: int) -> list[date]:
@@ -220,51 +219,23 @@ def _max_iso(df: pd.DataFrame, column: str) -> str:
     return pd.to_datetime(df[column]).max().date().isoformat()
 
 
-# --- The live chain (DESIGN/70 §1 row 6): stored partition, else a fetch, else yfinance ----------
+# --- The option chain (DESIGN/70 §1 row 6): the stored partition, or none (findings D45, O23) ----
 
 def _meta(source: str | None, d: date | None, reason: str | None, rows: int) -> dict:
     return {"source": source, "date": None if d is None else d.isoformat(), "reason": reason, "rows": rows}
 
 
-def resolve_chain(ticker: str, d: date, *, online: bool = True,
-                  fetch=cboe_chain.fetch_chain, yf_chain=src.yf_option_chain,
-                  now=lambda: datetime.now(timezone.utc)) -> tuple[pd.DataFrame | None, dict]:
-    """The chain for `(ticker, d)` and the `chain_meta` that says where it came from.
+def resolve_chain(ticker: str, d: date) -> tuple[pd.DataFrame | None, dict]:
+    """The stored CBOE chain of `(ticker, d)` and the `chain_meta` that says so, or `None` with the reason.
 
-    Order: the stored `cboe_chain` partition (a mart read, so it works offline); else, when online,
-    one CBOE fetch, used when the payload's own as-of date IS `d` (a weekend snapshot of a later
-    session must never be filed under `d`) and stored only once session `d` has closed
-    (`cboe_chain.session_closed`: a chain filed mid-session is write-once and would keep the 16:30
-    loader from storing the close); else the yfinance fallback normalised onto the same columns with
-    `source = "yfinance"`; else `None` with the reason.
+    The stored chains run from 2026-09-04 to 11-19. Nothing is fetched: CBOE forbids programs to download its quotes,
+    and Yahoo's chain, which stood in for it, is the chain of the moment it is asked for, stamped with the sheet's date
+    whatever that is, so a refused CBOE would have made it the ledger's price source without a word.
     """
-    if cboe_chain.has_chain(ticker, d):
-        df = cboe_chain.load_chain(ticker, d)
-        return df, _meta("cboe_chain", d, None, len(df))
-    if not online:
-        return None, _meta(None, None, f"offline and no stored cboe_chain partition for {ticker} {d.isoformat()}", 0)
-    try:
-        payload = fetch(ticker)
-        asof = cboe_chain.chain_asof_date(payload)
-        if asof == d:
-            fetched_at = now()
-            df = cboe_chain.parse_chain(payload, fetched_at)
-            if not df.empty:
-                if not cboe_chain.session_closed(d, fetched_at):
-                    return df, _meta("cboe_chain", d, "session still trading: used, not stored", len(df))
-                cboe_chain.store_chain(df, ticker, d)
-                return df, _meta("cboe_chain", d, None, len(df))
-            cboe_reason = "cboe chain parsed empty"
-        else:
-            cboe_reason = f"cboe chain as-of {asof} is not {d.isoformat()}"
-    except Exception as exc:
-        cboe_reason = f"cboe fetch failed: {str(exc)[:160]}"
-    fallback = yf_chain(ticker, d)
-    if fallback["available"]:
-        df = fallback["value"]
-        note = f"{cboe_reason}; yfinance fallback (first {src.YF_FALLBACK_EXPIRIES} expiries)"
-        return df, _meta("yfinance", d, note, len(df))
-    return None, _meta(None, None, f"{cboe_reason}; {fallback['reason']}", 0)
+    if not cboe_chain.has_chain(ticker, d):
+        return None, _meta(None, None, f"no stored cboe_chain partition for {ticker} {d.isoformat()}; {NO_CHAIN}", 0)
+    df = cboe_chain.load_chain(ticker, d)
+    return df, _meta("cboe_chain", d, None, len(df))
 
 
 # --- Flags (DESIGN/70 §1 rows 7 and 9) ------------------------------------------------------------

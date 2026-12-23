@@ -155,11 +155,11 @@ def _rv_c2c_21(inputs: NameInputs, params: NameParams, nulls: list[dict]) -> tup
 
 
 def _slope(inputs: NameInputs, events: dict, nulls: list[dict]) -> float | None:
-    """ATM IV at the second listed expiry minus the first, in vol points; needs a live chain."""
+    """ATM IV at the second listed expiry minus the first, in vol points; needs the day's option chain."""
     chain = inputs.chain
     expiries = [e for e in (to_date(x) for x in (events.get("expiries") or [])) if e]
     if chain is None or chain.empty or not set(CHAIN_IV_COLUMNS) <= set(chain.columns):
-        nulls.append({"field": "premium.slope", "reason": "no live chain to read ATM IV from"})
+        nulls.append({"field": "premium.slope", "reason": "no option chain of that day to read ATM IV from"})
         return None
     if len(expiries) < 2:
         nulls.append({"field": "premium.slope", "reason": "fewer than two listed expiries"})

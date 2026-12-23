@@ -1,7 +1,7 @@
 """The ticker sheet (`make ticker`), specified in
 `~/Development/findings/stock-deep-dive/DESIGN/70-ticker-sheet-spec.md`.
 
-One command reads the marts and a live chain for one name and writes
+One command reads the marts for one name and writes
 `analyses/ticker/<SYMBOL>/<DATE>/ticker.json` + `report.md` + the inputs it read. Every threshold
 the sheet applies lives in `engine.config.NAME_PARAMS` (frozen 2026-09-20, DESIGN/70 §2 to §6);
 nothing in this package tunes one.

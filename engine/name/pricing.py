@@ -7,8 +7,10 @@ which strikes and which families; nothing here knows what a butterfly is.
 sheet date is the first source: mark = the quoted mid, `half_spread = (ask - bid) / 2`,
 `mark_source = "<chain source> <date>"`. When the stored chain is older than the sheet date, or the
 leg is not in it, the name's `daily_contract` row for that contract is marked by the engine's own
-tier 1/2 rule (`marking.print_mark(row, "late")`) and `half_spread = rel_spread x mark / 2`. A leg
-that neither source prices is `unpriced`, and the structure that holds it is not sized.
+tier 1/2 rule (`marking.print_mark(row, "late")`) and `half_spread = rel_spread x mark / 2`. On sheets
+dated from `config.LAST_QUOTE_FROM`, a leg with no late print takes the quote that stood at its last print
+of the session, under its own `mark_source` because it can be hours old (findings D45, O25). A leg that no
+source prices is `unpriced`, and the structure that holds it is not sized.
 
 **Sign convention.** A leg's `side` is +1 long / -1 short, as `name/grade.py` defines it, so
 `entry_cost = sum(side x mark)` is positive for a net debit. The sheet prints the opposite sign --
@@ -37,7 +39,7 @@ import pandas as pd
 from scipy.stats import norm
 
 from engine import marking as M
-from engine.config import (COMMISSION_PER_CONTRACT, CONTRACT_MULTIPLIER, MODEL_SPREAD_FLOOR,
+from engine.config import (COMMISSION_PER_CONTRACT, CONTRACT_MULTIPLIER, LAST_QUOTE_FROM, MODEL_SPREAD_FLOOR,
                            NameParams, NameSizing)
 from engine.name.grade import grade_vertical
 from engine.strategies.sa_filters import _num, to_date
@@ -53,6 +55,7 @@ SESSIONS_PER_YEAR = 252.0
 MIN_BARS_FOR_SIGMA = 40          # "null when bars are short": fewer sessions than this, no sigma
 TOUCH_ENTRY, TOUCH_ROUND_TRIP = 1, 2
 UNIT_CONTRACT, UNIT_SHARE = "contract", "share"
+LAST_QUOTE_SOURCE = "daily_contract last quote"
 NOTE_JOIN = " · "
 NOTE_NO_SIZE = "max loss exceeds 0.5% of E at one contract"
 NOTE_MEASUREMENT = "ALLOW_UNDEFINED=0: measurement only"
@@ -112,6 +115,11 @@ def _print_leg_mark(row: dict) -> dict | None:
             "mark_source": f"daily_contract tier {mark.tier}"}
 
 
+def _last_quote_mark(row: dict) -> dict | None:
+    """The quote that stood at the contract's last print of the session, whatever the hour."""
+    return _quote_mark({"bid": row.get("last_nbbo_bid"), "ask": row.get("last_nbbo_ask")}, LAST_QUOTE_SOURCE)
+
+
 def leg_mark(inputs, expiry, strike: float, right: str, *, live_source: str | None) -> dict | None:
     """`{mark, half_spread, mark_source}` for one contract, or None when nothing prices it."""
     if live_source is not None:
@@ -120,7 +128,9 @@ def leg_mark(inputs, expiry, strike: float, right: str, *, live_source: str | No
         if priced is not None:
             return priced
     row = _row_at(inputs.contracts_today, expiry, strike, "option_type", RIGHT_TO_TYPE[right])
-    return _print_leg_mark(row) if row is not None else None
+    if row is None:
+        return None
+    return _print_leg_mark(row) or (_last_quote_mark(row) if inputs.date >= LAST_QUOTE_FROM else None)
 
 
 def make_leg(inputs, expiry, strike: float, right: str, side: int, *,
