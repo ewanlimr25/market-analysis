@@ -1,0 +1,5342 @@
+{
+ "schema_version": "d1.6",
+ "report_kind": "engine-daily",
+ "date": "2026-12-24",
+ "season": "off",
+ "preflight": {
+  "date": "2026-12-24",
+  "panel": {
+   "All Options": {
+    "present": true,
+    "rows": 7036692
+   },
+   "Dark pool": {
+    "present": true,
+    "rows": 228120
+   },
+   "Hot Option Chains": {
+    "present": true,
+    "rows": 17187
+   },
+   "OI changes": {
+    "present": true,
+    "rows": 218297
+   },
+   "Stock Screener": {
+    "present": true,
+    "rows": 5938
+   }
+  },
+  "truth_set": {
+   "prices": {
+    "max_date": "2026-12-24",
+    "stale_vs_trade_date": false
+   },
+   "returns": {
+    "max_date": "2026-12-24",
+    "stale_vs_trade_date": false
+   },
+   "features": {
+    "max_date": "2026-12-24",
+    "stale_vs_trade_date": false
+   }
+  },
+  "ok": true,
+  "warnings": []
+ },
+ "mart": {
+  "daily_contract_rows": 247020,
+  "earnings_events_rows": 45
+ },
+ "candidates": [],
+ "suppressed": [],
+ "dropped": [],
+ "graded": [],
+ "season_running": [
+  {
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "variant": "A1",
+   "structure": "IC",
+   "n": 5,
+   "dates": 4,
+   "mean_net_pct": -0.023466912266238753,
+   "t": -2.041958406186482,
+   "net_usd_total": -805.529157077671
+  },
+  {
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "variant": "A1",
+   "structure": "SS",
+   "n": 11,
+   "dates": 7,
+   "mean_net_pct": -0.014874962874762549,
+   "t": -1.2620189373038415,
+   "net_usd_total": -118.76080700002368
+  },
+  {
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "variant": "A2",
+   "structure": "IC",
+   "n": 4,
+   "dates": 4,
+   "mean_net_pct": -0.024976158130414143,
+   "t": -1.7036284293860402,
+   "net_usd_total": -725.9092422757052
+  },
+  {
+   "policy_id": "sa-1.0",
+   "role": "champion",
+   "variant": "A2",
+   "structure": "SS",
+   "n": 9,
+   "dates": 7,
+   "mean_net_pct": -0.01946638280473328,
+   "t": -1.4173295802222898,
+   "net_usd_total": -400.1747458142951
+  },
+  {
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "variant": "A1",
+   "structure": "IC",
+   "n": 19,
+   "dates": 8,
+   "mean_net_pct": -0.017141741088793894,
+   "t": -2.4651769762725424,
+   "net_usd_total": -969.9529946181709
+  },
+  {
+   "policy_id": "sa-1.0",
+   "role": "exploration",
+   "variant": "A1",
+   "structure": "SS",
+   "n": 58,
+   "dates": 11,
+   "mean_net_pct": -0.017457939605891506,
+   "t": -3.003000762002206,
+   "net_usd_total": -3607.6243534746495
+  }
+ ],
+ "exploration": [],
+ "exploration_dropped": [],
+ "ledger": {
+  "emitted": 0,
+  "skipped": 0,
+  "graded": 0,
+  "ledger_open": true,
+  "exploration_emitted": 0,
+  "exploration_skipped": 0,
+  "wb_emitted": 137,
+  "wb_graded": 467
+ },
+ "sb_state": {
+  "date": "2026-12-24",
+  "index_vol_through": "2026-12-24",
+  "is_entry_day": true,
+  "gate": {
+   "SPY": {
+    "date": "2026-12-24",
+    "asof": "2026-12-23",
+    "reason": "OFF:G2",
+    "on": false,
+    "known": true,
+    "vix": 15.68,
+    "vix3m": 19.16,
+    "x": 15.68,
+    "x_median": 21.84
+   },
+   "QQQ": {
+    "date": "2026-12-24",
+    "asof": "2026-12-23",
+    "reason": "OFF:G2",
+    "on": false,
+    "known": true,
+    "vix": 15.68,
+    "vix3m": 19.16,
+    "x": 21.07,
+    "x_median": 30.43
+   }
+  },
+  "gate_next": {
+   "SPY": {
+    "date": "2026-12-28",
+    "asof": "2026-12-24",
+    "reason": "OFF:G2",
+    "on": false,
+    "known": true,
+    "vix": 14.82,
+    "vix3m": 18.71,
+    "x": 14.82,
+    "x_median": 21.75
+   },
+   "QQQ": {
+    "date": "2026-12-28",
+    "asof": "2026-12-24",
+    "reason": "OFF:G2",
+    "on": false,
+    "known": true,
+    "vix": 14.82,
+    "vix3m": 18.71,
+    "x": 20.14,
+    "x_median": 30.345
+   }
+  },
+  "candidates": [],
+  "skipped": [
+   {
+    "ticker": "SPY",
+    "underlying": "SPY",
+    "entry": "2026-12-24",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "structure": "PS",
+    "reason": "OFF:G2",
+    "gate_reason": "OFF:G2"
+   },
+   {
+    "ticker": "SPY",
+    "underlying": "SPY",
+    "entry": "2026-12-24",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "structure": "IC",
+    "reason": "OFF:G2",
+    "gate_reason": "OFF:G2"
+   },
+   {
+    "ticker": "QQQ",
+    "underlying": "QQQ",
+    "entry": "2026-12-24",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "structure": "PS",
+    "reason": "OFF:G2",
+    "gate_reason": "OFF:G2"
+   },
+   {
+    "ticker": "QQQ",
+    "underlying": "QQQ",
+    "entry": "2026-12-24",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "structure": "IC",
+    "reason": "OFF:G2",
+    "gate_reason": "OFF:G2"
+   }
+  ],
+  "graded": [
+   {
+    "ticker": "SPY",
+    "E": "2026-12-04",
+    "variant": "B1",
+    "pre": "2026-12-04",
+    "post": "2026-12-24",
+    "underlying": "SPY",
+    "structure": "PS",
+    "entry": "2026-12-04",
+    "expiry": "2026-12-24",
+    "dte_cal": 20,
+    "spot": 727.68,
+    "x": 21.67,
+    "m": 0.050725633194802985,
+    "k_p1": 690.0,
+    "k_p2": 655.0,
+    "k_c1": null,
+    "k_c2": null,
+    "width": 35.0,
+    "credit_entry": 2.320166666666667,
+    "debit_exit": 0.0,
+    "gross_usd": 232.0166666666667,
+    "entry_cost_usd": 8.370998501361111,
+    "exit_cost_usd": 1.3,
+    "cost_usd": 9.670998501361112,
+    "net_usd": 222.3456681653056,
+    "n_touches": 4,
+    "contracts": 1,
+    "max_loss_usd": 3267.9833333333336,
+    "risk_usd": 3267.9833333333336,
+    "ror": 0.06803757714960977,
+    "credit_over_width": 0.0662904761904762,
+    "cost_over_credit": 0.041682343946675283,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2026-12",
+    "entry_tier_max": 1,
+    "graded": true,
+    "settle_close": 740.22998046875,
+    "settle_source": "prices",
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"SPY261224P00690000\", \"option_type\": \"put\", \"strike\": 690.0, \"expiry\": \"2026-12-24\", \"side\": -1, \"entry_price\": 3.851166666666667, \"entry_spread\": 0.030599823333333335, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"SPY261224P00655000\", \"option_type\": \"put\", \"strike\": 655.0, \"expiry\": \"2026-12-24\", \"side\": 1, \"entry_price\": 1.531, \"entry_spread\": 0.0153984, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "SPY261224P00690000",
+    "p1_entry": 3.851166666666667,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.030599823333333335,
+    "p1_exit": 0.0,
+    "p1_exit_tier": 4,
+    "p2_id": "SPY261224P00655000",
+    "p2_entry": 1.531,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.0153984,
+    "p2_exit": 0.0,
+    "p2_exit_tier": 4,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-03",
+    "gate_vix": 18.46,
+    "gate_vix3m": 20.31,
+    "gate_x": 18.46,
+    "gate_x_median": 23.36,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2",
+    "c1_id": null,
+    "c1_entry": null,
+    "c1_entry_tier": null,
+    "c1_entry_spread": null,
+    "c1_exit": null,
+    "c1_exit_tier": null,
+    "c2_id": null,
+    "c2_entry": null,
+    "c2_entry_tier": null,
+    "c2_entry_spread": null,
+    "c2_exit": null,
+    "c2_exit_tier": null,
+    "emitted_at": "2026-12-04",
+    "exit_tier_max": 4
+   },
+   {
+    "ticker": "SPY",
+    "E": "2026-12-04",
+    "variant": "B1",
+    "pre": "2026-12-04",
+    "post": "2026-12-24",
+    "underlying": "SPY",
+    "structure": "IC",
+    "entry": "2026-12-04",
+    "expiry": "2026-12-24",
+    "dte_cal": 20,
+    "spot": 727.68,
+    "x": 21.67,
+    "m": 0.050725633194802985,
+    "k_p1": 690.0,
+    "k_p2": 655.0,
+    "k_c1": 765.0,
+    "k_c2": 800.0,
+    "width": 35.0,
+    "credit_entry": 2.8173888888888894,
+    "debit_exit": 0.0,
+    "gross_usd": 281.73888888888894,
+    "entry_cost_usd": 11.265937131762346,
+    "exit_cost_usd": 2.6,
+    "cost_usd": 13.865937131762346,
+    "net_usd": 267.87295175712654,
+    "n_touches": 8,
+    "contracts": 1,
+    "max_loss_usd": 3218.261111111111,
+    "risk_usd": 3218.261111111111,
+    "ror": 0.08323530705208779,
+    "credit_over_width": 0.08049682539682541,
+    "cost_over_credit": 0.04921555979171459,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2026-12",
+    "entry_tier_max": 1,
+    "graded": true,
+    "settle_close": 740.22998046875,
+    "settle_source": "prices",
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"SPY261224P00690000\", \"option_type\": \"put\", \"strike\": 690.0, \"expiry\": \"2026-12-24\", \"side\": -1, \"entry_price\": 3.851166666666667, \"entry_spread\": 0.030599823333333335, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"SPY261224P00655000\", \"option_type\": \"put\", \"strike\": 655.0, \"expiry\": \"2026-12-24\", \"side\": 1, \"entry_price\": 1.531, \"entry_spread\": 0.0153984, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c1\", \"option_chain_id\": \"SPY261224C00765000\", \"option_type\": \"call\", \"strike\": 765.0, \"expiry\": \"2026-12-24\", \"side\": -1, \"entry_price\": 0.5472222222222223, \"entry_spread\": 0.04167936111111111, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c2\", \"option_chain_id\": \"SPY261224C00800000\", \"option_type\": \"call\", \"strike\": 800.0, \"expiry\": \"2026-12-24\", \"side\": 1, \"entry_price\": 0.05, \"entry_spread\": 0.181818, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "SPY261224P00690000",
+    "p1_entry": 3.851166666666667,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.030599823333333335,
+    "p1_exit": 0.0,
+    "p1_exit_tier": 4,
+    "p2_id": "SPY261224P00655000",
+    "p2_entry": 1.531,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.0153984,
+    "p2_exit": 0.0,
+    "p2_exit_tier": 4,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-03",
+    "gate_vix": 18.46,
+    "gate_vix3m": 20.31,
+    "gate_x": 18.46,
+    "gate_x_median": 23.36,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2",
+    "c1_id": "SPY261224C00765000",
+    "c1_entry": 0.5472222222222223,
+    "c1_entry_tier": 1,
+    "c1_entry_spread": 0.04167936111111111,
+    "c1_exit": 0.0,
+    "c1_exit_tier": 4,
+    "c2_id": "SPY261224C00800000",
+    "c2_entry": 0.05,
+    "c2_entry_tier": 1,
+    "c2_entry_spread": 0.181818,
+    "c2_exit": 0.0,
+    "c2_exit_tier": 4,
+    "emitted_at": "2026-12-04",
+    "exit_tier_max": 4
+   },
+   {
+    "ticker": "QQQ",
+    "E": "2026-12-04",
+    "variant": "B1",
+    "pre": "2026-12-04",
+    "post": "2026-12-24",
+    "underlying": "QQQ",
+    "structure": "PS",
+    "entry": "2026-12-04",
+    "expiry": "2026-12-24",
+    "dte_cal": 20,
+    "spot": 653.7601,
+    "x": 30.33,
+    "m": 0.07099715988917278,
+    "k_p1": 605.0,
+    "k_p2": 560.0,
+    "k_c1": null,
+    "k_c2": null,
+    "width": 45.0,
+    "credit_entry": 2.9712689969604864,
+    "debit_exit": 0.0,
+    "gross_usd": 297.12689969604867,
+    "entry_cost_usd": 7.449836494012494,
+    "exit_cost_usd": 1.3,
+    "cost_usd": 8.749836494012495,
+    "net_usd": 288.37706320203614,
+    "n_touches": 4,
+    "contracts": 1,
+    "max_loss_usd": 4202.873100303951,
+    "risk_usd": 4202.873100303951,
+    "ror": 0.06861426845868383,
+    "credit_over_width": 0.06602819993245525,
+    "cost_over_credit": 0.029448146576305605,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2026-12",
+    "entry_tier_max": 1,
+    "graded": true,
+    "settle_close": 680.8400268554688,
+    "settle_source": "prices",
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"QQQ261224P00605000\", \"option_type\": \"put\", \"strike\": 605.0, \"expiry\": \"2026-12-24\", \"side\": -1, \"entry_price\": 4.577340425531915, \"entry_spread\": 0.021087510638297873, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"QQQ261224P00560000\", \"option_type\": \"put\", \"strike\": 560.0, \"expiry\": \"2026-12-24\", \"side\": 1, \"entry_price\": 1.6060714285714286, \"entry_spread\": 0.016482464285714284, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "QQQ261224P00605000",
+    "p1_entry": 4.577340425531915,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.021087510638297873,
+    "p1_exit": 0.0,
+    "p1_exit_tier": 4,
+    "p2_id": "QQQ261224P00560000",
+    "p2_entry": 1.6060714285714286,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.016482464285714284,
+    "p2_exit": 0.0,
+    "p2_exit_tier": 4,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-03",
+    "gate_vix": 18.46,
+    "gate_vix3m": 20.31,
+    "gate_x": 26.46,
+    "gate_x_median": 33.01,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2",
+    "c1_id": null,
+    "c1_entry": null,
+    "c1_entry_tier": null,
+    "c1_entry_spread": null,
+    "c1_exit": null,
+    "c1_exit_tier": null,
+    "c2_id": null,
+    "c2_entry": null,
+    "c2_entry_tier": null,
+    "c2_entry_spread": null,
+    "c2_exit": null,
+    "c2_exit_tier": null,
+    "emitted_at": "2026-12-04",
+    "exit_tier_max": 4
+   },
+   {
+    "ticker": "QQQ",
+    "E": "2026-12-04",
+    "variant": "B1",
+    "pre": "2026-12-04",
+    "post": "2026-12-24",
+    "underlying": "QQQ",
+    "structure": "IC",
+    "entry": "2026-12-04",
+    "expiry": "2026-12-24",
+    "dte_cal": 20,
+    "spot": 653.7601,
+    "x": 30.33,
+    "m": 0.07099715988917278,
+    "k_p1": 605.0,
+    "k_p2": 560.0,
+    "k_c1": 700.0,
+    "k_c2": 745.0,
+    "width": 45.0,
+    "credit_entry": 4.393205933897423,
+    "debit_exit": 0.0,
+    "gross_usd": 439.3205933897423,
+    "entry_cost_usd": 12.897766595363844,
+    "exit_cost_usd": 2.6,
+    "cost_usd": 15.497766595363844,
+    "net_usd": 423.82282679437844,
+    "n_touches": 8,
+    "contracts": 1,
+    "max_loss_usd": 4060.679406610258,
+    "risk_usd": 4060.679406610258,
+    "ror": 0.1043723929804579,
+    "credit_over_width": 0.09762679853105385,
+    "cost_over_credit": 0.03527666771954629,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2026-12",
+    "entry_tier_max": 1,
+    "graded": true,
+    "settle_close": 680.8400268554688,
+    "settle_source": "prices",
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"QQQ261224P00605000\", \"option_type\": \"put\", \"strike\": 605.0, \"expiry\": \"2026-12-24\", \"side\": -1, \"entry_price\": 4.577340425531915, \"entry_spread\": 0.021087510638297873, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"QQQ261224P00560000\", \"option_type\": \"put\", \"strike\": 560.0, \"expiry\": \"2026-12-24\", \"side\": 1, \"entry_price\": 1.6060714285714286, \"entry_spread\": 0.016482464285714284, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c1\", \"option_chain_id\": \"QQQ261224C00700000\", \"option_type\": \"call\", \"strike\": 700.0, \"expiry\": \"2026-12-24\", \"side\": -1, \"entry_price\": 1.5502702702702702, \"entry_spread\": 0.03864475, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c2\", \"option_chain_id\": \"QQQ261224C00745000\", \"option_type\": \"call\", \"strike\": 745.0, \"expiry\": \"2026-12-24\", \"side\": 1, \"entry_price\": 0.12833333333333333, \"entry_spread\": 0.179601, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "QQQ261224P00605000",
+    "p1_entry": 4.577340425531915,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.021087510638297873,
+    "p1_exit": 0.0,
+    "p1_exit_tier": 4,
+    "p2_id": "QQQ261224P00560000",
+    "p2_entry": 1.6060714285714286,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.016482464285714284,
+    "p2_exit": 0.0,
+    "p2_exit_tier": 4,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-03",
+    "gate_vix": 18.46,
+    "gate_vix3m": 20.31,
+    "gate_x": 26.46,
+    "gate_x_median": 33.01,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2",
+    "c1_id": "QQQ261224C00700000",
+    "c1_entry": 1.5502702702702702,
+    "c1_entry_tier": 1,
+    "c1_entry_spread": 0.03864475,
+    "c1_exit": 0.0,
+    "c1_exit_tier": 4,
+    "c2_id": "QQQ261224C00745000",
+    "c2_entry": 0.12833333333333333,
+    "c2_entry_tier": 1,
+    "c2_entry_spread": 0.179601,
+    "c2_exit": 0.0,
+    "c2_exit_tier": 4,
+    "emitted_at": "2026-12-04",
+    "exit_tier_max": 4
+   }
+  ],
+  "unsettled": [],
+  "exploration": [
+   {
+    "ticker": "SPY",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "pre": "2026-12-24",
+    "post": "2027-01-15",
+    "underlying": "SPY",
+    "structure": "PS",
+    "entry": "2026-12-24",
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "spot": 739.97,
+    "x": 14.82,
+    "m": 0.036384223586980624,
+    "k_p1": 713.0,
+    "k_p2": 686.0,
+    "k_c1": null,
+    "k_c2": null,
+    "width": 27.0,
+    "credit_entry": 1.353298245614035,
+    "debit_exit": null,
+    "gross_usd": null,
+    "entry_cost_usd": 4.143445405930439,
+    "exit_cost_usd": null,
+    "cost_usd": null,
+    "net_usd": null,
+    "n_touches": 4,
+    "contracts": 1,
+    "max_loss_usd": 2564.6701754385967,
+    "risk_usd": 2564.6701754385967,
+    "ror": null,
+    "credit_over_width": 0.05012215724496426,
+    "cost_over_credit": null,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2027-01",
+    "entry_tier_max": 1,
+    "graded": false,
+    "settle_close": null,
+    "settle_source": null,
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"SPY270115P00713000\", \"option_type\": \"put\", \"strike\": 713.0, \"expiry\": \"2027-01-15\", \"side\": -1, \"entry_price\": 2.2346666666666666, \"entry_spread\": 0.020992866666666665, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"SPY270115P00686000\", \"option_type\": \"put\", \"strike\": 686.0, \"expiry\": \"2027-01-15\", \"side\": 1, \"entry_price\": 0.8813684210526316, \"entry_spread\": 0.011297033684210527, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "SPY270115P00713000",
+    "p1_entry": 2.2346666666666666,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.020992866666666665,
+    "p1_exit": null,
+    "p1_exit_tier": null,
+    "p2_id": "SPY270115P00686000",
+    "p2_entry": 0.8813684210526316,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.011297033684210527,
+    "p2_exit": null,
+    "p2_exit_tier": null,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-23",
+    "gate_vix": 15.68,
+    "gate_vix3m": 19.16,
+    "gate_x": 15.68,
+    "gate_x_median": 21.84,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2"
+   },
+   {
+    "ticker": "SPY",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "pre": "2026-12-24",
+    "post": "2027-01-15",
+    "underlying": "SPY",
+    "structure": "IC",
+    "entry": "2026-12-24",
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "spot": 739.97,
+    "x": 14.82,
+    "m": 0.036384223586980624,
+    "k_p1": 713.0,
+    "k_p2": 686.0,
+    "k_c1": 766.0,
+    "k_c2": 795.0,
+    "width": 29.0,
+    "credit_entry": 1.9904272778720995,
+    "debit_exit": null,
+    "gross_usd": null,
+    "entry_cost_usd": 6.741913678745216,
+    "exit_cost_usd": null,
+    "cost_usd": null,
+    "net_usd": null,
+    "n_touches": 8,
+    "contracts": 1,
+    "max_loss_usd": 2700.95727221279,
+    "risk_usd": 2700.95727221279,
+    "ror": null,
+    "credit_over_width": 0.06863542337489999,
+    "cost_over_credit": null,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2027-01",
+    "entry_tier_max": 1,
+    "graded": false,
+    "settle_close": null,
+    "settle_source": null,
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"SPY270115P00713000\", \"option_type\": \"put\", \"strike\": 713.0, \"expiry\": \"2027-01-15\", \"side\": -1, \"entry_price\": 2.2346666666666666, \"entry_spread\": 0.020992866666666665, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"SPY270115P00686000\", \"option_type\": \"put\", \"strike\": 686.0, \"expiry\": \"2027-01-15\", \"side\": 1, \"entry_price\": 0.8813684210526316, \"entry_spread\": 0.011297033684210527, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c1\", \"option_chain_id\": \"SPY270115C00766000\", \"option_type\": \"call\", \"strike\": 766.0, \"expiry\": \"2027-01-15\", \"side\": -1, \"entry_price\": 0.7021290322580646, \"entry_spread\": 0.014436161290322581, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c2\", \"option_chain_id\": \"SPY270115C00795000\", \"option_type\": \"call\", \"strike\": 795.0, \"expiry\": \"2027-01-15\", \"side\": 1, \"entry_price\": 0.065, \"entry_spread\": 0.2435895, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "SPY270115P00713000",
+    "p1_entry": 2.2346666666666666,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.020992866666666665,
+    "p1_exit": null,
+    "p1_exit_tier": null,
+    "p2_id": "SPY270115P00686000",
+    "p2_entry": 0.8813684210526316,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.011297033684210527,
+    "p2_exit": null,
+    "p2_exit_tier": null,
+    "c1_id": "SPY270115C00766000",
+    "c1_entry": 0.7021290322580646,
+    "c1_entry_tier": 1,
+    "c1_entry_spread": 0.014436161290322581,
+    "c1_exit": null,
+    "c1_exit_tier": null,
+    "c2_id": "SPY270115C00795000",
+    "c2_entry": 0.065,
+    "c2_entry_tier": 1,
+    "c2_entry_spread": 0.2435895,
+    "c2_exit": null,
+    "c2_exit_tier": null,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-23",
+    "gate_vix": 15.68,
+    "gate_vix3m": 19.16,
+    "gate_x": 15.68,
+    "gate_x_median": 21.84,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2"
+   },
+   {
+    "ticker": "QQQ",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "pre": "2026-12-24",
+    "post": "2027-01-15",
+    "underlying": "QQQ",
+    "structure": "PS",
+    "entry": "2026-12-24",
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "spot": 680.658,
+    "x": 20.14,
+    "m": 0.04944522692589674,
+    "k_p1": 647.0,
+    "k_p2": 615.0,
+    "k_c1": null,
+    "k_c2": null,
+    "width": 32.0,
+    "credit_entry": 1.746831730769231,
+    "debit_exit": null,
+    "gross_usd": null,
+    "entry_cost_usd": 3.5734999907440366,
+    "exit_cost_usd": null,
+    "cost_usd": null,
+    "net_usd": null,
+    "n_touches": 4,
+    "contracts": 1,
+    "max_loss_usd": 3025.316826923077,
+    "risk_usd": 3025.316826923077,
+    "ror": null,
+    "credit_over_width": 0.054588491586538467,
+    "cost_over_credit": null,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2027-01",
+    "entry_tier_max": 1,
+    "graded": false,
+    "settle_close": null,
+    "settle_source": null,
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"QQQ270115P00647000\", \"option_type\": \"put\", \"strike\": 647.0, \"expiry\": \"2027-01-15\", \"side\": -1, \"entry_price\": 2.8160625, \"entry_spread\": 0.0107579375, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"QQQ270115P00615000\", \"option_type\": \"put\", \"strike\": 615.0, \"expiry\": \"2027-01-15\", \"side\": 1, \"entry_price\": 1.0692307692307692, \"entry_spread\": 0.014192423076923076, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "QQQ270115P00647000",
+    "p1_entry": 2.8160625,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.0107579375,
+    "p1_exit": null,
+    "p1_exit_tier": null,
+    "p2_id": "QQQ270115P00615000",
+    "p2_entry": 1.0692307692307692,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.014192423076923076,
+    "p2_exit": null,
+    "p2_exit_tier": null,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-23",
+    "gate_vix": 15.68,
+    "gate_vix3m": 19.16,
+    "gate_x": 21.07,
+    "gate_x_median": 30.43,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2"
+   },
+   {
+    "ticker": "QQQ",
+    "E": "2026-12-24",
+    "variant": "B1",
+    "pre": "2026-12-24",
+    "post": "2027-01-15",
+    "underlying": "QQQ",
+    "structure": "IC",
+    "entry": "2026-12-24",
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "spot": 680.658,
+    "x": 20.14,
+    "m": 0.04944522692589674,
+    "k_p1": 647.0,
+    "k_p2": 615.0,
+    "k_c1": 714.0,
+    "k_c2": 750.0,
+    "width": 36.0,
+    "credit_entry": 2.848460174920361,
+    "debit_exit": null,
+    "gross_usd": null,
+    "entry_cost_usd": 6.865184836084262,
+    "exit_cost_usd": null,
+    "cost_usd": null,
+    "net_usd": null,
+    "n_touches": 8,
+    "contracts": 1,
+    "max_loss_usd": 3315.153982507964,
+    "risk_usd": 3315.153982507964,
+    "ror": null,
+    "credit_over_width": 0.0791238937477878,
+    "cost_over_credit": null,
+    "window": "off",
+    "entry_month": "2026-12",
+    "month": "2027-01",
+    "entry_tier_max": 1,
+    "graded": false,
+    "settle_close": null,
+    "settle_source": null,
+    "legs_json": "[{\"name\": \"p1\", \"option_chain_id\": \"QQQ270115P00647000\", \"option_type\": \"put\", \"strike\": 647.0, \"expiry\": \"2027-01-15\", \"side\": -1, \"entry_price\": 2.8160625, \"entry_spread\": 0.0107579375, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"p2\", \"option_chain_id\": \"QQQ270115P00615000\", \"option_type\": \"put\", \"strike\": 615.0, \"expiry\": \"2027-01-15\", \"side\": 1, \"entry_price\": 1.0692307692307692, \"entry_spread\": 0.014192423076923076, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c1\", \"option_chain_id\": \"QQQ270115C00714000\", \"option_type\": \"call\", \"strike\": 714.0, \"expiry\": \"2027-01-15\", \"side\": -1, \"entry_price\": 1.2117241379310344, \"entry_spread\": 0.016442183908045978, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}, {\"name\": \"c2\", \"option_chain_id\": \"QQQ270115C00750000\", \"option_type\": \"call\", \"strike\": 750.0, \"expiry\": \"2027-01-15\", \"side\": 1, \"entry_price\": 0.1100956937799043, \"entry_spread\": 0.18084545454545456, \"entry_tier\": 1, \"entry_source\": \"print_vwap\"}]",
+    "p1_id": "QQQ270115P00647000",
+    "p1_entry": 2.8160625,
+    "p1_entry_tier": 1,
+    "p1_entry_spread": 0.0107579375,
+    "p1_exit": null,
+    "p1_exit_tier": null,
+    "p2_id": "QQQ270115P00615000",
+    "p2_entry": 1.0692307692307692,
+    "p2_entry_tier": 1,
+    "p2_entry_spread": 0.014192423076923076,
+    "p2_exit": null,
+    "p2_exit_tier": null,
+    "c1_id": "QQQ270115C00714000",
+    "c1_entry": 1.2117241379310344,
+    "c1_entry_tier": 1,
+    "c1_entry_spread": 0.016442183908045978,
+    "c1_exit": null,
+    "c1_exit_tier": null,
+    "c2_id": "QQQ270115C00750000",
+    "c2_entry": 0.1100956937799043,
+    "c2_entry_tier": 1,
+    "c2_entry_spread": 0.18084545454545456,
+    "c2_exit": null,
+    "c2_exit_tier": null,
+    "gate_reason": "OFF:G2",
+    "gate_asof": "2026-12-23",
+    "gate_vix": 15.68,
+    "gate_vix3m": 19.16,
+    "gate_x": 21.07,
+    "gate_x_median": 30.43,
+    "gate_mode": "both",
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "gate_verdict": "OFF:G2"
+   }
+  ],
+  "exploration_skipped": [],
+  "open_positions": {},
+  "running": [
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "QQQ-IC",
+    "n": 7,
+    "mean_ror": -0.07997644718290516,
+    "nw_t": -1.1248612251968906,
+    "net_usd_total": -2468.49602393409
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "QQQ-PS",
+    "n": 8,
+    "mean_ror": -0.16534129055385566,
+    "nw_t": -2.5061589385923084,
+    "net_usd_total": -5498.75035374622
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "SPY-IC",
+    "n": 3,
+    "mean_ror": -0.23561841149449658,
+    "nw_t": -1.2445720075593976,
+    "net_usd_total": -2411.0348542007987
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "champion",
+    "sleeve": "SPY-PS",
+    "n": 6,
+    "mean_ror": -0.10145681452055823,
+    "nw_t": -0.7712952605819479,
+    "net_usd_total": -2087.283139724597
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "QQQ-IC",
+    "n": 10,
+    "mean_ror": -0.02418562571762379,
+    "nw_t": -0.39028709097578007,
+    "net_usd_total": -804.3001978732539
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "QQQ-PS",
+    "n": 12,
+    "mean_ror": -0.08479296216922215,
+    "nw_t": -1.238541944553283,
+    "net_usd_total": -4103.664209656194
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "SPY-IC",
+    "n": 8,
+    "mean_ror": -0.0414783981852436,
+    "nw_t": -0.4596993291150354,
+    "net_usd_total": -991.647492021877
+   },
+   {
+    "policy_id": "sb-1.0",
+    "role": "exploration",
+    "sleeve": "SPY-PS",
+    "n": 12,
+    "mean_ror": -0.020512776321161278,
+    "nw_t": -0.3116367836077098,
+    "net_usd_total": -766.0656052206563
+   }
+  ],
+  "ledger": {
+   "emitted": 0,
+   "skipped": 0,
+   "graded": 4,
+   "ledger_open": true,
+   "exploration_emitted": 4,
+   "exploration_skipped": 0
+  },
+  "refresh": {
+   "ok": true,
+   "through": "2026-12-24"
+  }
+ },
+ "watch_basket": {
+  "available": true,
+  "reason": null,
+  "universe_n": 1885,
+  "count_distribution": {
+   "bull": {
+    "0": 745,
+    "1": 714,
+    "2": 333,
+    "3": 88,
+    "4": 4,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "bear": {
+    "0": 646,
+    "1": 783,
+    "2": 287,
+    "3": 146,
+    "4": 20,
+    "5": 3,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   }
+  },
+  "top_bull": [
+   {
+    "ticker": "ATHM",
+    "bull": 5,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "AMT",
+    "bull": 4,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "DHR",
+    "bull": 4,
+    "true_ids": [
+     "C-HIGH",
+     "C-DIV-D",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "HRMY",
+    "bull": 4,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "WELL",
+    "bull": 4,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AM",
+    "bull": 3,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "AMH",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "AMRX",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "AMZN",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "ARMK",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "BATRK",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "BBAR",
+    "bull": 3,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV",
+     "C-SWING",
+     "C-LOW"
+    ]
+   },
+   {
+    "ticker": "BXDC",
+    "bull": 3,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW"
+    ]
+   },
+   {
+    "ticker": "BXMT",
+    "bull": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW"
+    ]
+   },
+   {
+    "ticker": "CACI",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "CHEF",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "CNK",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-DIV-D"
+    ]
+   },
+   {
+    "ticker": "COKE",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT"
+    ]
+   },
+   {
+    "ticker": "CPA",
+    "bull": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ]
+   },
+   {
+    "ticker": "CPT",
+    "bull": 3,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-DP"
+    ]
+   }
+  ],
+  "top_bear": [
+   {
+    "ticker": "BHF",
+    "bear": 5,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-RSI",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "CAMT",
+    "bear": 5,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "LEN",
+    "bear": 5,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AAOI",
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "AMAT",
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "BHVN",
+    "bear": 4,
+    "true_ids": [
+     "C-IVUP",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "CORZ",
+    "bear": 4,
+    "true_ids": [
+     "C-AVWAP",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "CRM",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "FIG",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "GL",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "HL",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "IMNM",
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "IONS",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ]
+   },
+   {
+    "ticker": "IQMX",
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-AVWAP-LOSS"
+    ]
+   },
+   {
+    "ticker": "MCHB",
+    "bear": 4,
+    "true_ids": [
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ]
+   },
+   {
+    "ticker": "NKE",
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "QXO",
+    "bear": 4,
+    "true_ids": [
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "RH",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-RSI",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "SGI",
+    "bear": 4,
+    "true_ids": [
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ]
+   },
+   {
+    "ticker": "TAP",
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ]
+   }
+  ],
+  "long": [
+   {
+    "ticker": "AMH",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "AMT",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "ARMK",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CNK",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-DIV-D"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CPA",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "CR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CRI",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CRTO",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "CTRE",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DHR",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-DIV-D",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DOC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DRD",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "EQIX",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "ESS",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "EXPD",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FOXA",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GM",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GRND",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SWING"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "GSAT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC-A",
+     "C-SWING"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "HMC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ITT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "JOYY",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MOH",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "NSIT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "OUT",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "RBC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SCHW",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-POC",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "STC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "THC",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TRGP",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TRP",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TS",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "UDR",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "URI",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "V",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "VMRK",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "VRSN",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WELL",
+    "bull": 4,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "WMG",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WWD",
+    "bull": 3,
+    "bear": 0,
+    "true_ids": [
+     "C-POC",
+     "C-POC-A",
+     "C-SWING",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   }
+  ],
+  "short": [
+   {
+    "ticker": "AAL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ACI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "AMBA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "APAM",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ARCC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-POC-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ARWR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ASTS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BABA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "BBWI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "BEAM",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BHF",
+    "bull": 0,
+    "bear": 5,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-RSI",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BKE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "BKV",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BMNR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BMO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "BURL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "CAVA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CDE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CHCO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-POC-A-LOSS"
+    ],
+    "null_ids": [
+     "C-OIBUILD"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "COCO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CRK",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "CRM",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "DKNG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "EQT",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-POC-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FAF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "FIG",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FIVE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-VOL",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "FND",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GEF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GIII",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GL",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "GME",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GOLF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "GS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-POC-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HIMS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HL",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HLNE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HRB",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "HTO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IDYA",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IFF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-A-LOSS",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "IMOS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "INTC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IONS",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "IQMX",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "KBH",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "KGC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "KSS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "KWR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "LEGN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LEN",
+    "bull": 0,
+    "bear": 5,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "LEU",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-RSI"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "LITE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "M",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "MCB",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "MP",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MSTR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "MTB",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "NFG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "OKLO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "ONON",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "PAAS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PENN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PL",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PRGS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "PRMB",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "RH",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-RSI",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "RKLB",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SLS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SMG",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "SOFI",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SON",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "SRCE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-POC-A-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "TAP",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": false
+   },
+   {
+    "ticker": "TER",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TSLX",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TTC",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "TTD",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "UPST",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "USLM",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "VKTX",
+    "bull": 0,
+    "bear": 4,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WHR",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-RSI",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WK",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WMS",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-POC-A-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "WOLF",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "WYNN",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "XE",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   },
+   {
+    "ticker": "XZO",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ZYME",
+    "bull": 0,
+    "bear": 3,
+    "true_ids": [
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": false
+   }
+  ],
+  "vol": [
+   {
+    "ticker": "NTSK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-VOL",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   }
+  ],
+  "conflict": [
+   {
+    "ticker": "AA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "AAOI",
+    "bull": 2,
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ADPT",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "AGLT",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "ALB",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "APLD",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ARM",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BB",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BCO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BKNG",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BSX",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-SWING",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "BVN",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CACI",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CAMT",
+    "bull": 2,
+    "bear": 5,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CDNA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-IVUP",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CNM",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CODI",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CRC",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CRWD",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "CVNA",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC-A",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "DKS",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "DRVN",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-SHORT",
+     "C-OIBUILD"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DXC",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "DY",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "ECHO",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-POC",
+     "C-POC-A",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "ENPH",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV-D",
+     "C-SWING",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "EPC",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-SHORT",
+     "C-POC-LOSS",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "FG",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "GEO",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-OIBUILD",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "GIL",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "GPOR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-SHORT",
+     "C-POC-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "HOOD",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "IDCC",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-DIV-D",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "IMNM",
+    "bull": 2,
+    "bear": 4,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-CROWD",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "INDB",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "KBR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "LKQ",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "LMAT",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "LRN",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "LUNR",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "MCY",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-RSI"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "NBIS",
+    "bull": 2,
+    "bear": 3,
+    "true_ids": [
+     "C-DIV-D",
+     "C-SWING",
+     "C-LOW",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "NFLX",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "NMRK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-IVUP",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "NTSK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-VOL",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PFSI",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-POC",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PLTR",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-LEAP",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "PRDO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "QNST",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "RHI",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV-D",
+     "C-AVWAP",
+     "C-SHORT",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "S",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-HIGH",
+     "C-SWING",
+     "C-OIBUILD",
+     "C-CROWD",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "SEDG",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-LOW",
+     "C-CROWD"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "TPL",
+    "bull": 3,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-SWING",
+     "C-LOW",
+     "C-SHORT"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "VNO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-POC-A",
+     "C-SHORT",
+     "C-CROWD"
+    ],
+    "null_ids": [],
+    "episode": true
+   },
+   {
+    "ticker": "VVX",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-AVWAP",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "WLK",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-DIV-D",
+     "C-LOW",
+     "C-SWING-LOSS"
+    ],
+    "null_ids": [
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "XPO",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-POC",
+     "C-SWING",
+     "C-SHORT",
+     "C-AVWAP-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [
+     "C-POC-A",
+     "C-POC-A-LOSS"
+    ],
+    "episode": true
+   },
+   {
+    "ticker": "Z",
+    "bull": 2,
+    "bear": 2,
+    "true_ids": [
+     "C-DIV",
+     "C-AVWAP",
+     "C-LOW",
+     "C-SWING-LOSS",
+     "C-DP"
+    ],
+    "null_ids": [],
+    "episode": true
+   }
+  ],
+  "ledger_open": true,
+  "wb_emitted": 137,
+  "wb_skipped": 0,
+  "wb_graded": 467,
+  "borrow": {
+   "asof": "2026-12-24",
+   "stale_days": 0,
+   "names_with_fee": 1877
+  },
+  "elapsed_s": 58.58
+ },
+ "sc_state": {
+  "date": "2026-12-24",
+  "is_entry_day": true,
+  "ledger_open": true,
+  "funnel": {
+   "F1": 2239,
+   "F3": 973,
+   "F2": 1155,
+   "F6": 167,
+   "F5": 18,
+   "F9": 6,
+   "F8": 477,
+   "F4": 784,
+   "F7": 110,
+   "C2:C2_sector": 3,
+   "C1:selected": 9,
+   "C2:selected": 6
+  },
+  "candidates": [
+   {
+    "ticker": "HIMS",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 1,
+    "sector": "Consumer Defensive",
+    "close": 13.26,
+    "iv30d": 0.673,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": 18.0,
+    "k_dn": 8.0,
+    "credit_entry": 1.8403724130492942,
+    "entry_cost_usd": 5.815538153427601,
+    "max_loss_usd": 315.9627586950706,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 315.9627586950706,
+    "sigma_hold": 2.5154237379201256,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "BLDR",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 2,
+    "sector": "Industrials",
+    "close": 46.96,
+    "iv30d": 0.506,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 47.5,
+    "k_up": 57.5,
+    "k_dn": 35.0,
+    "credit_entry": 4.2661012073034685,
+    "entry_cost_usd": 10.802977037371997,
+    "max_loss_usd": 823.3898792696532,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 823.3898792696532,
+    "sigma_hold": 5.833692231175255,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "FIVE",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 3,
+    "sector": "Consumer Cyclical",
+    "close": 171.33,
+    "iv30d": 0.464,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 170.0,
+    "k_up": 210.0,
+    "k_dn": 130.0,
+    "credit_entry": 14.68823980436408,
+    "entry_cost_usd": 32.190104533185014,
+    "max_loss_usd": 2531.176019563592,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 2531.176019563592,
+    "sigma_hold": 19.517145672071724,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "PCVX",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 4,
+    "sector": "Healthcare",
+    "close": 45.4,
+    "iv30d": 0.526,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 45.0,
+    "k_up": 55.0,
+    "k_dn": 35.0,
+    "credit_entry": 4.5274889486893155,
+    "entry_cost_usd": 12.767046045619272,
+    "max_loss_usd": 547.2511051310685,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 547.2511051310685,
+    "sigma_hold": 5.8628192506513646,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "RIVN",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 5,
+    "sector": "Consumer Cyclical",
+    "close": 13.145,
+    "iv30d": 0.544,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": 17.0,
+    "k_dn": 9.0,
+    "credit_entry": 1.553094504646029,
+    "entry_cost_usd": 13.548827688360737,
+    "max_loss_usd": 244.69054953539714,
+    "stress_loss_usd": null,
+    "contracts": 2,
+    "risk_usd": 489.3810990707943,
+    "sigma_hold": 2.0156357700284255,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "NTSK",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 6,
+    "sector": "Technology",
+    "close": 40.0,
+    "iv30d": 0.648,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 40.0,
+    "k_up": 53.0,
+    "k_dn": 27.0,
+    "credit_entry": 4.75710314712111,
+    "entry_cost_usd": 16.00891194866913,
+    "max_loss_usd": 824.2896852878889,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 824.2896852878889,
+    "sigma_hold": 6.3635565139982315,
+    "entry_tier_max": 3,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "GME",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 7,
+    "sector": "Consumer Cyclical",
+    "close": 22.2,
+    "iv30d": 0.393,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 22.0,
+    "k_up": 27.0,
+    "k_dn": 17.5,
+    "credit_entry": 1.778481466356906,
+    "entry_cost_usd": 12.460457736878995,
+    "max_loss_usd": 322.1518533643094,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 322.1518533643094,
+    "sigma_hold": 2.4592240170706265,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "SMCI",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 8,
+    "sector": "Technology",
+    "close": 27.68,
+    "iv30d": 0.654,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 28.0,
+    "k_up": 38.0,
+    "k_dn": 17.0,
+    "credit_entry": 4.033155557219583,
+    "entry_cost_usd": 19.305425726392222,
+    "max_loss_usd": 696.6844442780417,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 696.6844442780417,
+    "sigma_hold": 5.102657290684361,
+    "entry_tier_max": 3,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "CRDO",
+    "variant": "C1",
+    "structure": "IB",
+    "rank": 9,
+    "sector": "Technology",
+    "close": 94.17,
+    "iv30d": 0.746,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 95.0,
+    "k_up": 135.0,
+    "k_dn": 55.0,
+    "credit_entry": 14.52158316295372,
+    "entry_cost_usd": 63.628260569202105,
+    "max_loss_usd": 2547.8416837046284,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 2547.8416837046284,
+    "sigma_hold": 19.801767847569575,
+    "entry_tier_max": 3,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "HIMS",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 1,
+    "sector": "Consumer Defensive",
+    "close": 13.26,
+    "iv30d": 0.673,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 1.961698113207547,
+    "entry_cost_usd": 4.030235352794589,
+    "max_loss_usd": null,
+    "stress_loss_usd": 584.4573100552828,
+    "contracts": 1,
+    "risk_usd": 584.4573100552828,
+    "sigma_hold": 2.5154237379201256,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "BLDR",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 2,
+    "sector": "Industrials",
+    "close": 46.96,
+    "iv30d": 0.506,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 47.5,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 4.445833333333333,
+    "entry_cost_usd": 8.304765859375,
+    "max_loss_usd": null,
+    "stress_loss_usd": 1359.524336019243,
+    "contracts": 1,
+    "risk_usd": 1359.524336019243,
+    "sigma_hold": 5.833692231175255,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "FIVE",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 3,
+    "sector": "Consumer Cyclical",
+    "close": 171.33,
+    "iv30d": 0.464,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 170.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 15.275787878787877,
+    "entry_cost_usd": 27.25003507299357,
+    "max_loss_usd": null,
+    "stress_loss_usd": 4460.564913742731,
+    "contracts": 1,
+    "risk_usd": 4460.564913742731,
+    "sigma_hold": 19.517145672071724,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "PCVX",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 4,
+    "sector": "Healthcare",
+    "close": 45.4,
+    "iv30d": 0.526,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 45.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 4.662878787878787,
+    "entry_cost_usd": 9.987052258616732,
+    "max_loss_usd": null,
+    "stress_loss_usd": 1332.5578964075307,
+    "contracts": 1,
+    "risk_usd": 1332.5578964075307,
+    "sigma_hold": 5.8628192506513646,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "RIVN",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 5,
+    "sector": "Consumer Cyclical",
+    "close": 13.145,
+    "iv30d": 0.544,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 1.6414285714285715,
+    "entry_cost_usd": 10.137236918367348,
+    "max_loss_usd": null,
+    "stress_loss_usd": 455.04787386567057,
+    "contracts": 2,
+    "risk_usd": 910.0957477313411,
+    "sigma_hold": 2.0156357700284255,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "NTSK",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 6,
+    "sector": "Technology",
+    "close": 40.0,
+    "iv30d": 0.648,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 40.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 4.908333333333333,
+    "entry_cost_usd": 13.891452300117578,
+    "max_loss_usd": null,
+    "stress_loss_usd": 1418.2336208661359,
+    "contracts": 1,
+    "risk_usd": 1418.2336208661359,
+    "sigma_hold": 6.3635565139982315,
+    "entry_tier_max": 1,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "GME",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 7,
+    "sector": "Consumer Cyclical",
+    "close": 22.2,
+    "iv30d": 0.393,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 22.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 1.9981981981981982,
+    "entry_cost_usd": 7.958153197410924,
+    "max_loss_usd": null,
+    "stress_loss_usd": 557.947385301368,
+    "contracts": 1,
+    "risk_usd": 557.947385301368,
+    "sigma_hold": 2.4592240170706265,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "SMCI",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 8,
+    "sector": "Technology",
+    "close": 27.68,
+    "iv30d": 0.654,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 28.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 4.21020202020202,
+    "entry_cost_usd": 17.262567149780637,
+    "max_loss_usd": null,
+    "stress_loss_usd": 1141.7769851851062,
+    "contracts": 1,
+    "risk_usd": 1141.7769851851062,
+    "sigma_hold": 5.102657290684361,
+    "entry_tier_max": 1,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "CRDO",
+    "variant": "C1",
+    "structure": "SS",
+    "rank": 9,
+    "sector": "Technology",
+    "close": 94.17,
+    "iv30d": 0.746,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 95.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 15.0075,
+    "entry_cost_usd": 59.48391772916666,
+    "max_loss_usd": null,
+    "stress_loss_usd": 4522.780354270872,
+    "contracts": 1,
+    "risk_usd": 4522.780354270872,
+    "sigma_hold": 19.801767847569575,
+    "entry_tier_max": 1,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "HIMS",
+    "variant": "C2",
+    "structure": "IB",
+    "rank": 1,
+    "sector": "Consumer Defensive",
+    "close": 13.26,
+    "iv30d": 0.673,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": 18.0,
+    "k_dn": 8.0,
+    "credit_entry": 1.8403724130492942,
+    "entry_cost_usd": 5.815538153427601,
+    "max_loss_usd": 315.9627586950706,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 315.9627586950706,
+    "sigma_hold": 2.5154237379201256,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "BLDR",
+    "variant": "C2",
+    "structure": "IB",
+    "rank": 2,
+    "sector": "Industrials",
+    "close": 46.96,
+    "iv30d": 0.506,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 47.5,
+    "k_up": 57.5,
+    "k_dn": 35.0,
+    "credit_entry": 4.2661012073034685,
+    "entry_cost_usd": 10.802977037371997,
+    "max_loss_usd": 823.3898792696532,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 823.3898792696532,
+    "sigma_hold": 5.833692231175255,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "FIVE",
+    "variant": "C2",
+    "structure": "IB",
+    "rank": 3,
+    "sector": "Consumer Cyclical",
+    "close": 171.33,
+    "iv30d": 0.464,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 170.0,
+    "k_up": 210.0,
+    "k_dn": 130.0,
+    "credit_entry": 14.68823980436408,
+    "entry_cost_usd": 32.190104533185014,
+    "max_loss_usd": 2531.176019563592,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 2531.176019563592,
+    "sigma_hold": 19.517145672071724,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "PCVX",
+    "variant": "C2",
+    "structure": "IB",
+    "rank": 4,
+    "sector": "Healthcare",
+    "close": 45.4,
+    "iv30d": 0.526,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 45.0,
+    "k_up": 55.0,
+    "k_dn": 35.0,
+    "credit_entry": 4.5274889486893155,
+    "entry_cost_usd": 12.767046045619272,
+    "max_loss_usd": 547.2511051310685,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 547.2511051310685,
+    "sigma_hold": 5.8628192506513646,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "RIVN",
+    "variant": "C2",
+    "structure": "IB",
+    "rank": 5,
+    "sector": "Consumer Cyclical",
+    "close": 13.145,
+    "iv30d": 0.544,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": 17.0,
+    "k_dn": 9.0,
+    "credit_entry": 1.553094504646029,
+    "entry_cost_usd": 13.548827688360737,
+    "max_loss_usd": 244.69054953539714,
+    "stress_loss_usd": null,
+    "contracts": 2,
+    "risk_usd": 489.3810990707943,
+    "sigma_hold": 2.0156357700284255,
+    "entry_tier_max": 3,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "GME",
+    "variant": "C2",
+    "structure": "IB",
+    "rank": 6,
+    "sector": "Consumer Cyclical",
+    "close": 22.2,
+    "iv30d": 0.393,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 22.0,
+    "k_up": 27.0,
+    "k_dn": 17.5,
+    "credit_entry": 1.778481466356906,
+    "entry_cost_usd": 12.460457736878995,
+    "max_loss_usd": 322.1518533643094,
+    "stress_loss_usd": null,
+    "contracts": 1,
+    "risk_usd": 322.1518533643094,
+    "sigma_hold": 2.4592240170706265,
+    "entry_tier_max": 3,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "HIMS",
+    "variant": "C2",
+    "structure": "SS",
+    "rank": 1,
+    "sector": "Consumer Defensive",
+    "close": 13.26,
+    "iv30d": 0.673,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 1.961698113207547,
+    "entry_cost_usd": 4.030235352794589,
+    "max_loss_usd": null,
+    "stress_loss_usd": 584.4573100552828,
+    "contracts": 1,
+    "risk_usd": 584.4573100552828,
+    "sigma_hold": 2.5154237379201256,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "BLDR",
+    "variant": "C2",
+    "structure": "SS",
+    "rank": 2,
+    "sector": "Industrials",
+    "close": 46.96,
+    "iv30d": 0.506,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 47.5,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 4.445833333333333,
+    "entry_cost_usd": 8.304765859375,
+    "max_loss_usd": null,
+    "stress_loss_usd": 1359.524336019243,
+    "contracts": 1,
+    "risk_usd": 1359.524336019243,
+    "sigma_hold": 5.833692231175255,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "FIVE",
+    "variant": "C2",
+    "structure": "SS",
+    "rank": 3,
+    "sector": "Consumer Cyclical",
+    "close": 171.33,
+    "iv30d": 0.464,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 170.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 15.275787878787877,
+    "entry_cost_usd": 27.25003507299357,
+    "max_loss_usd": null,
+    "stress_loss_usd": 4460.564913742731,
+    "contracts": 1,
+    "risk_usd": 4460.564913742731,
+    "sigma_hold": 19.517145672071724,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "PCVX",
+    "variant": "C2",
+    "structure": "SS",
+    "rank": 4,
+    "sector": "Healthcare",
+    "close": 45.4,
+    "iv30d": 0.526,
+    "expiry": "2027-01-15",
+    "dte_cal": 22,
+    "k": 45.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 4.662878787878787,
+    "entry_cost_usd": 9.987052258616732,
+    "max_loss_usd": null,
+    "stress_loss_usd": 1332.5578964075307,
+    "contracts": 1,
+    "risk_usd": 1332.5578964075307,
+    "sigma_hold": 5.8628192506513646,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "RIVN",
+    "variant": "C2",
+    "structure": "SS",
+    "rank": 5,
+    "sector": "Consumer Cyclical",
+    "close": 13.145,
+    "iv30d": 0.544,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 13.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 1.6414285714285715,
+    "entry_cost_usd": 10.137236918367348,
+    "max_loss_usd": null,
+    "stress_loss_usd": 455.04787386567057,
+    "contracts": 2,
+    "risk_usd": 910.0957477313411,
+    "sigma_hold": 2.0156357700284255,
+    "entry_tier_max": 1,
+    "cap_pass": true,
+    "cap_reason": null,
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   },
+   {
+    "ticker": "GME",
+    "variant": "C2",
+    "structure": "SS",
+    "rank": 6,
+    "sector": "Consumer Cyclical",
+    "close": 22.2,
+    "iv30d": 0.393,
+    "expiry": "2027-01-22",
+    "dte_cal": 29,
+    "k": 22.0,
+    "k_up": null,
+    "k_dn": null,
+    "credit_entry": 1.9981981981981982,
+    "entry_cost_usd": 7.958153197410924,
+    "max_loss_usd": null,
+    "stress_loss_usd": 557.947385301368,
+    "contracts": 1,
+    "risk_usd": 557.947385301368,
+    "sigma_hold": 2.4592240170706265,
+    "entry_tier_max": 1,
+    "cap_pass": false,
+    "cap_reason": "cap_sector",
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "gate_verdict": "PASS"
+   }
+  ],
+  "graded": [],
+  "unsettled": [],
+  "exploration": {
+   "names": 93,
+   "by_verdict": {
+    "F1": 19,
+    "F3": 38,
+    "F6": 7,
+    "PASS": 9,
+    "F9": 6,
+    "F2": 5,
+    "F4": 8,
+    "F5": 1
+   },
+   "graded": 0
+  },
+  "open_book": {
+   "sb_open": false,
+   "sleeves": [
+    {
+     "pair": "C1-SS",
+     "positions": 19,
+     "open_risk_usd": 32439.35831120316,
+     "budget_usd": null,
+     "max_sector_positions": 4
+    },
+    {
+     "pair": "C1-IB",
+     "positions": 19,
+     "open_risk_usd": 17635.11564175735,
+     "budget_usd": null,
+     "max_sector_positions": 4
+    },
+    {
+     "pair": "C2-SS",
+     "positions": 15,
+     "open_risk_usd": 22071.00043520774,
+     "budget_usd": null,
+     "max_sector_positions": 4
+    },
+    {
+     "pair": "C2-IB",
+     "positions": 15,
+     "open_risk_usd": 11136.237738269016,
+     "budget_usd": null,
+     "max_sector_positions": 4
+    }
+   ]
+  },
+  "running": [
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C1-SS",
+    "n": 19,
+    "weeks": 7,
+    "mean_ror": -0.022213307203047213,
+    "nw_t": -0.3085479410697838,
+    "net_usd_total": -4162.912245242139
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C1-IB",
+    "n": 19,
+    "weeks": 7,
+    "mean_ror": -0.06942867497898333,
+    "nw_t": -0.5658467866017745,
+    "net_usd_total": -4680.518766119699
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C2-SS",
+    "n": 14,
+    "weeks": 7,
+    "mean_ror": 0.0025455195683077303,
+    "nw_t": 0.033869532609231645,
+    "net_usd_total": -1857.1748908105687
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "champion",
+    "pair": "C2-IB",
+    "n": 14,
+    "weeks": 7,
+    "mean_ror": -0.032085618337305236,
+    "nw_t": -0.2536254004993977,
+    "net_usd_total": -2524.9821056482037
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "exploration",
+    "pair": "C1-SS",
+    "n": 894,
+    "weeks": 8,
+    "mean_ror": -0.09235911959461178,
+    "nw_t": -1.7530430115946913,
+    "net_usd_total": -609649.818922365
+   },
+   {
+    "policy_id": "sc-1.0",
+    "role": "exploration",
+    "pair": "C1-IB",
+    "n": 882,
+    "weeks": 8,
+    "mean_ror": -0.15581660442673828,
+    "nw_t": -1.9878323609842135,
+    "net_usd_total": -517212.10400652717
+   }
+  ],
+  "progress": [
+   {
+    "pair": "C1-SS",
+    "forward_weeks": 7,
+    "required": 40
+   },
+   {
+    "pair": "C1-IB",
+    "forward_weeks": 7,
+    "required": 40
+   },
+   {
+    "pair": "C2-SS",
+    "forward_weeks": 7,
+    "required": 40
+   },
+   {
+    "pair": "C2-IB",
+    "forward_weeks": 7,
+    "required": 40
+   }
+  ],
+  "ledger": {
+   "emitted": 30,
+   "skipped": 0,
+   "exploration_emitted": 185,
+   "exploration_skipped": 0,
+   "graded": 0
+  }
+ }
+}
