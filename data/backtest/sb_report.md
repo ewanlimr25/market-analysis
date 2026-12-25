@@ -3,9 +3,9 @@
 
 ## Inputs
 
-- refreshed: {'index_vol_through': '2026-12-18', 'prices_through': '2026-12-18'}
-- proxy: {'index_vol': ['1990-01-02', '2026-12-18'], 'sessions': ['2023-12-19', '2026-12-18'], 'n_sessions': 753}
-- marked: {'panel': ['2026-03-13', '2026-12-18'], 'n_entry_sessions': 41}
+- refreshed: {'index_vol_through': '2026-12-24', 'prices_through': '2026-12-24'}
+- proxy: {'index_vol': ['1990-01-02', '2026-12-24'], 'sessions': ['2023-12-26', '2026-12-24'], 'n_sessions': 753}
+- marked: {'panel': ['2026-03-13', '2026-12-24'], 'n_entry_sessions': 42}
 
 
 ## Gate ON share of entry sessions (proxy, by year)
@@ -263,15 +263,15 @@ Single legs, naked shorts and the call spread re-priced on the same entry rows w
 | underlying | structure | reason | n |
 |---|---|---|---|
 | QQQ | IC | OFF:G1 | 5 |
-| QQQ | IC | OFF:G2 | 20 |
+| QQQ | IC | OFF:G2 | 21 |
 | QQQ | IC | no_tier1_c2 | 5 |
 | QQQ | PS | OFF:G1 | 5 |
-| QQQ | PS | OFF:G2 | 20 |
+| QQQ | PS | OFF:G2 | 21 |
 | SPY | IC | OFF:G1 | 5 |
-| SPY | IC | OFF:G2 | 21 |
+| SPY | IC | OFF:G2 | 22 |
 | SPY | IC | no_tier1_c2 | 5 |
 | SPY | PS | OFF:G1 | 5 |
-| SPY | PS | OFF:G2 | 21 |
+| SPY | PS | OFF:G2 | 22 |
 
 
 ## Marked sensitivities (descriptive)
@@ -282,10 +282,10 @@ Single legs, naked shorts and the call spread re-priced on the same entry rows w
 | base | SPY-IC | 9 | -2.73% | -0.2837 | -947.71 |
 | base | QQQ-PS | 15 | -5.57% | -0.8500 | -3,471 |
 | base | QQQ-IC | 10 | -2.59% | -0.3816 | -1,130 |
-| gate_off | SPY-PS | 32 | +2.74% | 0.9987 | 2,577 |
-| gate_off | SPY-IC | 25 | +1.16% | 0.2869 | -4.37 |
-| gate_off | QQQ-PS | 32 | +0.90% | 0.2558 | 1,057 |
-| gate_off | QQQ-IC | 25 | -0.04% | -0.0070 | 210.90 |
+| gate_off | SPY-PS | 33 | +2.86% | 1.07 | 2,800 |
+| gate_off | SPY-IC | 26 | +1.44% | 0.3663 | 263.51 |
+| gate_off | QQQ-PS | 33 | +1.08% | 0.3152 | 1,345 |
+| gate_off | QQQ-IC | 26 | +0.37% | 0.0748 | 634.73 |
 | band_0.15 | SPY-PS | 14 | -0.99% | -0.1578 | -615.82 |
 | band_0.15 | SPY-IC | 9 | -2.73% | -0.2837 | -947.71 |
 | band_0.15 | QQQ-PS | 12 | -8.42% | -1.03 | -4,202 |

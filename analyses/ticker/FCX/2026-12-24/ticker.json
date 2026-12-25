@@ -1,0 +1,363 @@
+{
+ "schema": "n1.0",
+ "policy_id": "sheet-1.0",
+ "ticker": "FCX",
+ "date": "2026-12-24",
+ "generated": "2026-12-25T16:04:37+00:00",
+ "E": 100000.0,
+ "direction": null,
+ "liquidity": {
+  "can_price": false,
+  "failing": "L6",
+  "contracts": 339,
+  "hot_chain_days": 21,
+  "adv_usd": 665735804.9967003,
+  "atm_spread": null,
+  "tier": null,
+  "atm_strike": null,
+  "atm_expiry": "2027-01-22",
+  "verdicts": {
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": true,
+   "L5": true,
+   "L6": false
+  },
+  "source": {
+   "issue_type": "screener 2026-12-24",
+   "close": "screener 2026-12-24",
+   "contracts": "daily_contract 2026-12-24",
+   "hot_chain_days": "daily_contract 2026-11-25..2026-12-24 (21 sessions)",
+   "adv_usd": "prices.parquet 20 sessions to 2026-12-24",
+   "atm_spread": "daily_contract late window 2026-12-24",
+   "tier": "engine.marking.print_mark late, daily_contract 2026-12-24"
+  },
+  "nulls": [
+   {
+    "field": "liquidity.atm_spread",
+    "reason": "no ATM pair within 2.5% of 51.19 at 2027-01-22 with 5+ lots on both legs"
+   }
+  ]
+ },
+ "events": {
+  "earnings": {
+   "date": "2027-01-20",
+   "session": "post",
+   "session_date": "2027-01-21",
+   "sources": [
+    {
+     "name": "finnhub",
+     "date": "2027-01-20",
+     "hour": "amc"
+    },
+    {
+     "name": "screener",
+     "date": "2027-01-28",
+     "hour": "unknown"
+    },
+    {
+     "name": "yfinance",
+     "date": null,
+     "hour": null
+    }
+   ],
+   "confirmed": false,
+   "days_to": 28
+  },
+  "ex_div": "2027-01-15",
+  "expiries": [
+   "2026-12-31",
+   "2027-01-08"
+  ],
+  "macro": [
+   {
+    "date": "2027-01-27",
+    "event": "FOMC"
+   }
+  ],
+  "x1_window_end": "2027-02-07",
+  "source": {
+   "earnings": "finnhub /calendar/earnings + screener 2026-12-24 + yfinance calendar",
+   "ex_div": "screener 2026-12-24",
+   "expiries": "daily_contract 2026-12-24",
+   "macro": "FOMC published calendar (engine.name.data.FOMC_DATES)"
+  },
+  "nulls": [
+   {
+    "field": "events.earnings.confirmed",
+    "reason": "the earnings sources disagree on the session: finnhub 2027-01-20 amc, screener 2027-01-28 unknown"
+   }
+  ]
+ },
+ "premium": {
+  "iv30d": 0.417,
+  "iv_pct_own": 0.7936507936507936,
+  "rv5_21": 29.44209064229129,
+  "rv_c2c_21": 38.956265506042165,
+  "spread_rv5": 12.257909357708705,
+  "spread_c2c": 2.743734493957831,
+  "slope": null,
+  "earnings_history": [
+   {
+    "E": "2026-07-23",
+    "implied_move": 0.0453667676297337,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.023076923076923106,
+    "ratio": 0.5086746154204367
+   },
+   {
+    "E": "2026-10-27",
+    "implied_move": 0.093,
+    "implied_source": "screener implied_move_perc",
+    "realized_move": 0.012123898737473437,
+    "ratio": 0.1303645025534778
+   }
+  ],
+  "median_ratio_8": 0.3195195589869573,
+  "sc": {
+   "pass": false,
+   "failing": "F3",
+   "expiry": null,
+   "dte_cal": null,
+   "sigma_hold": null,
+   "verdicts": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "F4": true,
+    "F5": null,
+    "F6": true,
+    "F7": null,
+    "F8": null,
+    "F9": null
+   }
+  },
+  "sa": {
+   "window_days": 30,
+   "days_to": 28,
+   "timing": "postmarket",
+   "filters": {
+    "F1": true,
+    "F2": true,
+    "F3": false,
+    "F4": true,
+    "F7": true,
+    "F8": true
+   },
+   "first_fail": "F3",
+   "note": "S-A is closed at retail execution (market-analysis RESEARCH/48 G1, D23); no earnings trade is recommended",
+   "source": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-12-24"
+  },
+  "x1": true,
+  "verdict": "FAIR",
+  "source": {
+   "iv30d": "screener 2026-12-24 (a decimal, as the screener carries it)",
+   "iv_pct_own": "screener 2026-06-29..2026-12-24 (126 sessions)",
+   "rv5_21": "intraday_rv rv5, 21 quality sessions 2026-11-25..2026-12-24 (the panel lags the sheet date)",
+   "rv_c2c_21": "daily bars close-to-close, 21 returns 2026-11-25..2026-12-24",
+   "spread_rv5": "vol points: 100 x iv30d (screener 2026-12-24) - rv5_21 (intraday_rv rv5, 21 quality sessions 2026-11-25..2026-12-24 (the panel lags the sheet date))",
+   "spread_c2c": "vol points: 100 x iv30d (screener 2026-12-24) - rv_c2c_21 (daily bars close-to-close, 21 returns 2026-11-25..2026-12-24)",
+   "slope": "none 2026-12-24 ATM IV at 2026-12-31 then 2027-01-08, vol points",
+   "earnings_history": "earnings_events <= 2026-10-27 + earnings_history/events.parquet <= 2026-07-23",
+   "sc": "engine.strategies.sc_filters.evaluate_name on SC_PARAMS, daily_contract 2026-12-24",
+   "sa": "engine.strategies.sa_filters.cheap_filters on SA_PARAMS, screener 2026-12-24"
+  },
+  "nulls": [
+   {
+    "field": "premium.slope",
+    "reason": "no option chain of that day to read ATM IV from"
+   }
+  ]
+ },
+ "range": {
+  "straddle_front": {
+   "expiry": "2026-12-31",
+   "strike": 51.0,
+   "mark": 1.905169696969697,
+   "mark_source": "daily_contract tier 1",
+   "tier": 1
+  },
+  "box_1s_front": 1.905169696969697,
+  "box_1s_21": 6.119773936282063,
+  "atr14": 2.006947132938807,
+  "gex_total": null,
+  "gex_sign": null,
+  "zero_gamma": null,
+  "zero_gamma_all_crossings": [],
+  "spot": 51.19,
+  "source": {
+   "straddle_front": "daily_contract tier 1",
+   "box_1s_front": "daily_contract tier 1",
+   "box_1s_21": "screener 2026-12-24",
+   "atr14": "earnings_history/bars <= 2026-12-24",
+   "gex_total": "none 2026-12-24",
+   "gex_sign": "none 2026-12-24",
+   "zero_gamma": "none 2026-12-24",
+   "spot": "screener 2026-12-24"
+  },
+  "nulls": [
+   {
+    "field": "gex_total",
+    "reason": "no stored cboe_chain partition for FCX 2026-12-24; the day's own gamma is in gamma.json, which stays off GitHub (findings market-analysis D45)"
+   },
+   {
+    "field": "zero_gamma",
+    "reason": "no stored cboe_chain partition for FCX 2026-12-24; the day's own gamma is in gamma.json, which stays off GitHub (findings market-analysis D45)"
+   }
+  ]
+ },
+ "flags": {
+  "borrow": {
+   "fee": 0.3236,
+   "available": 10000000.0,
+   "date": "2026-12-24",
+   "decile": 0.29137593494302494,
+   "stale_days": 0
+  },
+  "si": {
+   "pct_float": null,
+   "dtc": 1.24,
+   "settlement": "2026-11-30",
+   "publication": "2026-12-11",
+   "position": 25263652.0
+  },
+  "beta_250": 2.060142390283224,
+  "beta_n": 249,
+  "analyst": [],
+  "analyst_n": null,
+  "form4": {
+   "buys": 0,
+   "sells": 0,
+   "other": 1,
+   "rows": [
+    {
+     "date": "2026-11-27",
+     "name": "ADKERSON RICHARD C",
+     "code": "G",
+     "shares": -2253.0,
+     "price": 0.0
+    }
+   ]
+  },
+  "vix": {
+   "vix": 14.82,
+   "vix3m": 18.71,
+   "vxn": 20.14,
+   "term": "contango",
+   "date": "2026-12-24"
+  },
+  "regime": "UPTREND/REBOUND-THRUST",
+  "regime_asof": "2026-12-24",
+  "regime_stale": false,
+  "x2": false,
+  "x2_reason": null,
+  "x5": false,
+  "source": {
+   "borrow": "borrow (IBKR) 2026-12-24",
+   "si": "short_interest (FINRA) settlement 2026-11-30, published 2026-12-11 + short float n/a",
+   "beta_250": "earnings_history/bars x SPY 250 sessions to 2026-12-24",
+   "analyst": "yfinance upgrades_downgrades <= 2026-12-24",
+   "form4": "finnhub /stock/insider-transactions <= 2026-12-24",
+   "vix": "index_vol 2026-12-24",
+   "regime": "_regime.classify_regime asof 2026-12-24",
+   "x2": "borrow (IBKR) 2026-12-24",
+   "x5": "short float None"
+  },
+  "nulls": [
+   {
+    "field": "si.pct_float",
+    "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "analyst",
+    "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+   },
+   {
+    "field": "x5",
+    "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+   }
+  ]
+ },
+ "context": {
+  "ret_21": 0.07228160058720601,
+  "ret_63": -0.29221405015670276,
+  "w52_pos": 0.16614063612734106,
+  "flow_pct_universe": 1.8607442977190876,
+  "flow_pct_self": 34.12698412698413,
+  "vol_pct_universe": 21.35625763658579,
+  "vol_pct_self": 2.380952380952381,
+  "net_premium": -283077.0,
+  "volume_ratio": 0.19057862065923772,
+  "universe_n": 5831,
+  "self_n": 63,
+  "sentence": "Direction: no input on this sheet has a measured directional edge at 1\u20134 weeks; the engine emits none.",
+  "source": {
+   "ret_21": "earnings_history/bars <= 2026-12-24",
+   "ret_63": "earnings_history/bars <= 2026-12-24",
+   "w52_pos": "earnings_history/bars 252 sessions to 2026-12-24",
+   "net_premium": "screener 2026-12-24",
+   "volume_ratio": "screener 2026-12-24",
+   "flow_pct_universe": "screener universe 2026-12-24",
+   "vol_pct_universe": "screener universe 2026-12-24",
+   "flow_pct_self": "screener 63 sessions to 2026-12-24",
+   "vol_pct_self": "screener 63 sessions to 2026-12-24",
+   "sentence": "DESIGN/70 \u00a74F, DECISIONS D3 (frozen 2026-09-20)"
+  },
+  "nulls": []
+ },
+ "structures": [],
+ "ledger_rows": [],
+ "context_read": "none",
+ "inputs_dir": "analyses/ticker/FCX/2026-12-24/inputs",
+ "nulls": [
+  {
+   "field": "chain",
+   "reason": "no stored cboe_chain partition for FCX 2026-12-24; the day's own gamma is in gamma.json, which stays off GitHub (findings market-analysis D45)"
+  },
+  {
+   "field": "short_interest.short_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "earnings_dates.yfinance",
+   "reason": "yfinance calendar: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "liquidity.atm_spread",
+   "reason": "no ATM pair within 2.5% of 51.19 at 2027-01-22 with 5+ lots on both legs"
+  },
+  {
+   "field": "events.earnings.confirmed",
+   "reason": "the earnings sources disagree on the session: finnhub 2027-01-20 amc, screener 2027-01-28 unknown"
+  },
+  {
+   "field": "premium.slope",
+   "reason": "no option chain of that day to read ATM IV from"
+  },
+  {
+   "field": "range.gex_total",
+   "reason": "no stored cboe_chain partition for FCX 2026-12-24; the day's own gamma is in gamma.json, which stays off GitHub (findings market-analysis D45)"
+  },
+  {
+   "field": "range.zero_gamma",
+   "reason": "no stored cboe_chain partition for FCX 2026-12-24; the day's own gamma is in gamma.json, which stays off GitHub (findings market-analysis D45)"
+  },
+  {
+   "field": "flags.si.pct_float",
+   "reason": "fz is not on PATH; yfinance info shortPercentOfFloat: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.analyst",
+   "reason": "yfinance upgrades_downgrades: Too Many Requests. Rate limited. Try after a while."
+  },
+  {
+   "field": "flags.x5",
+   "reason": "X5 cannot fire on a missing short float: it is unevaluated, not passed"
+  }
+ ]
+}
