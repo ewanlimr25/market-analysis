@@ -3,7 +3,7 @@
 
 ## §4.3 reproduction and straddle checks
 
-E1 headline from `earnings_events`: N 5664 (ref 3260), 165 pre-dates, mean implied−realized +2.6903% (ref +1.5591%), t 11.05 (ref 7.24) — N match: False, mean match: False, t match: False.
+E1 headline from `earnings_events`: N 5667 (ref 3260), 167 pre-dates, mean implied−realized +2.6936% (ref +1.5591%), t 11.07 (ref 7.24) — N match: False, mean match: False, t match: False.
 
 (a) marked late straddle / vendor implied move on the 256 A1 events: mean 1.186, median 1.178, IQR 1.138–1.211 (07-29 spot check: 1.20).
 
@@ -14,13 +14,13 @@ Mean absolute realized move 8.13% vs mean marked straddle 11.22% of spot (the §
 
 ## Filter funnel (A1, first failing filter)
 
-5664 events → A1 256 traded, A2 164 traded (A2 sector cut removed 92).
+5667 events → A1 256 traded, A2 164 traded (A2 sector cut removed 92).
 
 | filter | first_fail_count |
 |---|---|
 | F1 | 0 |
 | F2 | 344 |
-| F3 | 1436 |
+| F3 | 1439 |
 | F4 | 868 |
 | F5 | 2006 |
 | F6 | 677 |
